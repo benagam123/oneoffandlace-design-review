@@ -2,6 +2,7 @@
  * ONE OFF & LACE — the store, step by step.
  * Step 1: header, menu, hero. Step 2: ONE OF, the signature, the model moment, 1/1.
  * Step 3: the product card, the new collection, categories, SALE, bags.
+ * Step 4: the product page — gallery, buying, the maker's mark, story, close-ups.
  *
  * A luxury fashion store that is easy to buy in. The brand comes from the real logo,
  * Sagit's real signature, the florals of the brand artwork, type and colour — not from
@@ -1977,6 +1978,925 @@ figcaption {
   transition-delay: 0.32s;
 }
 
+/* ══ THE PRODUCT PAGE ═════════════════════════════════════════════════════
+ * Buying comes first: a large, clear photograph and everything needed to decide,
+ * side by side. The brand follows underneath: the maker's mark, the story, the work.
+ */
+body:has(main.pdp) .hdr {
+  background: color-mix(in srgb, var(--ivory) 96%, transparent);
+  border-bottom-color: var(--line);
+}
+
+body:has(main.pdp) .hdr__logo {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pdp {
+  padding-top: var(--hdr-h);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding: 1.1rem var(--edge) 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border-bottom: 1px solid transparent;
+}
+
+@media (hover: hover) {
+  .crumbs a:hover {
+    color: var(--ink);
+  }
+}
+
+.crumbs [aria-current] {
+  color: var(--ink);
+}
+
+.pdp__top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding: 1rem var(--edge) clamp(4rem, 8vw, 7rem);
+}
+
+/* ── Gallery: one photograph at a time, moved by swipe, drag, arrows or keys ── */
+.gallery {
+  /* As tall as the screen allows and exactly as wide as a 3:4 photograph of that
+     height, so the whole piece is seen at once with nothing beside it. */
+  --gallery-h: min(calc(100svh - var(--hdr-h) - 7.5rem), 58rem);
+  position: sticky;
+  top: calc(var(--hdr-h) + 1rem);
+  width: 100%;
+  max-width: max(calc(var(--gallery-h) * 0.75), 19.5rem);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.gallery__track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+  aspect-ratio: 3 / 4;
+  background: #e6dcd3;
+}
+
+.gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+.gallery__track:focus-visible {
+  outline-offset: 3px;
+}
+
+.gallery__slide {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.gallery__slide picture {
+  position: absolute;
+  inset: 0;
+}
+
+.gallery__slide img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* The whole piece is shown, never cropped: product photographs sit inside the frame. */
+.gallery__slide--front img,
+.gallery__slide--back img,
+.gallery__slide--strap img {
+  object-fit: contain;
+}
+
+.gallery__slide figcaption {
+  position: absolute;
+  inset-block-end: 0.9rem;
+  inset-inline-start: 1rem;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  background: rgb(251 248 243 / 0.9);
+  color: var(--ink);
+}
+
+.gallery__ui {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.gallery__arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: opacity 0.3s var(--ease);
+}
+
+.gallery__arrow i {
+  position: relative;
+  display: block;
+  width: 1.9rem;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.5s var(--ease);
+}
+
+.gallery__arrow i::after {
+  content: '';
+  position: absolute;
+  top: -3.5px;
+  width: 7px;
+  height: 7px;
+  border-block-start: 1px solid currentColor;
+}
+
+/* "Previous" points back toward the start of the line, "next" toward its end. */
+.gallery__arrow--prev i::after {
+  inset-inline-start: 0;
+  border-inline-start: 1px solid currentColor;
+  rotate: -45deg;
+}
+
+.gallery__arrow--next i::after {
+  inset-inline-end: 0;
+  border-inline-end: 1px solid currentColor;
+  rotate: 45deg;
+}
+
+[dir='rtl'] .gallery__arrow--prev i::after {
+  rotate: 45deg;
+}
+
+[dir='rtl'] .gallery__arrow--next i::after {
+  rotate: -45deg;
+}
+
+.gallery__arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .gallery__arrow:not(:disabled):hover i {
+    width: 2.6rem;
+  }
+}
+
+.gallery__count {
+  min-width: 3.2rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* The quietest possible thumbnails: one fine line per photograph. */
+.gallery__ticks {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.gallery__tick {
+  position: relative;
+  width: 2.2rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.gallery__tick::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0.25;
+  transition:
+    opacity 0.4s var(--ease),
+    height 0.4s var(--ease);
+}
+
+.gallery__tick.is-on::after {
+  height: 2px;
+  opacity: 1;
+}
+
+/* ── Buying ──────────────────────────────────────────────────────────────── */
+.buy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: clamp(0.5rem, 2vw, 2rem);
+}
+
+.buy__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.1rem;
+}
+
+.buy__line .card__no {
+  margin-inline-start: auto;
+  font-size: 0.72rem;
+}
+
+.buy__line .card__status {
+  font-size: 0.9rem;
+}
+
+.pdp__sold {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+:lang(en) .pdp__sold {
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.buy__name {
+  margin-top: 0.7rem;
+  font-family: var(--serif-he);
+  font-weight: 300;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+:lang(en) .buy__name {
+  font-family: var(--serif-latin);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 3.7vw, 3.6rem);
+}
+
+.buy__price {
+  margin-top: 0.8rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.buy__price .card__was {
+  font-size: 1.05rem;
+}
+
+.buy__price .card__now {
+  font-weight: 600;
+}
+
+.buy__facts {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1.75rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.buy__facts div,
+.facts div {
+  display: flex;
+  gap: 1rem;
+}
+
+.buy__facts dt,
+.facts dt {
+  flex: 0 0 5.5rem;
+  color: var(--ink-soft);
+}
+
+.buy__facts dd,
+.facts dd {
+  margin: 0;
+}
+
+/* Size: large squares, comfortable for a finger. */
+.sizes {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.sizes__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sizes legend {
+  float: inline-start;
+  padding: 0;
+  color: var(--ink-soft);
+}
+
+.sizes__guide {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.sizes__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  clear: both;
+  padding-top: 0.25rem;
+}
+
+.size {
+  position: relative;
+  cursor: pointer;
+}
+
+.size input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.size span {
+  display: grid;
+  place-items: center;
+  min-width: 3.5rem;
+  height: 3.5rem;
+  padding-inline: 1rem;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 1.05rem;
+  font-variant-numeric: lining-nums;
+  transition:
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+@media (hover: hover) {
+  .size:not(.is-out):hover span {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+}
+
+.size input:checked + span {
+  background: var(--espresso);
+  box-shadow: inset 0 0 0 1px var(--espresso);
+  color: var(--ivory);
+}
+
+.size input:focus-visible + span {
+  outline: 1.5px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+.size.is-out span {
+  color: var(--ink-soft);
+  opacity: 0.55;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* A gentle nudge when the button is pressed before a size is chosen. */
+.sizes.is-asked .sizes__list {
+  animation: nudge 0.5s var(--ease);
+}
+
+@keyframes lift {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes nudge {
+  30% {
+    translate: 0.4rem 0;
+  }
+  60% {
+    translate: -0.3rem 0;
+  }
+}
+
+.buy__stock {
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+  color: var(--botanical);
+}
+
+.buy__stock.is-sold {
+  color: var(--ink-soft);
+}
+
+.buy__action {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.buy__action .link {
+  align-self: flex-start;
+}
+
+.buy__note {
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.buy__hint {
+  min-height: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--rose-deep);
+}
+
+.btn--wide {
+  width: 100%;
+}
+
+/* ── Add to bag: the most important button in the store ──────────────────── */
+.btn--bag {
+  width: 100%;
+  min-height: 4.25rem;
+  font-size: 1.05rem;
+}
+
+:lang(en).btn--bag {
+  font-size: 0.86rem;
+}
+
+.btn--bag .btn__state {
+  display: none;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.btn--bag[data-state='idle'] [data-when='idle'],
+.btn--bag[data-state='busy'] [data-when='busy'],
+.btn--bag[data-state='done'] [data-when='done'],
+.btn--bag[data-state='in'] [data-when='in'] {
+  display: inline-flex;
+}
+
+/* While adding: a fine line travels along the foot of the button. */
+.btn__progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--blush);
+  transform: scaleX(0);
+  transform-origin: inline-start;
+}
+
+[dir='rtl'] .btn__progress {
+  transform-origin: 100% 50%;
+}
+
+[dir='ltr'] .btn__progress {
+  transform-origin: 0 50%;
+}
+
+.btn--bag[data-state='busy'] {
+  cursor: progress;
+}
+
+.btn--bag[data-state='busy'] .btn__progress {
+  animation: progress 0.9s var(--ease) forwards;
+}
+
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Added: the button settles into espresso, and a check is drawn. */
+.btn--bag[data-state='done'],
+.btn--bag[data-state='in'] {
+  background: var(--espresso);
+}
+
+.btn--bag[data-state='done'] svg path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  animation: draw 0.5s var(--ease) 0.1s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.btn--bag[data-state='in'] {
+  cursor: default;
+}
+
+/* Not yet possible: drawn in line only, clearly at rest. */
+.btn--bag[aria-disabled='true'] {
+  background: none;
+  color: var(--ink-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: not-allowed;
+}
+
+.btn--bag[aria-disabled='true']::before,
+.btn--bag[aria-disabled='true']::after,
+.btn--bag[data-state='busy']::before,
+.btn--bag[data-state='done']::before,
+.btn--bag[data-state='in']::before {
+  display: none;
+}
+
+.btn--bag[aria-disabled='true']:active {
+  scale: 1;
+}
+
+/* ── Information, folded away until wanted ───────────────────────────────── */
+.buy__folds {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.fold {
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--hdr-h) + 1rem);
+}
+
+.fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that becomes a minus. */
+.fold summary i {
+  position: relative;
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fold summary i::before,
+.fold summary i::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: currentColor;
+  transition: rotate 0.4s var(--ease);
+}
+
+.fold summary i::after {
+  rotate: 90deg;
+}
+
+.fold[open] summary i::after {
+  rotate: 0deg;
+}
+
+.fold__body {
+  padding-bottom: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.fold__body a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.facts {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.facts dd {
+  color: var(--ink);
+}
+
+.measures {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.measures th,
+.measures td {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  font-weight: 400;
+}
+
+.measures tr:last-child th,
+.measures tr:last-child td {
+  border-bottom: 0;
+}
+
+.measures thead th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.measures td {
+  color: var(--ink);
+}
+
+/* ══ THE MAKER'S MARK ═════════════════════════════════════════════════════
+ * Sagit signs the piece. One component for every product page — and, later, for the
+ * ONE OF certificate, the packaging, the thank-you card and the emails.
+ */
+.maker {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  column-gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(4rem, 9vw, 8rem) max(var(--edge), calc((100vw - 96rem) / 2 + var(--edge)));
+  background:
+    radial-gradient(60vw 60vh at 30% 50%, rgb(251 244 240 / 0.95), transparent 70%),
+    var(--blush);
+}
+
+.maker__sign {
+  justify-self: center;
+  width: min(100%, 34rem);
+}
+
+.maker__by {
+  margin-left: 3%;
+  margin-bottom: 0.25rem;
+  font-family: var(--serif-latin);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.8vw, 1.65rem);
+  color: var(--rose-deep);
+}
+
+.maker .mark--sign {
+  width: 100%;
+  color: var(--espresso);
+}
+
+/* The label that goes with the signature: number, kind, name, one line. */
+.maker__piece {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-inline-start: clamp(1.25rem, 2.5vw, 2.5rem);
+  border-inline-start: 1px solid rgb(51 36 30 / 0.22);
+}
+
+/* The Latin lines sit on the same side as the Hebrew ones beneath them. */
+[dir='rtl'] .maker__no,
+[dir='rtl'] .maker__kind {
+  text-align: right;
+}
+
+.maker__no {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  font-variant-numeric: lining-nums;
+  color: var(--ink-soft);
+}
+
+.maker__kind {
+  font-family: var(--serif-latin);
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  letter-spacing: 0.3em;
+  line-height: 1.1;
+  color: var(--burgundy);
+}
+
+.maker__name {
+  font-family: var(--serif-he);
+  font-weight: 300;
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  line-height: 1.2;
+}
+
+:lang(en) .maker__name {
+  font-family: var(--serif-latin);
+  font-weight: 400;
+}
+
+.maker__line {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.js .maker__by,
+.js .maker__piece {
+  opacity: 0;
+  transition: opacity 1s linear;
+}
+
+.js .maker .mark--sign {
+  clip-path: inset(-12% 100% -12% 0);
+  transition: clip-path 1.9s cubic-bezier(0.5, 0, 0.2, 1) 0.3s;
+}
+
+.js .maker.is-in .maker__by,
+.js .maker.is-in .maker__piece {
+  opacity: 1;
+}
+
+.js .maker.is-in .maker__piece {
+  transition-delay: 1.1s;
+}
+
+.js .maker.is-in .mark--sign {
+  clip-path: inset(-12% 0 -12% 0);
+}
+
+/* ══ THE STORY OF THE PIECE ═══════════════════════════════════════════════ */
+.story {
+  max-width: 62rem;
+  margin-inline: auto;
+  padding: clamp(4.5rem, 10vw, 9rem) var(--edge);
+}
+
+.story__text {
+  margin-top: 1.5rem;
+  font-family: var(--serif-he);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.9vw, 2.6rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+:lang(en) .story__text {
+  font-family: var(--serif-latin);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3.2vw, 2.9rem);
+  line-height: 1.3;
+}
+
+/* ══ UP CLOSE ═════════════════════════════════════════════════════════════
+ * Where the price is explained: the work, large, in an uneven grid.
+ */
+.craft {
+  padding: clamp(4rem, 8vw, 7rem) max(var(--edge), calc((100vw - 96rem) / 2 + var(--edge)));
+  background: var(--porcelain);
+  border-top: 1px solid var(--line);
+}
+
+.craft__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+  align-items: start;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+.shot {
+  margin: 0;
+  min-width: 0;
+}
+
+.shot picture {
+  background: #e6dcd3;
+}
+
+.shot--tall picture {
+  aspect-ratio: 3 / 4;
+}
+
+.shot--wide picture {
+  aspect-ratio: 3 / 2;
+}
+
+.craft__grid .shot:nth-child(1) {
+  grid-column: 1 / span 5;
+}
+
+.craft__grid .shot:nth-child(2) {
+  grid-column: 7 / span 6;
+  margin-top: clamp(3rem, 8vw, 8rem);
+}
+
+.craft__grid .shot:nth-child(3) {
+  grid-column: 2 / span 3;
+}
+
+.craft__grid .shot:nth-child(4) {
+  grid-column: 8 / span 4;
+  margin-top: clamp(1rem, 3vw, 3rem);
+}
+
+/* ══ MORE VIEWS ═══════════════════════════════════════════════════════════ */
+.spread {
+  padding: clamp(4rem, 8vw, 7rem) max(var(--edge), calc((100vw - 96rem) / 2 + var(--edge)));
+}
+
+.spread__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+  align-items: end;
+  margin-top: 1.5rem;
+}
+
+.spread__grid .shot:nth-child(1) {
+  grid-column: 1 / span 6;
+}
+
+.spread__grid .shot:nth-child(2) {
+  grid-column: 8 / span 5;
+}
+
+.spread__grid--3 .shot:nth-child(2) {
+  grid-column: 8 / span 4;
+  align-self: start;
+  margin-top: clamp(2rem, 6vw, 6rem);
+}
+
+.spread__grid--3 .shot:nth-child(3) {
+  grid-column: 5 / span 8;
+}
+
+.js .story > *,
+.js .craft__grid > *,
+.js .spread__grid > * {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition:
+    opacity 0.9s linear,
+    translate 1.2s var(--ease);
+}
+
+.js .is-in.story > *,
+.js .is-in .craft__grid > *,
+.js .is-in .spread__grid > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* The button that follows on a phone. */
+.stickybar {
+  display: none;
+}
+
 /* ══ 1/1 ══════════════════════════════════════════════════════════════════
  * The closing mark: the figure, the two words, the signature. No product.
  */
@@ -2084,6 +3004,171 @@ figcaption {
 
 /* ══ PHONE AND TABLET: the photograph first, at full width; the panel follows ══ */
 @media (max-width: 900px) {
+  /* Product page: the photograph across the whole screen, then everything to buy. */
+  .pdp__top {
+    display: block;
+    padding-inline: 0;
+    padding-top: 0.25rem;
+  }
+
+  .crumbs {
+    padding-top: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .crumbs a {
+    min-height: 2.75rem;
+  }
+
+  .gallery {
+    position: relative;
+    top: auto;
+    max-width: none;
+  }
+
+  .gallery__track {
+    max-height: 82svh;
+    cursor: auto;
+  }
+
+  /* Swipe, and a quiet count. No arrows, no thumbnails. */
+  .gallery__ui {
+    position: absolute;
+    inset-block-end: 0.75rem;
+    inset-inline-end: 0.9rem;
+    display: block;
+    margin: 0;
+  }
+
+  .gallery__arrow,
+  .gallery__ticks {
+    display: none;
+  }
+
+  .gallery__count {
+    min-width: 0;
+    padding: 0.3rem 0.7rem;
+    background: rgb(251 248 243 / 0.9);
+    color: var(--ink);
+  }
+
+  .buy {
+    padding: 1.5rem var(--edge) 0;
+  }
+
+  .buy__folds {
+    margin-top: 1.5rem;
+  }
+
+  .maker {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+
+  .maker__sign {
+    width: min(100%, 26rem);
+  }
+
+  .maker__piece {
+    padding-inline-start: 0;
+    padding-top: 1.75rem;
+    border-inline-start: 0;
+    border-top: 1px solid rgb(51 36 30 / 0.22);
+  }
+
+  .craft__grid,
+  .spread__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 1.75rem;
+  }
+
+  .craft__grid .shot:nth-child(1) {
+    grid-column: 1 / span 5;
+  }
+
+  .craft__grid .shot:nth-child(2) {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .craft__grid .shot:nth-child(3) {
+    grid-column: 3 / span 4;
+    margin-top: 0;
+  }
+
+  .craft__grid .shot:nth-child(4) {
+    grid-column: 1 / span 4;
+    margin-top: 0;
+  }
+
+  .spread__grid .shot:nth-child(1),
+  .spread__grid--3 .shot:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .spread__grid .shot:nth-child(2),
+  .spread__grid--3 .shot:nth-child(2) {
+    grid-column: 2 / span 5;
+    margin-top: 0;
+  }
+
+  /* The button follows the reader once the main one has scrolled away. */
+  .stickybar:not([hidden]) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.65rem var(--edge) calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    background: var(--ivory);
+    border-top: 1px solid var(--line);
+    animation: lift 0.4s var(--ease);
+  }
+
+  .stickybar__name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  .stickybar__name span:first-child {
+    overflow: hidden;
+    font-size: 0.95rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stickybar__price {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    font-variant-numeric: lining-nums;
+  }
+
+  .btn--compact {
+    width: auto;
+    min-width: 9.5rem;
+    min-height: 3.25rem;
+    padding-inline: 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  :lang(en).btn--compact {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+  }
+
+  .btn--compact::after {
+    inset: 4px;
+  }
+
+  /* Room for the bar, so it never covers the end of the page. */
+  .pdp:has(.stickybar) {
+    padding-bottom: 5rem;
+  }
+
   /* The collection becomes one clear flow: title, the large piece, two small ones,
      the detail, the button. */
   .collection {
