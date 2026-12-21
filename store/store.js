@@ -3,6 +3,7 @@
  * themselves once, and the product page (gallery, size, add to bag).
  *
  * Small on purpose. The page works without this file except for opening the menu.
+ * The bag itself lives in shop.js, which is loaded before this file.
  */
 ;(function () {
   'use strict'
@@ -52,30 +53,6 @@
       section.classList.add('is-in')
     })
   }
-
-  // ── The bag (a stand-in until the real one is built in step 5) ────────────
-  // Kept for the visit only, so the count in the header follows from page to page.
-  var bag = []
-  try {
-    bag = JSON.parse(sessionStorage.getItem('ool-bag') || '[]')
-  } catch (error) {
-    bag = []
-  }
-  var countNode = document.querySelector('.tool__count')
-
-  function showCount() {
-    if (countNode) countNode.textContent = String(bag.length)
-  }
-
-  function keep() {
-    try {
-      sessionStorage.setItem('ool-bag', JSON.stringify(bag))
-    } catch (error) {
-      /* private browsing: the count simply lasts for this page */
-    }
-    showCount()
-  }
-  showCount()
 
   // ── Product page: the gallery ─────────────────────────────────────────────
   // One photograph at a time. The browser does the moving (native scroll with snap),
@@ -164,11 +141,12 @@
 
   // ── Product page: choosing a size and adding to the bag ───────────────────
   var top = document.querySelector('[data-product]')
+  var shop = window.OOLShop
   if (top) {
     var product = {}
     try {
       product = JSON.parse(top.dataset.product)
-    } catch (error) {
+    } catch (_error) {
       product = {}
     }
     var sizes = top.querySelector('[data-sizes]')
@@ -176,14 +154,12 @@
     var stock = top.querySelector('[data-stock]')
     var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-add]'))
     var needText = hint ? hint.textContent : ''
+    var working = false
 
     var chosen = function () {
-      var input = sizes ? sizes.querySelector('input:checked') : null
-      return input ? input.value : sizes ? null : 'one'
-    }
-
-    var inBag = function () {
-      return bag.some(function (item) { return item.slug === product.slug && item.size === chosen() })
+      if (!sizes) return Object.keys(product.sizes || {})[0] || 'one'
+      var input = sizes.querySelector('input:checked')
+      return input ? input.value : null
     }
 
     var setState = function (state) {
@@ -191,14 +167,25 @@
     }
 
     var settle = function () {
-      var ready = chosen() !== null
+      var size = chosen()
+      var ready = size !== null
       buttons.forEach(function (button) {
         if (ready) button.removeAttribute('aria-disabled')
         else button.setAttribute('aria-disabled', 'true')
       })
       if (hint) hint.textContent = ready ? '' : needText
-      // A single piece can only be in the bag once.
-      setState(ready && product.kind === 'one_of_one' && inBag() ? 'in' : 'idle')
+      // Everything that exists of this piece is already in her bag: a single piece
+      // can be there once. The button then says so, and opens the bag.
+      setState(ready && shop && shop.cart.full(product.id, size) ? 'in' : 'idle')
+    }
+
+    /** The line of the bag for this piece in the chosen size: its snapshot. */
+    var snapshot = function (size) {
+      var line = { max: Math.max(1, Number((product.sizes || {})[size]) || 1), qty: 1, size: size }
+      Object.keys(product).forEach(function (key) {
+        if (key !== 'sizes') line[key] = product[key]
+      })
+      return line
     }
 
     if (sizes) {
@@ -224,22 +211,40 @@
           }
           return
         }
+        if (!shop || working) return
+        if (button.dataset.state === 'in') {
+          shop.openBag()
+          return
+        }
         if (button.dataset.state !== 'idle') return
 
+        // Three small beats, no more: the button works, says "added" while the bag in
+        // the header answers, and then the bag opens with the piece arriving in it.
+        working = true
         setState('busy')
-        // The real bag will answer here; for now the wait is only acted out.
+        var size = chosen()
         setTimeout(function () {
-          bag.push({ name: product.name, number: product.number, price: product.price, size: chosen(), slug: product.slug })
-          keep()
-          setState('done')
-          if (hint) hint.textContent = ''
-          setTimeout(function () {
-            setState(product.kind === 'one_of_one' ? 'in' : 'idle')
-          }, 2200)
-        }, 900)
+          shop.cart.add(snapshot(size)).then(function (result) {
+            if (hint) hint.textContent = ''
+            if (!result.ok) {
+              working = false
+              settle()
+              shop.openBag()
+              return
+            }
+            setState('done')
+            shop.greet()
+            setTimeout(function () {
+              working = false
+              settle()
+              shop.openBag(product.id + '|' + size)
+            }, 650)
+          })
+        }, 450)
       })
     })
 
+    if (shop) shop.cart.subscribe(function () { if (!working) settle() })
     settle()
 
     // "Size guide" opens the measurements and goes to them.
@@ -325,11 +330,20 @@
     if (menu.open) close(true)
   })
 
-  // Choosing a destination closes the menu (the language link leaves the page anyway).
+  // Choosing a destination closes the menu.
   menu.addEventListener('click', function (event) {
     var link = event.target.closest('a')
-    if (!link || link.hasAttribute('hreflang')) return
-    if (link.getAttribute('href') === '#') event.preventDefault() // not built yet
-    close(false)
+    if (!link) return
+    var href = link.getAttribute('href')
+    if (href.charAt(0) === '#') {
+      if (href === '#') event.preventDefault() // not built yet
+      close(false)
+      return
+    }
+    // Another page takes the place of the open menu in the history, so that Back
+    // returns to the page as it was, not to an open menu.
+    event.preventDefault()
+    finish()
+    location.replace(link.href)
   })
 })()

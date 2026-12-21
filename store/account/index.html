@@ -1,0 +1,317 @@
+<!doctype html>
+<html data-base="../" data-root="../" dir="rtl" lang="he">
+  <head><meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport" />
+    <meta content="noindex,nofollow" name="robots" />
+    <meta content="#fbf8f3" name="theme-color" />
+    <title>חשבון שלי · ONE OFF &amp; LACE</title>
+    <!-- No icon file yet: an empty one stops the browser asking for /favicon.ico. -->
+    <link href="data:," rel="icon" />
+    <link as="image" href="../assets/wordmark@2x.png" rel="preload" />
+    <link href="../store.css" rel="stylesheet" />
+    <link href="../shop.css" rel="stylesheet" />
+    <script>
+      // Sections reveal themselves only when scripts run; without them everything is simply there.
+      document.documentElement.classList.add('js')
+    </script>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">דילוג לתוכן</a>
+
+    <!-- ══ HEADER ══ -->
+    <header class="hdr" data-hdr>
+      <button aria-controls="menu" aria-expanded="false" aria-haspopup="dialog" class="hdr__menu" data-menu-open type="button">
+        <span aria-hidden="true" class="burger"><i></i><i></i><i></i></span>
+        <span class="hdr__label">תפריט</span>
+      </button>
+
+      <a aria-label="ONE OFF &amp; LACE — לדף הבית" class="hdr__logo" href="../"><span class="mark mark--word"></span></a>
+
+      <nav aria-label="חשבון וסל" class="hdr__tools">
+        <a aria-label="חשבון" class="tool" data-account href="../account/login/"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20.2c.9-3.9 3.8-6 7.4-6s6.500 2.100 7.400 6"/></svg><span class="tool__label">חשבון</span></a>
+        <a aria-label="סל הקניות" class="tool tool--bag" data-bag-open href="../cart/"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linejoin="round" stroke-width="1.3" viewBox="0 0 24 24" width="24"><path d="M5.200 8.300h13.600l.9 12.200H4.300z"/><path d="M8.800 10.800V7.300a3.200 3.200 0 0 1 6.400 0v3.500" stroke-linecap="round"/></svg><span class="tool__label">סל</span><span aria-hidden="true" class="tool__count" data-bag-number>0</span></a>
+      </nav>
+    </header>
+
+    <!-- ══ MENU ══ -->
+    <dialog aria-label="תפריט ראשי" class="menu" data-menu id="menu">
+      <div class="menu__bar">
+        <button class="hdr__menu menu__close" data-menu-close type="button">
+          <span aria-hidden="true" class="cross"><i></i><i></i></span>
+          <span class="hdr__label">סגירה</span>
+        </button>
+        <span aria-label="ONE OFF &amp; LACE" class="mark mark--word menu__logo" role="img"></span>
+        <div class="menu__meta">
+          <a data-account href="../account/login/">חשבון שלי</a>
+          <a href="../en/account/" hreflang="en" lang="en" title="Switch to English">English</a>
+        </div>
+      </div>
+
+      <div class="menu__body">
+        <form class="menu__search" onsubmit="return false" role="search">
+          <label class="sr" for="menu-search">חיפוש</label>
+          <input autocomplete="off" enterkeyhint="search" id="menu-search" placeholder="מה לחפש?" type="search" />
+          <button aria-label="חיפוש" type="submit"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="22"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.600 15.600 4.600 4.600"/></svg></button>
+        </form>
+
+        <nav aria-label="קטגוריות" class="menu__cats">
+          <ul>
+            <li style="--i:0"><a href="#">קולקציה חדשה</a></li>
+            <li style="--i:1"><a href="#">שמלות</a></li>
+            <li style="--i:2"><a href="#">סטים</a></li>
+            <li style="--i:3"><a href="#">עליוניות וז׳קטים</a></li>
+            <li style="--i:4"><a href="#">תיקים</a></li>
+            <li style="--i:5"><a href="#">אקססוריז</a></li>
+            <li style="--i:6"><a class="is-sale" href="#">SALE</a></li>
+            <li style="--i:7"><a class="is-latin" href="#">ONE OF</a></li>
+            <li style="--i:8"><a class="is-quiet" href="#">ארכיון</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="menu-service" class="menu__group menu__group--service">
+          <h2 id="menu-service">שירות</h2>
+          <ul>
+              <li style="--i:0"><a href="#">מדריך מידות</a></li>
+              <li style="--i:1"><a href="#">משלוחים</a></li>
+              <li style="--i:2"><a href="#">החלפות והחזרות</a></li>
+              <li style="--i:3"><a href="#">שאלות נפוצות</a></li>
+              <li style="--i:4"><a href="#">יצירת קשר</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="menu-info" class="menu__group menu__group--info">
+          <h2 id="menu-info">מידע</h2>
+          <ul>
+              <li style="--i:0"><a href="#">על שגית</a></li>
+              <li style="--i:1"><a href="#">מדידות בסטודיו</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="menu-policies" class="menu__group menu__group--fine">
+          <h2 id="menu-policies">מדיניות</h2>
+          <ul>
+              <li style="--i:0"><a href="#">מדיניות פרטיות</a></li>
+              <li style="--i:1"><a href="#">תנאי שימוש</a></li>
+              <li style="--i:2"><a href="#">מדיניות משלוחים</a></li>
+              <li style="--i:3"><a href="#">מדיניות החזרות</a></li>
+              <li style="--i:4"><a href="#">נגישות</a></li>
+              <li style="--i:5"><a href="#">Cookies</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <span aria-label="Sagit Agam" class="mark mark--sign menu__sign" role="img"></span>
+      <img alt="" class="menu__flora" decoding="async" loading="lazy" src="../assets/floral-end.webp" />
+    </dialog>
+
+    <main id="main" class="shopmain">
+<div class="shop acct" data-account-page>
+        <header class="shop__head">
+          <p class="eyebrow">חשבון שלי</p>
+          <h1 class="title">שלום, נועה</h1>
+        </header>
+        <p class="preview-note"><span>תצוגה מקדימה</span>תצוגה בלבד: הלקוחה, הכתובות וההזמנות הן דוגמה.</p>
+
+        <div class="acct__grid">
+          <nav aria-label="חלקי החשבון" class="acct__nav">
+            <a href="#orders">הזמנות</a>
+            <a href="#addresses">כתובות</a>
+            <a href="#details">פרטים</a>
+            <a href="#wishlist">רשימת משאלות</a>
+            <button data-signout type="button">יציאה</button>
+          </nav>
+
+          <div class="acct__main">
+            <section aria-labelledby="orders-title" class="acct__part" id="orders">
+              <h2 class="acct__title" id="orders-title">הזמנות</h2>
+              <div class="orders">
+                <details class="order" open>
+            <summary>
+              <span class="order__no"><span class="sr">הזמנה </span><bdi dir="ltr">OOL-2026-000117</bdi></span>
+              <span class="order__date"><span class="sr">תאריך: </span>14 בדצמבר 2026</span>
+              <span class="order__status order__status--shipped"><span class="sr">סטטוס: </span>בדרך אלייך</span>
+              <span class="order__sum"><span class="sr">סכום: </span><bdi>₪ 2,835</bdi></span>
+              <i aria-hidden="true"></i>
+            </summary>
+            <div class="order__body">
+              <ul class="lines"><li class="line" data-line="001-embroidered-jacket-coral|M"><a class="line__img" href="../product/001-embroidered-jacket-coral/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../assets/coral-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">ONE OF</span><span class="card__no" dir="ltr">N° 001</span></p><h3 class="line__name"><a href="../product/001-embroidered-jacket-coral/">ז׳קט רקום בכתום</a></h3><p class="line__facts">מידה M · כתום, אדום וירוק עמום</p></div><p class="line__price"><bdi>₪ 2,800</bdi></p></li></ul>
+              <dl class="sums"><div><dt>סכום ביניים</dt><dd><bdi>₪ 2,800</bdi></dd></div><div><dt>משלוח</dt><dd><bdi>₪ 35</bdi></dd></div><div class="sums__total"><dt>סה״כ לתשלום</dt><dd><bdi>₪ 2,835</bdi></dd></div></dl>
+              <p class="order__ship">משלוח עד הבית</p>
+              <p class="order__track"><a class="link" href="#"><span>מעקב משלוח</span><i aria-hidden="true"></i></a><small>קישור המעקב יופיע כאן כשהמשלוח יחובר.</small></p>
+            </div>
+          </details>
+                <details class="order">
+            <summary>
+              <span class="order__no"><span class="sr">הזמנה </span><bdi dir="ltr">OOL-2026-000098</bdi></span>
+              <span class="order__date"><span class="sr">תאריך: </span>2 בנובמבר 2026</span>
+              <span class="order__status order__status--delivered"><span class="sr">סטטוס: </span>נמסרה</span>
+              <span class="order__sum"><span class="sr">סכום: </span><bdi>₪ 700</bdi></span>
+              <i aria-hidden="true"></i>
+            </summary>
+            <div class="order__body">
+              <ul class="lines"><li class="line" data-line="003-embroidered-crossbody-bag|one"><a class="line__img" href="../product/003-embroidered-crossbody-bag/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../assets/bag-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">Limited</span><span class="card__no" dir="ltr">N° 003</span></p><h3 class="line__name"><a href="../product/003-embroidered-crossbody-bag/">תיק צד רקום</a></h3><p class="line__facts">מידה אחת · בורדו, ורוד ותכלת</p></div><p class="line__price"><bdi>₪ 680</bdi></p></li></ul>
+              <dl class="sums"><div><dt>סכום ביניים</dt><dd><bdi>₪ 680</bdi></dd></div><div><dt>משלוח</dt><dd><bdi>₪ 20</bdi></dd></div><div class="sums__total"><dt>סה״כ לתשלום</dt><dd><bdi>₪ 700</bdi></dd></div></dl>
+              <p class="order__ship">נקודת איסוף או לוקר</p>
+              
+            </div>
+          </details>
+              </div>
+            </section>
+
+            <section aria-labelledby="addresses-title" class="acct__part" id="addresses">
+              <h2 class="acct__title" id="addresses-title">כתובות</h2>
+              <ul class="addrs" data-addrs data-apartment-word="דירה">
+                <li class="addr" data-addr data-apartment="4" data-city="תל אביב" data-number="12" data-postal="6100000" data-street="רחוב לדוגמה">
+            <p class="addr__tag" data-addr-tag>ברירת מחדל</p>
+            <p class="addr__text" data-addr-text>רחוב לדוגמה 12, דירה 4<br />תל אביב 6100000</p>
+            <p class="addr__acts">
+              <button class="textbtn" data-addr-edit type="button">עריכה<span class="sr"> 1</span></button>
+              <button class="textbtn" data-addr-default type="button" hidden>קביעה כברירת מחדל<span class="sr"> 1</span></button>
+              <button class="textbtn" data-addr-delete type="button">מחיקה<span class="sr"> 1</span></button>
+            </p>
+            <p class="addr__ask" data-addr-ask hidden><span>למחוק את הכתובת?</span> <button class="textbtn" data-addr-yes type="button">כן, למחוק</button> <button class="textbtn" data-addr-no type="button">ביטול</button></p>
+          </li>
+                <li class="addr" data-addr data-apartment="" data-city="חיפה" data-number="3" data-postal="" data-street="שדרת הדוגמה">
+            <p class="addr__tag" data-addr-tag hidden>ברירת מחדל</p>
+            <p class="addr__text" data-addr-text>שדרת הדוגמה 3<br />חיפה</p>
+            <p class="addr__acts">
+              <button class="textbtn" data-addr-edit type="button">עריכה<span class="sr"> 2</span></button>
+              <button class="textbtn" data-addr-default type="button">קביעה כברירת מחדל<span class="sr"> 2</span></button>
+              <button class="textbtn" data-addr-delete type="button">מחיקה<span class="sr"> 2</span></button>
+            </p>
+            <p class="addr__ask" data-addr-ask hidden><span>למחוק את הכתובת?</span> <button class="textbtn" data-addr-yes type="button">כן, למחוק</button> <button class="textbtn" data-addr-no type="button">ביטול</button></p>
+          </li>
+              </ul>
+              <details class="addr-form" data-addr-form>
+                <summary><span data-addr-form-title data-add="הוספת כתובת" data-edit="עריכת כתובת">הוספת כתובת</span><i aria-hidden="true"></i></summary>
+                <form data-form data-auth="address" method="post">
+                  <div class="fields">
+                    <div class="field" data-field>
+              <label for="street">רחוב</label>
+              <input aria-describedby="street-error" autocomplete="address-line1" data-rules="required" data-msg-required="נא להזין שם רחוב" id="street" name="street" required type="text" />
+              
+              <p class="field__error" hidden id="street-error"></p>
+            </div>
+                    <div class="field" data-field>
+              <label for="house-number">מספר בית</label>
+              <input aria-describedby="house-number-error" data-rules="required" data-msg-required="נא להזין מספר בית" id="house-number" name="house-number" required type="text" />
+              
+              <p class="field__error" hidden id="house-number-error"></p>
+            </div>
+                    <div class="field" data-field>
+              <label for="apartment">דירה <span class="field__opt">(לא חובה)</span></label>
+              <input aria-describedby="apartment-error" autocomplete="address-line2" data-rules="" id="apartment" name="apartment" type="text" />
+              
+              <p class="field__error" hidden id="apartment-error"></p>
+            </div>
+                    <div class="field" data-field>
+              <label for="city">עיר</label>
+              <input aria-describedby="city-error" autocomplete="address-level2" data-rules="required" data-msg-required="נא להזין עיר" id="city" name="city" required type="text" />
+              
+              <p class="field__error" hidden id="city-error"></p>
+            </div>
+                    <div class="field" data-field>
+              <label for="postal">מיקוד <span class="field__opt">(לא חובה)</span></label>
+              <input aria-describedby="postal-error" autocomplete="postal-code" data-rules="postal" data-msg-bad="מיקוד בישראל הוא 7 ספרות" id="postal" name="postal" dir="ltr" maxlength="7" inputmode="numeric" type="text" />
+              
+              <p class="field__error" hidden id="postal-error"></p>
+            </div>
+                  </div>
+                  <p class="form__status" data-form-status role="alert"></p>
+                  <button class="btn btn--primary" type="submit" disabled><span class="btn__label"><span>שמירת הכתובת</span><span aria-hidden="true">שמירת הכתובת</span></span><span aria-hidden="true" class="btn__arrow"></span></button>
+                </form>
+              </details>
+            </section>
+
+            <section aria-labelledby="details-title" class="acct__part" id="details">
+              <h2 class="acct__title" id="details-title">פרטים</h2>
+              <form data-auth="details" data-form method="post">
+                <div class="fields">
+                  <div class="field" data-field>
+              <label for="first-name">שם פרטי</label>
+              <input aria-describedby="first-name-error" autocomplete="given-name" data-rules="required" data-msg-required="נא להזין שם פרטי" id="first-name" name="first-name" required value="נועה" type="text" />
+              
+              <p class="field__error" hidden id="first-name-error"></p>
+            </div>
+                  <div class="field" data-field>
+              <label for="last-name">שם משפחה</label>
+              <input aria-describedby="last-name-error" autocomplete="family-name" data-rules="required" data-msg-required="נא להזין שם משפחה" id="last-name" name="last-name" required value="לוי" type="text" />
+              
+              <p class="field__error" hidden id="last-name-error"></p>
+            </div>
+                  <div class="field field--wide" data-field>
+              <label for="email">אימייל</label>
+              <input aria-describedby="email-error" autocomplete="email" data-rules="required email" data-msg-bad="נא להזין כתובת אימייל תקינה, לדוגמה name@example.com" data-msg-required="נא להזין כתובת אימייל" id="email" name="email" required autocapitalize="off" dir="ltr" spellcheck="false" value="noa@example.com" inputmode="email" type="email" />
+              
+              <p class="field__error" hidden id="email-error"></p>
+            </div>
+                  <div class="field field--wide" data-field>
+              <label for="phone">טלפון נייד</label>
+              <input aria-describedby="phone-error" autocomplete="tel" data-rules="required phone" data-msg-bad="נא להזין מספר טלפון תקין" data-msg-required="נא להזין מספר טלפון" id="phone" name="phone" required dir="ltr" value="050-0000000" inputmode="tel" type="tel" />
+              
+              <p class="field__error" hidden id="phone-error"></p>
+            </div>
+                </div>
+                <p class="form__status" data-form-status role="alert"></p>
+                <p class="form__done" data-form-done hidden role="status"></p>
+                <button class="btn btn--primary" type="submit" disabled><span class="btn__label"><span>שמירה</span><span aria-hidden="true">שמירה</span></span><span aria-hidden="true" class="btn__arrow"></span></button>
+              </form>
+            </section>
+
+            <section aria-labelledby="wishlist-title" class="acct__part" id="wishlist">
+              <h2 class="acct__title" id="wishlist-title">רשימת משאלות</h2>
+              <p class="acct__quiet">בקרוב: מקום לשמור בו פריטים שאהבת.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer aria-label="תחתית האתר" class="ftr">
+      <div class="ftr__brand">
+        <span aria-label="ONE OFF &amp; LACE" class="mark mark--word" role="img"></span>
+        <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
+      </div>
+
+      <nav aria-labelledby="ftr-shop" class="ftr__col">
+        <h2 id="ftr-shop">חנות</h2>
+        <ul><li><a href="#">קולקציה חדשה</a></li><li><a href="#">תיקים</a></li><li><a href="#">אקססוריז</a></li><li><a href="#" dir="ltr" lang="en">SALE</a></li><li><a href="#" dir="ltr" lang="en">ONE OF</a></li></ul>
+      </nav>
+
+      <nav aria-labelledby="ftr-service" class="ftr__col">
+        <h2 id="ftr-service">שירות</h2>
+        <ul><li><a data-account href="../account/login/">חשבון</a></li><li><a href="#">משלוחים</a></li><li><a href="#">החזרות</a></li><li><a href="#">מדריך מידות</a></li><li><a href="#">שאלות נפוצות</a></li><li><a href="#">יצירת קשר</a></li></ul>
+      </nav>
+
+      <nav aria-labelledby="ftr-legal" class="ftr__col">
+        <h2 id="ftr-legal">מידע</h2>
+        <ul><li><a href="#">פרטיות</a></li><li><a href="#">תנאי שימוש</a></li><li><a href="#">נגישות</a></li></ul>
+      </nav>
+
+      <div class="ftr__base">
+        <p class="ftr__lang"><span aria-current="true" lang="he">עברית</span><span aria-hidden="true">/</span><a href="../en/account/" hreflang="en" lang="en" title="Switch to English">English</a></p>
+        <p class="ftr__rights"><span dir="ltr">© 2026 ONE OFF &amp; LACE</span> · כל הזכויות שמורות</p>
+      </div>
+    </footer>
+
+    <!-- ══ THE BAG: a drawer beside the page, a sheet on a phone ══ -->
+    <dialog aria-labelledby="bag-title" class="bag" data-bag id="bag">
+      <header class="bag__head">
+        <h2 class="bag__title" id="bag-title">הסל שלך</h2>
+        <p class="bag__count" data-bag-count></p>
+        <button aria-label="סגירה" class="bag__close" data-bag-close type="button"><span aria-hidden="true" class="cross"><i></i><i></i></span></button>
+      </header>
+      <div class="bag__body" data-bag-body></div>
+      <div class="bag__foot" data-bag-foot hidden></div>
+      <p aria-live="polite" class="sr" data-bag-live></p>
+    </dialog>
+
+    <script id="shop-text" type="application/json">{"account":{"hello":"שלום, {name}"},"cart":{"emptyTitle":"הבחירות שלך יחכו כאן","free":"ללא עלות","items":"{n} פריטים","kind":{"limited":"Limited","one_of_one":"ONE OF","regular":""},"less":"פחות","more":"עוד אחד","now":"מחיר נוכחי","oneItem":"פריט אחד","oneSize":"מידה אחת","quantity":"כמות","remove":"הסרה","sale":"SALE","shipping":"משלוח","shippingChoose":"לפי שיטת המשלוח","shippingLater":"משלוח יחושב בהמשך.","single":"פריט יחיד","size":"מידה","subtotal":"סכום ביניים","toCollection":"לקולקציה החדשה","total":"סה״כ לתשלום","unavailable":"הפריט כבר אינו זמין","unavailableFix":"יש להסיר את הפריט שאינו זמין כדי להמשיך לתשלום.","was":"מחיר קודם"},"confirmation":{"steps":["אישור ההזמנה יישלח אלייך באימייל.","הפריטים ייארזו בסטודיו.","כשההזמנה תצא לדרך יישלח אלייך קישור למעקב."],"stepsStudio":["אישור ההזמנה יישלח אלייך באימייל.","הפריטים ייארזו בסטודיו.","ניצור איתך קשר כדי לתאם את האיסוף."],"thanksName":"תודה, {name}","title":"תודה"},"checkout":{"apartment":"דירה","complete":"השלמת ההזמנה","guest":"אפשר להזמין בלי חשבון.","haveAccount":"יש לך חשבון? כניסה","modes":{"home":{"name":"משלוח עד הבית","note":"2–4 ימי עסקים"},"point":{"name":"נקודת איסוף או לוקר","note":"2–5 ימי עסקים"},"studio":{"name":"איסוף מהסטודיו","note":"בתיאום מראש"}},"notYou":"יציאה מהחשבון"},"ui":{"added":"{name} נוסף לסל","bagAria":"סל הקניות, {count}","checkout":"לתשלום","emptyBag":"הסל ריק","fixMany":"נשארו {n} שדות לתיקון.","fixOne":"נשאר שדה אחד לתיקון.","fullCart":"לסל המלא","gateBlocked":"אחד הפריטים בסל כבר אינו זמין. יש להסיר אותו מהסל כדי להמשיך.","gateEmpty":"אין עדיין פריטים בסל.","keepShopping":"להמשך קנייה","memberAs":"מחוברת בתור {name}","processing":"רגע אחד…","removed":"{name} הוסר מהסל","saved":"נשמר. (תצוגה בלבד: הפרטים לא נשמרו באמת.)","toCart":"חזרה לסל","sent":"אם יש חשבון עם הכתובת הזו, יישלח אליה קישור לבחירת סיסמה חדשה. (תצוגה בלבד: לא נשלח מייל.)"}}</script>
+    <script defer src="../assets/demo.js"></script>
+    <script defer src="../cart-view.js"></script>
+    <script defer src="../shop.js"></script>
+    <script defer src="../store.js"></script>
+  </body>
+</html>

@@ -1,0 +1,347 @@
+<!doctype html>
+<html data-base="../../" data-root="../" dir="ltr" lang="en">
+  <head><meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport" />
+    <meta content="noindex,nofollow" name="robots" />
+    <meta content="#fbf8f3" name="theme-color" />
+    <title>Checkout · ONE OFF &amp; LACE</title>
+    <!-- No icon file yet: an empty one stops the browser asking for /favicon.ico. -->
+    <link href="data:," rel="icon" />
+    <link as="image" href="../../assets/wordmark@2x.png" rel="preload" />
+    <link href="../../store.css" rel="stylesheet" />
+    <link href="../../shop.css" rel="stylesheet" />
+    <script>
+      // Sections reveal themselves only when scripts run; without them everything is simply there.
+      document.documentElement.classList.add('js')
+    </script>
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- ══ HEADER ══ -->
+    <header class="hdr" data-hdr>
+      <button aria-controls="menu" aria-expanded="false" aria-haspopup="dialog" class="hdr__menu" data-menu-open type="button">
+        <span aria-hidden="true" class="burger"><i></i><i></i><i></i></span>
+        <span class="hdr__label">Menu</span>
+      </button>
+
+      <a aria-label="ONE OFF &amp; LACE — home" class="hdr__logo" href="../"><span class="mark mark--word"></span></a>
+
+      <nav aria-label="Account and bag" class="hdr__tools">
+        <a aria-label="Account" class="tool" data-account href="../account/login/"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20.2c.9-3.9 3.8-6 7.4-6s6.500 2.100 7.400 6"/></svg><span class="tool__label">Account</span></a>
+        <a aria-label="Shopping bag" class="tool tool--bag" data-bag-open href="../cart/"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linejoin="round" stroke-width="1.3" viewBox="0 0 24 24" width="24"><path d="M5.200 8.300h13.600l.9 12.200H4.300z"/><path d="M8.800 10.800V7.300a3.200 3.200 0 0 1 6.400 0v3.500" stroke-linecap="round"/></svg><span class="tool__label">Bag</span><span aria-hidden="true" class="tool__count" data-bag-number>0</span></a>
+      </nav>
+    </header>
+
+    <!-- ══ MENU ══ -->
+    <dialog aria-label="Main menu" class="menu" data-menu id="menu">
+      <div class="menu__bar">
+        <button class="hdr__menu menu__close" data-menu-close type="button">
+          <span aria-hidden="true" class="cross"><i></i><i></i></span>
+          <span class="hdr__label">Close</span>
+        </button>
+        <span aria-label="ONE OFF &amp; LACE" class="mark mark--word menu__logo" role="img"></span>
+        <div class="menu__meta">
+          <a data-account href="../account/login/">My account</a>
+          <a href="../../checkout/" hreflang="he" lang="he" title="מעבר לעברית">עברית</a>
+        </div>
+      </div>
+
+      <div class="menu__body">
+        <form class="menu__search" onsubmit="return false" role="search">
+          <label class="sr" for="menu-search">Search</label>
+          <input autocomplete="off" enterkeyhint="search" id="menu-search" placeholder="What are you looking for?" type="search" />
+          <button aria-label="Search" type="submit"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="22"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.600 15.600 4.600 4.600"/></svg></button>
+        </form>
+
+        <nav aria-label="Categories" class="menu__cats">
+          <ul>
+            <li style="--i:0"><a href="#">New Collection</a></li>
+            <li style="--i:1"><a href="#">Dresses</a></li>
+            <li style="--i:2"><a href="#">Sets</a></li>
+            <li style="--i:3"><a href="#">Tops &amp; Jackets</a></li>
+            <li style="--i:4"><a href="#">Bags</a></li>
+            <li style="--i:5"><a href="#">Accessories</a></li>
+            <li style="--i:6"><a class="is-sale" href="#">SALE</a></li>
+            <li style="--i:7"><a class="is-latin" href="#">ONE OF</a></li>
+            <li style="--i:8"><a class="is-quiet" href="#">Archive</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="menu-service" class="menu__group menu__group--service">
+          <h2 id="menu-service">Service</h2>
+          <ul>
+              <li style="--i:0"><a href="#">Size guide</a></li>
+              <li style="--i:1"><a href="#">Shipping</a></li>
+              <li style="--i:2"><a href="#">Exchanges &amp; returns</a></li>
+              <li style="--i:3"><a href="#">FAQ</a></li>
+              <li style="--i:4"><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="menu-info" class="menu__group menu__group--info">
+          <h2 id="menu-info">Information</h2>
+          <ul>
+              <li style="--i:0"><a href="#">About Sagit</a></li>
+              <li style="--i:1"><a href="#">Studio fittings</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="menu-policies" class="menu__group menu__group--fine">
+          <h2 id="menu-policies">Policies</h2>
+          <ul>
+              <li style="--i:0"><a href="#">Privacy policy</a></li>
+              <li style="--i:1"><a href="#">Terms of use</a></li>
+              <li style="--i:2"><a href="#">Shipping policy</a></li>
+              <li style="--i:3"><a href="#">Returns policy</a></li>
+              <li style="--i:4"><a href="#">Accessibility</a></li>
+              <li style="--i:5"><a href="#">Cookies</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <span aria-label="Sagit Agam" class="mark mark--sign menu__sign" role="img"></span>
+      <img alt="" class="menu__flora" decoding="async" loading="lazy" src="../../assets/floral-end.webp" />
+    </dialog>
+
+    <main id="main" class="shopmain">
+<div class="shop co" data-checkout>
+        <header class="shop__head">
+          <h1 class="title">Checkout</h1>
+          <a class="shop__back" href="../cart/">Back to the bag</a>
+        </header>
+
+        <noscript><p class="notice">Please turn on JavaScript in your browser to use the bag and the checkout.</p></noscript>
+        <div class="co__gate" data-co-gate hidden></div>
+
+        <div class="co__grid" data-co-main>
+          <!-- The order, always in reach: open beside the form on a wide screen, folded
+               above it on a phone. -->
+          <aside class="co__aside">
+            <details class="co__summary" data-co-summary open>
+              <summary><span class="co__summary-title">Order summary</span><span class="co__summary-total" data-co-top></span><i aria-hidden="true"></i></summary>
+              <div class="co__summary-body">
+                <div data-co-lines></div>
+                <div data-co-sums></div>
+              </div>
+            </details>
+          </aside>
+
+          <form class="co__form" data-co-form data-form method="post">
+            <!-- Where the fast ways to pay will stand. Not connected, and said so. -->
+            <section aria-labelledby="co-express" class="express">
+              <h2 class="express__title" id="co-express">Express checkout</h2>
+              <div class="express__row"><button class="express__btn" disabled type="button"><span dir="ltr" lang="en">Apple Pay</span><small>Soon</small></button><button class="express__btn" disabled type="button"><span dir="ltr" lang="en">Google Pay</span><small>Soon</small></button><button class="express__btn" disabled type="button"><span dir="ltr" lang="en">Bit</span><small>Soon</small></button></div>
+              <p class="preview-note"><span>Preview</span>Preview only: Apple Pay, Google Pay and Bit are not connected yet and do not work.</p>
+              <p class="express__or"><span>or fill in your details</span></p>
+            </section>
+
+            <section aria-labelledby="co-details" class="step">
+              <h2 class="step__title" id="co-details">Your details</h2>
+              <p class="step__aside" data-co-who><span>You can order without an account.</span> <a href="../account/login/?next=checkout">Have an account? Sign in</a></p>
+              <div class="fields">
+                <div class="field" data-field>
+              <label for="first-name">First name</label>
+              <input aria-describedby="first-name-error" autocomplete="given-name" data-rules="required" data-msg-required="Please enter your first name" id="first-name" name="first-name" required type="text" />
+              
+              <p class="field__error" hidden id="first-name-error"></p>
+            </div>
+                <div class="field" data-field>
+              <label for="last-name">Last name</label>
+              <input aria-describedby="last-name-error" autocomplete="family-name" data-rules="required" data-msg-required="Please enter your last name" id="last-name" name="last-name" required type="text" />
+              
+              <p class="field__error" hidden id="last-name-error"></p>
+            </div>
+                <div class="field field--wide" data-field>
+              <label for="email">Email</label>
+              <input aria-describedby="email-hint email-error" autocomplete="email" data-rules="required email" data-msg-bad="Please enter a valid email address, for example name@example.com" data-msg-required="Please enter your email address" id="email" name="email" required autocapitalize="off" dir="ltr" spellcheck="false" inputmode="email" type="email" />
+              <p class="field__hint" id="email-hint">For the order confirmation and shipping updates.</p>
+              <p class="field__error" hidden id="email-error"></p>
+            </div>
+                <div class="field field--wide" data-field>
+              <label for="phone">Mobile phone</label>
+              <input aria-describedby="phone-hint phone-error" autocomplete="tel" data-rules="required phone" data-msg-bad="Please enter a valid phone number" data-msg-required="Please enter your phone number" id="phone" name="phone" required dir="ltr" inputmode="tel" type="tel" />
+              <p class="field__hint" id="phone-hint">Only to arrange the delivery.</p>
+              <p class="field__error" hidden id="phone-error"></p>
+            </div>
+              </div>
+            </section>
+
+            <section aria-labelledby="co-shipping" class="step">
+              <h2 class="step__title" id="co-shipping">Shipping</h2>
+              <div aria-labelledby="co-shipping" class="opts" role="radiogroup">
+                <label class="opt">
+                <input checked data-mode data-price="35" name="shipping" type="radio" value="home" />
+                <span class="opt__text"><span class="opt__name">Delivery to your door</span><span class="opt__note">2–4 business days</span></span>
+                <span class="opt__price"><bdi>₪ 35</bdi></span>
+              </label>
+                <label class="opt">
+                <input data-mode data-price="20" name="shipping" type="radio" value="point" />
+                <span class="opt__text"><span class="opt__name">Pickup point or locker</span><span class="opt__note">2–5 business days</span></span>
+                <span class="opt__price"><bdi>₪ 20</bdi></span>
+              </label>
+                <label class="opt">
+                <input data-mode data-price="0" name="shipping" type="radio" value="studio" />
+                <span class="opt__text"><span class="opt__name">Collection from the studio</span><span class="opt__note">By appointment</span></span>
+                <span class="opt__price">Free</span>
+              </label>
+              </div>
+            </section>
+
+            <section aria-labelledby="co-address" class="step" data-for="home">
+              <h2 class="step__title" id="co-address">Delivery address</h2>
+              <!-- Address completion will attach here later; until then the fields are few and the browser fills them. -->
+              <div class="fields">
+                <div class="field" data-field>
+              <label for="street">Street</label>
+              <input aria-describedby="street-error" autocomplete="address-line1" data-rules="required" data-msg-required="Please enter the street name" id="street" name="street" required type="text" />
+              
+              <p class="field__error" hidden id="street-error"></p>
+            </div>
+                <div class="field" data-field>
+              <label for="house-number">House number</label>
+              <input aria-describedby="house-number-error" data-rules="required" data-msg-required="Please enter the house number" id="house-number" name="house-number" required type="text" />
+              
+              <p class="field__error" hidden id="house-number-error"></p>
+            </div>
+                <div class="field" data-field>
+              <label for="apartment">Apartment <span class="field__opt">(optional)</span></label>
+              <input aria-describedby="apartment-error" autocomplete="address-line2" data-rules="" id="apartment" name="apartment" type="text" />
+              
+              <p class="field__error" hidden id="apartment-error"></p>
+            </div>
+                <div class="field" data-field>
+              <label for="city">City</label>
+              <input aria-describedby="city-error" autocomplete="address-level2" data-rules="required" data-msg-required="Please enter the city" id="city" name="city" required type="text" />
+              
+              <p class="field__error" hidden id="city-error"></p>
+            </div>
+                <div class="field" data-field>
+              <label for="postal">Postal code <span class="field__opt">(optional)</span></label>
+              <input aria-describedby="postal-error" autocomplete="postal-code" data-rules="postal" data-msg-bad="A postal code in Israel has 7 digits" id="postal" name="postal" dir="ltr" maxlength="7" inputmode="numeric" type="text" />
+              
+              <p class="field__error" hidden id="postal-error"></p>
+            </div>
+                <div class="field field--wide" data-field>
+              <label for="courier-note">Note for the courier <span class="field__opt">(optional)</span></label>
+              <textarea aria-describedby="courier-note-hint courier-note-error" data-rules="" id="courier-note" name="courier-note" rows="2"></textarea>
+              <p class="field__hint" id="courier-note-hint">An entry code, a floor, or anything that helps find you.</p>
+              <p class="field__error" hidden id="courier-note-error"></p>
+            </div>
+              </div>
+            </section>
+
+            <section aria-labelledby="co-point" class="step" data-for="point" hidden>
+              <h2 class="step__title" id="co-point">Pickup point</h2>
+              <div class="fields">
+                <div class="field field--wide" data-field>
+                  <label for="point-city">City</label>
+                  <select aria-describedby="point-city-error" data-msg-required="Please choose a city" data-point-city data-rules="required" id="point-city" name="point-city" required>
+                    <option value="">Choose a city</option>
+                    <option value="0">Tel Aviv</option><option value="1">Jerusalem</option><option value="2">Haifa</option>
+                  </select>
+                  <p class="field__error" hidden id="point-city-error"></p>
+                </div>
+              </div>
+              <fieldset aria-describedby="point-error" class="opts opts--points" data-field data-msg-required="Please choose a pickup point" data-points data-rules="choice" hidden>
+                <legend class="sr">Choose a point</legend>
+                <div data-points-list></div>
+                <p class="field__error" hidden id="point-error"></p>
+              </fieldset>
+              <p class="preview-note"><span>Preview</span>Example points. The real list will come from the courier.</p>
+            </section>
+
+            <section aria-labelledby="co-studio" class="step" data-for="studio" hidden>
+              <h2 class="step__title" id="co-studio">Collection from the studio</h2>
+              <ul class="plain"><li>No address is needed.</li><li>We will contact you when the order is ready and agree a time together.</li><li>Exact directions will be sent to you before the collection.</li></ul>
+              <p class="preview-note"><span>Preview</span>The area of the studio will appear here once approved.</p>
+            </section>
+
+            <section aria-labelledby="co-payment" class="step">
+              <h2 class="step__title" id="co-payment">Payment</h2>
+              <div aria-labelledby="co-payment" class="opts" role="radiogroup">
+                <label class="opt">
+                <input checked name="payment" type="radio" value="card" />
+                <span class="opt__text"><span class="opt__name">Credit card</span><span class="opt__note">Card details are entered on the payment provider’s secure page, not on this site.</span></span>
+                
+              </label>
+                <label class="opt is-soon">
+                <input disabled name="payment" type="radio" value="bit" />
+                <span class="opt__text"><span class="opt__name" dir="ltr" lang="en">Bit</span></span>
+                <span class="opt__soon">Soon</span>
+              </label>
+                <label class="opt is-soon">
+                <input disabled name="payment" type="radio" value="apple" />
+                <span class="opt__text"><span class="opt__name" dir="ltr" lang="en">Apple Pay</span></span>
+                <span class="opt__soon">Soon</span>
+              </label>
+                <label class="opt is-soon">
+                <input disabled name="payment" type="radio" value="google" />
+                <span class="opt__text"><span class="opt__name" dir="ltr" lang="en">Google Pay</span></span>
+                <span class="opt__soon">Soon</span>
+              </label>
+              </div>
+              <p class="preview-note"><span>Preview</span>Preview only: no payment provider is connected and nothing will be charged.</p>
+            </section>
+
+            <section aria-labelledby="co-review" class="step step--last">
+              <h2 class="step__title" id="co-review">Summary</h2>
+              <div data-co-final></div>
+              <p class="co__terms">By completing the order you accept the terms of use and the returns policy.</p>
+              <p class="form__status" data-form-status role="alert"></p>
+              <button class="btn btn--primary btn--xl btn--wide" type="submit" data-co-submit disabled><span class="btn__label"><span>Complete the order</span><span aria-hidden="true">Complete the order</span></span><span aria-hidden="true" class="btn__arrow"></span></button>
+              <p class="preview-note"><span>Preview</span>Preview: pressing this will not charge you and will not place a real order.</p>
+            </section>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer aria-label="Footer" class="ftr">
+      <div class="ftr__brand">
+        <span aria-label="ONE OFF &amp; LACE" class="mark mark--word" role="img"></span>
+        <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
+      </div>
+
+      <nav aria-labelledby="ftr-shop" class="ftr__col">
+        <h2 id="ftr-shop">Shop</h2>
+        <ul><li><a href="#">New Collection</a></li><li><a href="#">Bags</a></li><li><a href="#">Accessories</a></li><li><a href="#" dir="ltr" lang="en">SALE</a></li><li><a href="#" dir="ltr" lang="en">ONE OF</a></li></ul>
+      </nav>
+
+      <nav aria-labelledby="ftr-service" class="ftr__col">
+        <h2 id="ftr-service">Service</h2>
+        <ul><li><a data-account href="../account/login/">Account</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Size guide</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul>
+      </nav>
+
+      <nav aria-labelledby="ftr-legal" class="ftr__col">
+        <h2 id="ftr-legal">Information</h2>
+        <ul><li><a href="#">Privacy</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Accessibility</a></li></ul>
+      </nav>
+
+      <div class="ftr__base">
+        <p class="ftr__lang"><span aria-current="true" lang="en">English</span><span aria-hidden="true">/</span><a href="../../checkout/" hreflang="he" lang="he" title="מעבר לעברית">עברית</a></p>
+        <p class="ftr__rights"><span dir="ltr">© 2026 ONE OFF &amp; LACE</span> · All rights reserved</p>
+      </div>
+    </footer>
+
+    <!-- ══ THE BAG: a drawer beside the page, a sheet on a phone ══ -->
+    <dialog aria-labelledby="bag-title" class="bag" data-bag id="bag">
+      <header class="bag__head">
+        <h2 class="bag__title" id="bag-title">Your bag</h2>
+        <p class="bag__count" data-bag-count></p>
+        <button aria-label="Close" class="bag__close" data-bag-close type="button"><span aria-hidden="true" class="cross"><i></i><i></i></span></button>
+      </header>
+      <div class="bag__body" data-bag-body></div>
+      <div class="bag__foot" data-bag-foot hidden></div>
+      <p aria-live="polite" class="sr" data-bag-live></p>
+    </dialog>
+
+    <script id="shop-text" type="application/json">{"account":{"hello":"Hello, {name}"},"cart":{"emptyTitle":"Your choices will wait here","free":"Free","items":"{n} pieces","kind":{"limited":"Limited","one_of_one":"ONE OF","regular":""},"less":"One less","more":"One more","now":"Current price","oneItem":"1 piece","oneSize":"One size","quantity":"Quantity","remove":"Remove","sale":"SALE","shipping":"Shipping","shippingChoose":"By shipping method","shippingLater":"Shipping is calculated at the next step.","single":"A single piece","size":"Size","subtotal":"Subtotal","toCollection":"The new collection","total":"Total","unavailable":"This piece is no longer available","unavailableFix":"Remove the piece that is no longer available to continue to checkout.","was":"Previous price"},"confirmation":{"steps":["An order confirmation will be sent to your email.","Your pieces will be packed in the studio.","When the order is on its way, a tracking link will be sent to you."],"stepsStudio":["An order confirmation will be sent to your email.","Your pieces will be packed in the studio.","We will contact you to arrange the collection."],"thanksName":"Thank you, {name}","title":"Thank you"},"checkout":{"apartment":"Apartment","complete":"Complete the order","guest":"You can order without an account.","haveAccount":"Have an account? Sign in","modes":{"home":{"name":"Delivery to your door","note":"2–4 business days"},"point":{"name":"Pickup point or locker","note":"2–5 business days"},"studio":{"name":"Collection from the studio","note":"By appointment"}},"notYou":"Sign out"},"ui":{"added":"{name} was added to your bag","bagAria":"Shopping bag, {count}","checkout":"Checkout","emptyBag":"Your bag is empty","fixMany":"{n} fields still need attention.","fixOne":"1 field still needs attention.","fullCart":"View the full bag","gateBlocked":"A piece in your bag is no longer available. Remove it from the bag to continue.","gateEmpty":"There is nothing in your bag yet.","keepShopping":"Continue shopping","memberAs":"Signed in as {name}","processing":"One moment…","removed":"{name} was removed from your bag","saved":"Saved. (Preview only: nothing was really saved.)","toCart":"Back to the bag","sent":"If an account exists for this address, a link to choose a new password will be sent to it. (Preview only: no email was sent.)"}}</script>
+    <script defer src="../../assets/demo.js"></script>
+    <script defer src="../../cart-view.js"></script>
+    <script defer src="../../shop.js"></script>
+    <script defer src="../../store.js"></script>
+  </body>
+</html>
