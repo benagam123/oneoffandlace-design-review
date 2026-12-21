@@ -1,0 +1,6 @@
+:HL["/oneoffandlace-design-review/_next/static/chunks/0afi_74kx1tyz.css","style"]
+:HC["/",""]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"rest","t":"c","k":"faq","s":["design"]},"h":65600,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"en","s":[]},"h":196656,"c":"$Q2"}]]
+0:{"b":"hZnzsMg8ScOEdIC5HvKJM","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
