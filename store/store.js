@@ -1,5 +1,6 @@
 /*
- * ONE OFF & LACE — the store preview. Step 1: the header and the menu.
+ * ONE OFF & LACE — the store preview: the header, the menu, and sections that reveal
+ * themselves once.
  *
  * Small on purpose. The page works without this file except for opening the menu.
  */
@@ -28,6 +29,28 @@
     ).observe(lockup)
   } else if (header) {
     header.classList.add('is-past-hero')
+  }
+
+  // ── Sections arrive once, when they are reached ────────────────────────────
+  var sections = document.querySelectorAll('[data-reveal]')
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-in')
+          seen.unobserve(entry.target)
+        })
+      },
+      { rootMargin: '0px 0px -18% 0px', threshold: 0.12 },
+    )
+    sections.forEach(function (section) {
+      seen.observe(section)
+    })
+  } else {
+    sections.forEach(function (section) {
+      section.classList.add('is-in')
+    })
   }
 
   // ── Menu ───────────────────────────────────────────────────────────────────

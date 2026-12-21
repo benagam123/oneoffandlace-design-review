@@ -6,8 +6,14 @@
     <meta content="noindex,nofollow" name="robots" />
     <meta content="#fbf8f3" name="theme-color" />
     <title>ONE OFF &amp; LACE</title>
+    <!-- No icon file yet: an empty one stops the browser asking for /favicon.ico. -->
+    <link href="data:," rel="icon" />
     <link as="image" href="assets/wordmark@2x.png" rel="preload" />
     <link href="store.css" rel="stylesheet" />
+    <script>
+      // Sections reveal themselves only when scripts run; without them everything is simply there.
+      document.documentElement.classList.add('js')
+    </script>
   </head>
 
   <body>
@@ -119,9 +125,49 @@
         </div>
       </section>
 
-      <section class="next" id="collection">
-        <p class="next__title">שלב 1 מתוך 5</p>
-        <p class="next__text">Header · תפריט · Hero. שאר העמוד ייבנה בשלבים הבאים, אחד־אחד.</p>
+      <!-- ══ ONE OF: a moment of type, nothing else ══ -->
+      <section aria-label="ONE OF" class="oneof" data-reveal>
+        <p class="oneof__mark" dir="ltr" lang="en"><span><i>ONE</i></span><span><i>OF</i></span></p>
+        <p class="oneof__note">פריטים שנוצרים אחד־אחד,<br />במהדורות יחידניות ומוגבלות.</p>
+      </section>
+
+      <!-- ══ The designer's signature, with room to breathe ══ -->
+      <section aria-label="החתימה של שגית אגם" class="sign" data-reveal>
+        <div class="sign__in">
+          <p class="sign__by" dir="ltr" lang="en">Designed by</p>
+          <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
+        </div>
+      </section>
+
+      <!-- ══ The model moment: one photograph and one way forward ══ -->
+      <section aria-labelledby="campaign-title" class="campaign" data-reveal id="collection">
+        <div class="campaign__photo">
+          <picture>
+            <source sizes="(max-width: 760px) 100vw, 58vw" srcset="assets/campaign-720.avif 720w, assets/campaign-1086.avif 1086w" type="image/avif" />
+            <img alt="דוגמנית הולכת ברחוב שטוף שמש, לבושה בז׳קט רקום בתכלת וזהב מעל בגדי פשתן לבנים" decoding="async" height="1448" loading="lazy" sizes="(max-width: 760px) 100vw, 58vw" src="assets/campaign-720.webp" srcset="assets/campaign-720.webp 720w, assets/campaign-1086.webp 1086w" width="1086" />
+          </picture>
+        </div>
+        <div class="campaign__panel">
+          <span aria-hidden="true" class="tone tone--end"></span>
+          <p aria-hidden="true" class="campaign__no" dir="ltr" lang="en">N° 01</p>
+          <h2 class="campaign__title" id="campaign-title">קולקציה חדשה</h2>
+          <a class="btn btn--light btn--xl" href="#">
+            <span class="btn__label"><span>לקולקציה החדשה</span><span aria-hidden="true">לקולקציה החדשה</span></span>
+            <span aria-hidden="true" class="btn__arrow"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ══ 1/1: the closing mark. No product here. ══ -->
+      <section aria-label="ONE OF" class="closing" data-reveal>
+        <span aria-hidden="true" class="tone tone--start"></span>
+        <span aria-hidden="true" class="tone tone--end"></span>
+        <p aria-hidden="true" class="closing__figure" dir="ltr">1/1</p>
+        <div class="closing__in">
+          <p class="closing__mark" dir="ltr" lang="en">ONE OF</p>
+          <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
+          <a class="link" href="#collection"><span>לקולקציה החדשה</span><i aria-hidden="true"></i></a>
+        </div>
       </section>
     </main>
 
