@@ -1,6 +1,7 @@
 /*
  * ONE OFF & LACE — the store, step by step.
  * Step 1: header, menu, hero. Step 2: ONE OF, the signature, the model moment, 1/1.
+ * Step 3: the product card, the new collection, categories, SALE, bags.
  *
  * A luxury fashion store that is easy to buy in. The brand comes from the real logo,
  * Sagit's real signature, the florals of the brand artwork, type and colour — not from
@@ -366,6 +367,57 @@ img {
 
 .btn--light:active::after {
   inset: 8px;
+}
+
+/* Secondary: the same label, drawn in line. It fills with espresso on hover. */
+.btn--ghost {
+  color: var(--espresso);
+  box-shadow: inset 0 0 0 1px var(--espresso);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.btn--ghost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--espresso);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.6s var(--ease);
+}
+
+.btn--ghost {
+  transition:
+    color 0.45s var(--ease),
+    scale 0.25s var(--ease);
+}
+
+@media (hover: hover) {
+  .btn--ghost:hover {
+    color: var(--ivory);
+  }
+
+  .btn--ghost:hover::before {
+    transform: scaleY(1);
+  }
+
+  .btn--ghost:hover .btn__label > span {
+    translate: 0 -100%;
+  }
+
+  .btn--ghost:hover .btn__arrow {
+    width: 2.4rem;
+  }
+}
+
+.btn--ghost:focus-visible {
+  color: var(--ivory);
+}
+
+.btn--ghost:focus-visible::before {
+  transform: scaleY(1);
 }
 
 .btn:active {
@@ -1262,6 +1314,669 @@ img {
   }
 }
 
+/* ── Shared voices of the store sections ──────────────────────────────────── */
+.title {
+  font-family: var(--serif-he);
+  font-weight: 300;
+  font-size: clamp(2.3rem, 4.4vw, 4.25rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+:lang(en) .title {
+  font-family: var(--serif-latin);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.8vw, 4.75rem);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  font-variant-numeric: lining-nums;
+  color: var(--rose-deep);
+}
+
+picture,
+picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+picture img {
+  object-fit: cover;
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+
+:lang(en) figcaption {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* ══ THE PRODUCT CARD ═════════════════════════════════════════════════════
+ * A large photograph and clean information. No coloured badges: the status is a
+ * line of type. The whole card is one link; on a desktop a second view fades in.
+ */
+.card {
+  position: relative;
+  min-width: 0;
+}
+
+.card__media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #e6dcd3;
+}
+
+.card__media picture {
+  position: absolute;
+  inset: 0;
+}
+
+.card__media img {
+  transition: scale 1.4s var(--ease);
+}
+
+.card__second {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+
+@media (hover: hover) {
+  .card:hover .card__second {
+    opacity: 1;
+  }
+
+  .card:hover .card__media img {
+    scale: 1.035;
+  }
+}
+
+.card__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  min-height: 1.4rem;
+}
+
+.card__status {
+  font-family: var(--serif-latin);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  white-space: nowrap;
+}
+
+/* "New" is a Hebrew word on the Hebrew site: it keeps the site's own sans. */
+:lang(he) .card__status--isNew {
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+}
+
+.card__status--sale {
+  color: var(--burgundy);
+}
+
+.card__no {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  font-variant-numeric: lining-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.card__name {
+  margin: 0.2rem 0 0;
+  font-family: var(--serif-he);
+  font-weight: 400;
+  font-size: clamp(1.08rem, 1.25vw, 1.3rem);
+  line-height: 1.3;
+}
+
+:lang(en) .card__name {
+  font-family: var(--serif-latin);
+  font-size: clamp(1.2rem, 1.4vw, 1.45rem);
+}
+
+/* The large card of a selection speaks a little louder. */
+.card--wide .card__name {
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
+}
+
+.card--wide .card__price {
+  font-size: 1.1rem;
+}
+
+/* The name is the link; it stretches over the whole card. */
+.card__name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card__name a {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.5s var(--ease);
+}
+
+[dir='rtl'] .card__name a {
+  background-position: 100% 100%;
+}
+
+@media (hover: hover) {
+  .card:hover .card__name a {
+    background-size: 100% 1px;
+  }
+}
+
+.card:has(a:focus-visible) {
+  outline: 1.5px solid var(--burgundy);
+  outline-offset: 6px;
+}
+
+.card__name a:focus-visible {
+  outline: none;
+}
+
+.card__price {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* SALE: the old price faint and struck through, the new one clear, in wine. */
+.card__was {
+  color: var(--ink-soft);
+  opacity: 0.7;
+  text-decoration-thickness: 1px;
+}
+
+.card__now {
+  margin-inline-start: 0.5rem;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+/* ══ NEW COLLECTION ═══════════════════════════════════════════════════════
+ * One large piece, two smaller ones, a detail. Uneven on purpose, shoppable throughout.
+ */
+.collection {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.4vw, 2.5rem);
+  row-gap: clamp(2rem, 4vw, 3.5rem);
+  max-width: 96rem;
+  margin-inline: auto;
+  padding: clamp(5rem, 10vw, 9rem) var(--edge);
+}
+
+.collection__head {
+  grid-column: 8 / -1;
+  grid-row: 1;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.collection__hero {
+  grid-column: 1 / span 6;
+  grid-row: 1 / span 3;
+}
+
+.collection__side {
+  grid-column: 8 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.collection__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+}
+
+/* The second small piece sits lower than the first: a rhythm, not a row. */
+.collection__pair .card + .card {
+  margin-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.collection__detail {
+  width: 58%;
+  margin: 0;
+  margin-inline-start: auto;
+}
+
+.collection__detail picture {
+  aspect-ratio: 3 / 4;
+  background: #e6dcd3;
+}
+
+.collection__all {
+  grid-column: 8 / -1;
+  grid-row: 3;
+  justify-self: start;
+  align-self: end;
+}
+
+/* ══ CATEGORIES ═══════════════════════════════════════════════════════════
+ * Eight ways in. Different sizes, some with photographs and some with type alone —
+ * and each one plainly a button: a name, an arrow, a whole area that responds.
+ */
+.cats {
+  padding: clamp(4.5rem, 9vw, 8rem) var(--edge);
+  background: var(--porcelain);
+  border-top: 1px solid var(--line);
+}
+
+.cats__title {
+  max-width: 96rem;
+  margin: 0 auto clamp(2rem, 4vw, 3.5rem);
+}
+
+.cats__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(4, clamp(12rem, 17.5vw, 18rem));
+  grid-template-areas:
+    'new new new new dresses dresses dresses dresses dresses sets sets sets'
+    'new new new new tops tops tops tops bags bags bags bags'
+    'acc acc acc acc tops tops tops tops bags bags bags bags'
+    'sale sale sale sale sale oneof oneof oneof oneof oneof oneof oneof';
+  gap: clamp(0.75rem, 1.4vw, 1.4rem);
+  max-width: 96rem;
+  margin-inline: auto;
+}
+
+.cat--new {
+  grid-area: new;
+}
+.cat--dresses {
+  grid-area: dresses;
+}
+.cat--sets {
+  grid-area: sets;
+}
+.cat--tops {
+  grid-area: tops;
+}
+.cat--bags {
+  grid-area: bags;
+}
+.cat--accessories {
+  grid-area: acc;
+}
+.cat--sale {
+  grid-area: sale;
+}
+.cat--oneOf {
+  grid-area: oneof;
+}
+
+.cat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--espresso);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cat picture {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #e6dcd3;
+}
+
+.cat picture img {
+  object-position: 50% 12%;
+  transition: scale 1.4s var(--ease);
+}
+
+.cat--bags picture img {
+  object-position: 50% 50%;
+}
+
+/* The name and the arrow: the same on every tile, so every tile reads as a way in. */
+.cat__label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.75rem;
+}
+
+.cat--photo .cat__label {
+  padding-block: 0.5rem 0;
+}
+
+.cat__name {
+  font-family: var(--serif-he);
+  font-weight: 300;
+  font-size: clamp(1.45rem, 2.3vw, 2.3rem);
+  line-height: 1.15;
+}
+
+:lang(en) .cat__name,
+.cat__name[lang='en'] {
+  font-family: var(--serif-latin);
+  font-weight: 400;
+}
+
+.cat__name[lang='en'] {
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.cat__arrow {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.6s var(--ease);
+}
+
+.cat__arrow::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 0;
+  top: -3.5px;
+  width: 7px;
+  height: 7px;
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  rotate: 45deg;
+}
+
+[dir='rtl'] .cat__arrow::after {
+  rotate: -45deg;
+}
+
+/* Type tiles: a field of colour, the name large at the foot. */
+.cat--type {
+  justify-content: flex-end;
+  padding: clamp(1rem, 1.8vw, 1.75rem);
+  transition: background-color 0.6s var(--ease);
+}
+
+.cat--type .cat__name {
+  font-size: clamp(1.7rem, 3vw, 3.1rem);
+}
+
+.cat--type .tone {
+  inset-block-start: -12%;
+  inset-inline-end: -6%;
+  height: 130%;
+  opacity: 0.55;
+}
+
+[dir='rtl'] .cat--type .tone {
+  scale: -1 1;
+}
+
+.cat--dresses {
+  background: var(--blush);
+}
+
+.cat--dresses .tone {
+  color: var(--dusty);
+}
+
+.cat--sets {
+  background: var(--ivory);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.cat--sets .tone {
+  color: #dccabd;
+}
+
+.cat--accessories {
+  background: #e7d3cb;
+}
+
+.cat--accessories .tone {
+  color: #c9a69f;
+}
+
+.cat--sale {
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+.cat--sale .tone {
+  color: var(--dusty);
+  opacity: 0.3;
+}
+
+.cat--oneOf {
+  background: var(--espresso);
+  color: var(--ivory);
+}
+
+.cat--oneOf .tone {
+  display: none;
+}
+
+/* The 1/1 figure, faint, behind the two words. */
+.cat--oneOf::before {
+  content: '1/1';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 6%;
+  translate: 0 -50%;
+  font-family: var(--serif-latin);
+  font-weight: 300;
+  font-size: clamp(9rem, 22vw, 24rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+  color: #55212f;
+  direction: ltr;
+}
+
+@media (hover: hover) {
+  .cat:hover picture img {
+    scale: 1.04;
+  }
+
+  .cat:hover .cat__arrow {
+    width: 3.75rem;
+  }
+
+  .cat--dresses:hover {
+    background: #ecd5ce;
+  }
+
+  .cat--sets:hover {
+    background: var(--blush);
+  }
+
+  .cat--accessories:hover {
+    background: #e0c8bf;
+  }
+}
+
+.cat:active {
+  opacity: 0.85;
+}
+
+/* ══ SALE ═════════════════════════════════════════════════════════════════
+ * In wine, with the calm of the rest of the house. No percentages, no red.
+ */
+.sale {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: end;
+  column-gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(4.5rem, 9vw, 8rem) max(var(--edge), calc((100vw - 96rem) / 2 + var(--edge)));
+  background: var(--burgundy);
+  color: var(--ivory);
+}
+
+.sale__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.sale__title {
+  font-family: var(--serif-latin);
+  font-weight: 300;
+  font-size: clamp(4.5rem, 11vw, 11.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.08em;
+}
+
+.sale__note {
+  max-width: 20rem;
+  font-size: 1.1rem;
+  color: var(--blush);
+}
+
+.sale .link {
+  color: var(--ivory);
+}
+
+.sale__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.4vw, 2.5rem);
+}
+
+/* Cards on a dark ground keep their order; only the ink changes. */
+.sale .card__name {
+  color: var(--ivory);
+}
+
+.sale .card__status,
+.sale .card__no {
+  color: var(--dusty);
+}
+
+.sale .card__was {
+  color: var(--blush);
+  opacity: 0.6;
+}
+
+.sale .card__now {
+  color: var(--ivory);
+}
+
+.sale .card:has(a:focus-visible) {
+  outline-color: var(--ivory);
+}
+
+/* ══ BAGS ═════════════════════════════════════════════════════════════════
+ * A category of its own. One bag, large and whole in the frame.
+ */
+.bags {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.4vw, 2.5rem);
+  align-items: center;
+  padding: clamp(4.5rem, 9vw, 8rem) max(var(--edge), calc((100vw - 96rem) / 2 + var(--edge)));
+  background:
+    radial-gradient(60vw 70vh at 22% 50%, rgb(251 246 242 / 0.9), transparent 70%),
+    var(--blush);
+}
+
+.bags__photo {
+  grid-column: 2 / span 5;
+  aspect-ratio: 3 / 4;
+  background: #e6dcd3;
+}
+
+.bags__text {
+  grid-column: 8 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+
+.bags__piece {
+  position: relative;
+  align-self: stretch;
+  padding-top: 0.25rem;
+  border-top: 1px solid rgb(51 36 30 / 0.18);
+}
+
+.bags__detail {
+  width: 78%;
+  margin: 0;
+}
+
+.bags__detail picture {
+  aspect-ratio: 4 / 3;
+  background: #e6dcd3;
+}
+
+/* ── Step 3 sections arrive gently, once ──────────────────────────────────── */
+.js .collection > *,
+.js .cats__grid > *,
+.js .sale > *,
+.js .bags > * {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition:
+    opacity 0.9s linear,
+    translate 1.2s var(--ease);
+}
+
+.js .is-in.collection > *,
+.js .is-in .cats__grid > *,
+.js .is-in.sale > *,
+.js .is-in.bags > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.js .is-in > :nth-child(2),
+.js .is-in .cats__grid > :nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.js .is-in > :nth-child(3),
+.js .is-in .cats__grid > :nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.js .is-in > :nth-child(4),
+.js .is-in .cats__grid > :nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+.js .is-in .cats__grid > :nth-child(n + 5) {
+  transition-delay: 0.32s;
+}
+
 /* ══ 1/1 ══════════════════════════════════════════════════════════════════
  * The closing mark: the figure, the two words, the signature. No product.
  */
@@ -1369,6 +2084,42 @@ img {
 
 /* ══ PHONE AND TABLET: the photograph first, at full width; the panel follows ══ */
 @media (max-width: 900px) {
+  /* The collection becomes one clear flow: title, the large piece, two small ones,
+     the detail, the button. */
+  .collection {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2.25rem;
+  }
+
+  .collection__pair .card + .card {
+    margin-top: 2.5rem;
+  }
+
+  .collection__detail {
+    width: 62%;
+  }
+
+  .collection__all {
+    align-self: stretch;
+  }
+
+  .sale {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.75rem;
+  }
+
+  .bags {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    row-gap: 2rem;
+  }
+
+  .bags__detail {
+    width: 70%;
+  }
+
   .campaign {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
@@ -1562,6 +2313,98 @@ img {
   }
 
   .campaign__panel .btn {
+    align-self: stretch;
+  }
+
+  /* Categories on a phone: two across, the important ones full width. Still eight
+     plain buttons, in the same order. */
+  .cats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas:
+      'new new'
+      'dresses sets'
+      'tops bags'
+      'acc acc'
+      'sale oneof';
+    gap: 0.7rem;
+  }
+
+  .cat--new {
+    aspect-ratio: 4 / 5;
+  }
+
+  .cat--tops,
+  .cat--bags {
+    aspect-ratio: 3 / 5;
+  }
+
+  .cat--dresses,
+  .cat--sets,
+  .cat--sale,
+  .cat--oneOf {
+    aspect-ratio: 1;
+  }
+
+  .cat--accessories {
+    aspect-ratio: 5 / 2;
+  }
+
+  .cat--type {
+    padding: 0.9rem;
+  }
+
+  .cat--type .cat__name {
+    font-size: 1.6rem;
+  }
+
+  .cat__name {
+    font-size: 1.3rem;
+  }
+
+  .cat--new .cat__name {
+    font-size: 1.7rem;
+  }
+
+  .cat__name[lang='en'] {
+    letter-spacing: 0.1em;
+  }
+
+  /* The two Latin names share a half-width tile with their arrow: a touch smaller. */
+  .cat--type .cat__name[lang='en'] {
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+  }
+
+  .cat--sale .cat__arrow,
+  .cat--oneOf .cat__arrow {
+    width: 1.15rem;
+  }
+
+  .cat__arrow {
+    width: 1.5rem;
+  }
+
+  .cat--oneOf::before {
+    font-size: 44vw;
+    inset-inline-start: 2%;
+  }
+
+  .card__status {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+  }
+
+  .card__no {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+  }
+
+  .sale__title {
+    font-size: 27vw;
+  }
+
+  .bags .btn {
     align-self: stretch;
   }
 
