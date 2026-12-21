@@ -2,7 +2,7 @@
 4:"/oneoffandlace-design-review/_next/static/chunks/2_fxnk36s8uq_.js"
 5:I[39756,["$4"],"default"]
 6:I[37457,["$4"],"default"]
-b:"/oneoffandlace-design-review/_next/static/chunks/3d5oycozmp5qx.js"
+b:"/oneoffandlace-design-review/_next/static/chunks/2as5a6go_0g-v.js"
 c:I[22016,["$b"],""]
 d:I[97367,["$4"],"OutletBoundary"]
 e:"$Sreact.suspense"
@@ -16,7 +16,7 @@ e:"$Sreact.suspense"
 a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","section",null,{"className":"mx-auto flex max-w-page flex-col items-center px-gutter pt-section text-center","children":[["$","p",null,{"className":"t-micro text-rose-deep","children":"Design review"}],["$","h1",null,{"className":"t-display mt-5","children":"This page is not here yet"}],["$","span",null,{"aria-hidden":"true","className":"rule my-8"}],["$","p",null,{"className":"t-lead max-w-prose","children":"The address may have changed, or the page is still being made."}],["$","$Lc",null,{"className":"btn mt-10","href":"/en","children":"Back to the home page"}]]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$9"}}]]
 2:[["children",{"s":{"n":"rest","t":"c","k":"new","s":["design"]},"h":65600,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
 1:[["children",{"s":{"n":"locale","t":"d","k":"en","s":[]},"h":196656,"c":"$Q2"}]]
-0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#fbf8f3"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ONE OFF & LACE"}],["$","meta","1",{"name":"description","content":"ONE OFF & LACE — One-of-one pieces, designed by Sagit Agam"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":null,"s":"$9"}},"a":"$@16","u":"$@17","b":"hZnzsMg8ScOEdIC5HvKJM"}
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#fbf8f3"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ONE OFF & LACE"}],["$","meta","1",{"name":"description","content":"ONE OFF & LACE — Pieces made one by one, designed by Sagit Agam"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":null,"s":"$9"}},"a":"$@16","u":"$@17","b":"fkYzLfattCbNp2fbxSAsx"}
 f:null
 17:true
 9:300
