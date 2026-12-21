@@ -1,0 +1,233 @@
+<!doctype html>
+<html class="still" dir="rtl" lang="he">
+  <head><meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport" />
+    <meta content="noindex,nofollow" name="robots" />
+    <meta content="#fbf8f3" name="theme-color" />
+    <title>ONE OFF &amp; LACE — העולם של שגית (prototype)</title>
+    <link as="image" href="assets/wordmark.png" rel="preload" />
+    <link href="world.css" rel="stylesheet" />
+    <script>
+      // Decide before the first paint whether the journey moves.
+      // ?motion=off shows the still version; ?motion=on forces movement.
+      ;(function () {
+        var asked = new URLSearchParams(location.search).get('motion')
+        var still = asked === 'off' || (asked !== 'on' && matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.className = still ? 'still' : 'motion'
+      })()
+    </script>
+  </head>
+
+  <body>
+    <header class="bar" data-bar>
+      <button class="bar__item" type="button">תפריט</button>
+      <a aria-label="ONE OFF &amp; LACE" class="bar__logo" href="#top"><span class="mark mark--word"></span></a>
+      <button class="bar__item" type="button">סל <span class="bar__count">0</span></button>
+    </header>
+
+    <main id="top">
+      <!-- ══ THE JOURNEY: hero → the garments travel → they land in the atelier ══ -->
+      <section aria-label="המסע של הפריטים" class="journey" data-journey>
+        <div class="stage" data-stage>
+          <div class="wall" data-t="wall"></div>
+
+          <img alt="" class="flo flo--a" data-t="floA" decoding="async" src="assets/floral-start.webp" />
+          <img alt="" class="flo flo--b" data-t="floB" decoding="async" src="assets/floral-end.webp" />
+
+          <!-- 1 · Hero -->
+          <div class="ch ch--hero" data-t="hero">
+            <div class="lockup" data-t="lockup">
+              <h1 class="mark mark--word" role="img" aria-label="ONE OFF &amp; LACE"></h1>
+              <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
+            </div>
+            <p class="eyebrow"><span>קולקציה חדשה</span><i></i><span dir="ltr" lang="en">N° 01</span></p>
+            <p class="lead">פריטים שנוצרים <span class="nb">אחד־אחד</span>, בעיצובה של שגית אגם.</p>
+            <a class="cta" href="#collection"><span>לקולקציה החדשה</span><i aria-hidden="true"></i></a>
+          </div>
+
+          <!-- 2 · Statement -->
+          <div class="ch ch--statement" data-t="statement">
+            <p class="mega" data-t="megaA">נוצר</p>
+            <p class="mega mega--b" data-t="megaB">אחד־אחד</p>
+            <p class="aside">במהדורות יחידניות ומוגבלות.<br />כל פריט ממוספר, וכל פריט חתום.</p>
+          </div>
+
+          <!-- 3 · The maker's mark -->
+          <div class="ch ch--turn" data-t="turn">
+            <div class="makers">
+              <p class="accent" dir="ltr" lang="en">Designed by</p>
+              <span aria-label="Sagit Agam" class="mark mark--sign mark--sign-xl" role="img"></span>
+              <p class="aside">כל פריט עובר דרך הידיים של שגית.</p>
+            </div>
+          </div>
+
+          <!-- 4 · The atelier: where the garments land -->
+          <div class="ch ch--atelier" data-t="atelier">
+            <div class="atelier__head">
+              <p class="eyebrow"><span>בסטודיו</span><i></i><span dir="ltr" lang="en">Atelier</span></p>
+              <h2 class="title">הקולקציה החדשה</h2>
+            </div>
+
+            <div class="rail" data-rail>
+              <figure class="frame" data-frame="coral">
+                <picture>
+                  <source sizes="(max-width: 760px) 74vw, 30vw" srcset="assets/photo-jacket-coral-front-720.avif 720w, assets/photo-jacket-coral-front-1200.avif 1200w" type="image/avif" />
+                  <img alt="ז׳קט רקום בכתום תלוי על קיר הסטודיו" decoding="async" sizes="(max-width: 760px) 74vw, 30vw" src="assets/photo-jacket-coral-front-720.webp" srcset="assets/photo-jacket-coral-front-720.webp 720w, assets/photo-jacket-coral-front-1200.webp 1200w" />
+                </picture>
+                <figcaption><span dir="ltr" lang="en">Look 01</span><span dir="ltr">N° 001 · 1/1</span></figcaption>
+              </figure>
+              <figure class="frame" data-frame="azure">
+                <picture>
+                  <source sizes="(max-width: 760px) 74vw, 30vw" srcset="assets/photo-jacket-azure-front-720.avif 720w, assets/photo-jacket-azure-front-1200.avif 1200w" type="image/avif" />
+                  <img alt="ז׳קט רקום בתכלת וזהב תלוי על קיר הסטודיו" decoding="async" sizes="(max-width: 760px) 74vw, 30vw" src="assets/photo-jacket-azure-front-720.webp" srcset="assets/photo-jacket-azure-front-720.webp 720w, assets/photo-jacket-azure-front-1200.webp 1200w" />
+                </picture>
+                <figcaption><span dir="ltr" lang="en">Look 02</span><span dir="ltr">N° 002 · 1/1</span></figcaption>
+              </figure>
+            </div>
+
+            <a class="cta cta--after" data-t="more" href="#collection"><span>לגלות את הקולקציה</span><i aria-hidden="true"></i></a>
+          </div>
+
+          <!-- The pieces themselves: real photographs with the wall removed, nothing else changed. -->
+          <div class="floater" data-f="azure">
+            <div class="floater__in">
+              <img alt="" class="floater__shadow" src="assets/shadow-jacket-azure-front.webp" />
+              <picture>
+                <source sizes="(max-width: 760px) 90vw, 46vw" srcset="assets/cut-jacket-azure-front-720.avif 720w, assets/cut-jacket-azure-front-1200.avif 1200w" type="image/avif" />
+                <img alt="ז׳קט רקום בתכלת וזהב" fetchpriority="high" sizes="(max-width: 760px) 90vw, 46vw" src="assets/cut-jacket-azure-front-720.webp" srcset="assets/cut-jacket-azure-front-720.webp 720w, assets/cut-jacket-azure-front-1200.webp 1200w" />
+              </picture>
+            </div>
+          </div>
+          <div class="floater" data-f="coral">
+            <div class="floater__in">
+              <img alt="" class="floater__shadow" src="assets/shadow-jacket-coral-front.webp" />
+              <picture>
+                <source sizes="(max-width: 760px) 90vw, 46vw" srcset="assets/cut-jacket-coral-front-720.avif 720w, assets/cut-jacket-coral-front-1200.avif 1200w" type="image/avif" />
+                <img alt="ז׳קט רקום בכתום" fetchpriority="high" sizes="(max-width: 760px) 90vw, 46vw" src="assets/cut-jacket-coral-front-720.webp" srcset="assets/cut-jacket-coral-front-720.webp 720w, assets/cut-jacket-coral-front-1200.webp 1200w" />
+              </picture>
+            </div>
+          </div>
+
+          <img alt="" class="flo flo--front" data-t="floFront" decoding="async" src="assets/floral-end-soft.webp" />
+          <img alt="" class="flo flo--front2" data-t="floFront2" decoding="async" src="assets/floral-start-soft.webp" />
+
+          <p class="hint" data-t="hint"><span>גללי</span><i aria-hidden="true"></i></p>
+        </div>
+      </section>
+
+      <!-- ══ THE NEW COLLECTION: walking through the looks ══ -->
+      <section class="looks" id="collection">
+        <article class="look" data-reveal>
+          <div class="look__main">
+            <picture>
+              <source sizes="(max-width: 760px) 100vw, 46vw" srcset="assets/photo-jacket-coral-front-720.avif 720w, assets/photo-jacket-coral-front-1200.avif 1200w" type="image/avif" />
+              <img alt="ז׳קט רקום בכתום, מבט מלפנים" loading="lazy" sizes="(max-width: 760px) 100vw, 46vw" src="assets/photo-jacket-coral-front-720.webp" srcset="assets/photo-jacket-coral-front-720.webp 720w, assets/photo-jacket-coral-front-1200.webp 1200w" />
+            </picture>
+          </div>
+          <div class="look__info">
+            <p class="look__no" dir="ltr" lang="en">Look 01</p>
+            <p class="look__status"><span class="accent" dir="ltr" lang="en">One of One</span><span class="no" dir="ltr">N° 001 · 1/1</span></p>
+            <h3 class="look__name">ז׳קט רקום בכתום</h3>
+            <p class="look__price">₪ 2,800</p>
+            <p class="look__text">רקמה צפופה בגווני כתום, אדום וירוק עמום, משובצת פאייטים. שרוול קצר ותפוח, צווארון דש, ומכפלת מעוגלת.</p>
+            <p class="maker"><span class="accent" dir="ltr" lang="en">Designed by</span><span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span></p>
+            <a class="cta" href="#collection"><span>לפריט</span><i aria-hidden="true"></i></a>
+          </div>
+          <div class="look__detail look__detail--a">
+            <picture><source srcset="assets/detail-coral-embroidery.avif" type="image/avif" /><img alt="פרט מהרקמה" loading="lazy" src="assets/detail-coral-embroidery.webp" /></picture>
+            <p class="cap">פרט מהרקמה</p>
+          </div>
+          <div class="look__detail look__detail--b">
+            <picture>
+              <source sizes="(max-width: 760px) 60vw, 26vw" srcset="assets/photo-jacket-coral-back-720.avif 720w, assets/photo-jacket-coral-back-1200.avif 1200w" type="image/avif" />
+              <img alt="ז׳קט רקום בכתום, מבט מאחור" loading="lazy" sizes="(max-width: 760px) 60vw, 26vw" src="assets/photo-jacket-coral-back-720.webp" srcset="assets/photo-jacket-coral-back-720.webp 720w, assets/photo-jacket-coral-back-1200.webp 1200w" />
+            </picture>
+            <p class="cap">הגב</p>
+          </div>
+        </article>
+
+        <article class="look look--flip" data-reveal>
+          <div class="look__main">
+            <picture>
+              <source sizes="(max-width: 760px) 100vw, 46vw" srcset="assets/photo-jacket-azure-front-720.avif 720w, assets/photo-jacket-azure-front-1200.avif 1200w" type="image/avif" />
+              <img alt="ז׳קט רקום בתכלת וזהב, מבט מלפנים" loading="lazy" sizes="(max-width: 760px) 100vw, 46vw" src="assets/photo-jacket-azure-front-720.webp" srcset="assets/photo-jacket-azure-front-720.webp 720w, assets/photo-jacket-azure-front-1200.webp 1200w" />
+            </picture>
+          </div>
+          <div class="look__info">
+            <p class="look__no" dir="ltr" lang="en">Look 02</p>
+            <p class="look__status"><span class="accent" dir="ltr" lang="en">One of One</span><span class="no" dir="ltr">N° 002 · 1/1</span></p>
+            <h3 class="look__name">ז׳קט רקום בתכלת וזהב</h3>
+            <p class="look__price">₪ 2,800</p>
+            <p class="look__text">פרחים רקומים בתכלת, כחול עמוק וצהוב על רקע שמנת, עם חוטי זהב ופאייטים. שרוול קצר ותפוח וצווארון דש.</p>
+            <p class="maker"><span class="accent" dir="ltr" lang="en">Designed by</span><span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span></p>
+            <a class="cta" href="#collection"><span>לפריט</span><i aria-hidden="true"></i></a>
+          </div>
+          <div class="look__detail look__detail--a">
+            <picture><source srcset="assets/detail-azure-embroidery.avif" type="image/avif" /><img alt="פרט מהרקמה" loading="lazy" src="assets/detail-azure-embroidery.webp" /></picture>
+            <p class="cap">פרט מהרקמה</p>
+          </div>
+          <div class="look__detail look__detail--b">
+            <picture>
+              <source sizes="(max-width: 760px) 60vw, 26vw" srcset="assets/photo-jacket-azure-back-720.avif 720w, assets/photo-jacket-azure-back-1200.avif 1200w" type="image/avif" />
+              <img alt="ז׳קט רקום בתכלת וזהב, מבט מאחור" loading="lazy" sizes="(max-width: 760px) 60vw, 26vw" src="assets/photo-jacket-azure-back-720.webp" srcset="assets/photo-jacket-azure-back-720.webp 720w, assets/photo-jacket-azure-back-1200.webp 1200w" />
+            </picture>
+            <p class="cap">הגב</p>
+          </div>
+        </article>
+        <article class="look" data-reveal>
+          <div class="look__main">
+            <picture>
+              <source sizes="(max-width: 760px) 100vw, 46vw" srcset="assets/photo-bag-front-720.avif 720w, assets/photo-bag-front-1200.avif 1200w" type="image/avif" />
+              <img alt="תיק צד רקום עם גדילי חרוזים" loading="lazy" sizes="(max-width: 760px) 100vw, 46vw" src="assets/photo-bag-front-720.webp" srcset="assets/photo-bag-front-720.webp 720w, assets/photo-bag-front-1200.webp 1200w" />
+            </picture>
+          </div>
+          <div class="look__info">
+            <p class="look__no" dir="ltr" lang="en">Look 03</p>
+            <p class="look__status"><span class="accent" dir="ltr" lang="en">One of One</span><span class="no" dir="ltr">N° 003 · 1/1</span></p>
+            <h3 class="look__name">תיק צד רקום</h3>
+            <p class="look__price">₪ 680</p>
+            <p class="look__text">פסי אריג פרחוני ורקמה, רצועת זמש כהה, וגדיל חרוזים בתכלת, ורוד וזהב.</p>
+            <p class="maker"><span class="accent" dir="ltr" lang="en">Designed by</span><span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span></p>
+            <a class="cta" href="#collection"><span>לפריט</span><i aria-hidden="true"></i></a>
+          </div>
+          <div class="look__detail look__detail--a look__detail--wide">
+            <picture><source srcset="assets/detail-bag-fringe.avif" type="image/avif" /><img alt="פרט מגדיל החרוזים" loading="lazy" src="assets/detail-bag-fringe.webp" /></picture>
+            <p class="cap">גדיל החרוזים</p>
+          </div>
+          <div class="look__detail look__detail--b look__detail--wide">
+            <picture><source srcset="assets/detail-bag-weave.avif" type="image/avif" /><img alt="פרט מהרקמה והאריג" loading="lazy" src="assets/detail-bag-weave.webp" /></picture>
+            <p class="cap">אריג ורקמה</p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- ══ ONE OF ONE: one piece, out of the dark ══ -->
+      <section aria-label="One of One" class="one" data-one>
+        <div class="one__stage">
+          <p aria-hidden="true" class="one__figure" data-o="figure" dir="ltr">1/1</p>
+          <div class="one__piece" data-o="piece">
+            <picture>
+              <source sizes="(max-width: 760px) 86vw, 40vw" srcset="assets/cut-jacket-azure-front-720.avif 720w, assets/cut-jacket-azure-front-1200.avif 1200w" type="image/avif" />
+              <img alt="ז׳קט רקום בתכלת וזהב" loading="lazy" sizes="(max-width: 760px) 86vw, 40vw" src="assets/cut-jacket-azure-front-720.webp" srcset="assets/cut-jacket-azure-front-720.webp 720w, assets/cut-jacket-azure-front-1200.webp 1200w" />
+            </picture>
+          </div>
+          <div class="one__text" data-o="text">
+            <p class="no" dir="ltr">N° 002</p>
+            <p class="one__line"><span class="accent" dir="ltr" lang="en">One of One</span></p>
+            <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span aria-label="ONE OFF &amp; LACE" class="mark mark--word" role="img"></span>
+        <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
+        <p class="foot__note" dir="ltr" lang="en">Design prototype · names, prices and numbers are placeholders</p>
+      </footer>
+    </main>
+
+    <script defer src="world.js"></script>
+  </body>
+</html>
