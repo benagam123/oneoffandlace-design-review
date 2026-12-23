@@ -1,94 +1,115 @@
 /*
  * ONE OFF & LACE — "my account". Loaded after shop.css, on the account page only.
  *
- * A client's own place, not a control panel. A greeting. Her latest order as a
- * picture. Then each part of the account set as a page of a magazine would set it: a
- * large name on one side, what belongs to it on the other. No grid of cards, no side
- * menu, no grey boxes.
+ * A client's own room in the house. Her name, as large as a cover line. Her latest order
+ * as pictures, with where it is now in one word. The gift that is hers alone. Her
+ * dreams. Then, quietly, addresses and details. No table, no side menu, no grey box.
+ *
+ * Type: her name and the headings are the hairline Hebrew serif at weight 100–200 (large
+ * only); facts are the house sans, small and wide; Latin and numbers in Cormorant.
  */
-.acct {
-  max-width: 86rem;
+.shopmain:has(.acct) {
+  overflow-x: clip;
 }
 
+/* ══ HER NAME ═════════════════════════════════════════════════════════════ */
 .acct__head {
   display: grid;
-  gap: 0.9rem;
-  padding-block: clamp(1rem, 3vw, 3rem) 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  min-height: min(82svh, 50rem);
+  padding: clamp(3rem, 10vh, 7rem) var(--edge) 0;
 }
 
-.shop.acct .title {
-  font-size: clamp(3.1rem, 7.4vw, 6.5rem);
+.acct__hello {
+  display: grid;
+  font-family: var(--display);
+  font-weight: 100;
+  line-height: 0.86;
+}
+
+.acct__hello span {
+  font-size: clamp(1.5rem, 2.8vw, 2.75rem);
+  font-weight: 200;
+  line-height: 1.2;
+  color: var(--rose-deep);
+}
+
+.acct__hello strong {
+  margin-inline-start: -0.04em;
+  font-size: clamp(7rem, 27vw, 27rem);
+  font-weight: 100;
+  letter-spacing: -0.055em;
+}
+
+:lang(en) .acct__hello,
+:lang(en) .acct__hello strong,
+:lang(en) .acct__hello span {
+  font-family: var(--serif-latin);
   font-weight: 300;
-  line-height: 1;
+}
+
+.acct__under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  margin-top: clamp(1.75rem, 5vh, 3.5rem);
 }
 
 .acct__lead {
-  max-width: 34rem;
-  font-size: 1.12rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+}
+
+.acct__since {
+  font-size: 0.9rem;
   color: var(--ink-soft);
 }
 
-/* The parts of the account, as one quiet line of words. */
 .acct__nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 clamp(1.25rem, 3vw, 2.75rem);
-  margin-top: clamp(1rem, 2vw, 2rem);
-  border-block: 1px solid var(--line);
+  gap: clamp(1.5rem, 3.4vw, 3.25rem);
+  margin-top: clamp(1.25rem, 3vh, 2rem);
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
+  scrollbar-width: none;
 }
 
 .acct__nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 3.5rem;
-  font-size: 0.95rem;
-  letter-spacing: 0.08em;
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 72% / 0 1px;
-  transition: background-size 0.5s var(--ease);
-}
-
-[dir='rtl'] .acct__nav a {
-  background-position: 100% 72%;
-}
-
-:lang(en) .acct__nav a {
-  font-size: 0.78rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  min-height: 4rem;
+  color: var(--ink-soft);
 }
 
 @media (hover: hover) {
   .acct__nav a:hover {
-    background-size: 100% 1px;
+    color: var(--burgundy);
   }
 }
 
-/* ── The latest order: the pieces themselves, one over the other ─────────── */
+/* ══ THE LATEST ORDER ═════════════════════════════════════════════════════ */
 .latest {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
   align-items: center;
-  column-gap: clamp(2rem, 7vw, 8rem);
-  margin-top: clamp(2rem, 4vw, 4rem);
-  padding: clamp(2rem, 5.5vw, 6rem);
-  background:
-    radial-gradient(60% 80% at 30% 40%, rgb(251 246 242 / 0.95), transparent 70%),
-    var(--blush);
+  gap: clamp(2rem, 6vw, 7rem);
+  padding: clamp(3rem, 7vw, 7rem) var(--edge);
+  background: var(--blush);
+  scroll-margin-top: var(--hdr-h);
 }
 
 .latest__pics {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: start;
 }
 
 .latest__pic {
   grid-row: 1;
   aspect-ratio: 3 / 4;
-  background: var(--porcelain);
-  box-shadow: 0 1.75rem 3.5rem rgb(44 28 23 / 0.14);
   overflow: hidden;
-  transition: translate 0.9s var(--ease);
 }
 
 .latest__pic img {
@@ -98,125 +119,153 @@
 }
 
 .latest__pic:nth-child(1) {
-  z-index: 3;
-  grid-column: 1 / span 7;
+  z-index: 2;
+  grid-column: 1 / span 8;
 }
 
 .latest__pic:nth-child(2) {
-  z-index: 2;
-  grid-column: 6 / span 6;
-  margin-top: 26%;
+  z-index: 3;
+  grid-column: 7 / span 6;
+  align-self: end;
+  margin-bottom: -9%;
 }
 
 .latest__pic:nth-child(3) {
   z-index: 1;
   grid-column: 9 / span 4;
-  margin-top: 6%;
 }
 
 .latest__pics--1 .latest__pic {
-  grid-column: 3 / span 8;
-}
-
-@media (hover: hover) {
-  .latest__pics:hover .latest__pic:nth-child(2) {
-    translate: 0 0.6rem;
-  }
+  grid-column: 2 / span 10;
 }
 
 .latest__status {
-  margin-top: 0.75rem;
-  font-family: var(--serif-he);
-  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
-  font-weight: 300;
-  line-height: 1.1;
+  margin: 0.4rem 0 0;
+  font-family: var(--display);
+  font-size: clamp(3rem, 6.6vw, 6.75rem);
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 :lang(en) .latest__status {
   font-family: var(--serif-latin);
-  font-size: clamp(2.4rem, 4.2vw, 4rem);
+  font-weight: 300;
 }
 
-.latest__facts {
-  margin: clamp(1.5rem, 3vw, 2.5rem) 0 1.25rem;
-  border-top: 1px solid rgb(44 28 23 / 0.14);
-  font-variant-numeric: lining-nums tabular-nums;
+/* Where it is: four words on one line, the line filled as far as it has come. */
+.latest__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(1.75rem, 4vh, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.latest__facts div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding-block: 0.8rem;
-  border-bottom: 1px solid rgb(44 28 23 / 0.14);
-}
-
-.latest__facts dt {
-  font-size: 0.9rem;
+.latest__steps li {
+  position: relative;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(44 28 23 / 0.25);
+  font-size: 0.86rem;
   color: var(--ink-soft);
 }
 
-.latest__facts dd {
-  margin: 0;
+.latest__steps .is-done {
+  border-top: 2px solid var(--burgundy);
+  padding-top: calc(1rem - 1px);
 }
 
-.acct > .preview-note {
-  margin-top: 1.25rem;
+.latest__steps [aria-current] {
+  font-weight: 600;
+  color: var(--ink);
 }
 
-/* ── A part of the account: its name large, what belongs to it beside it ─── */
+.latest__steps [aria-current]::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-start: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--burgundy);
+}
+
+.latest__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-top: clamp(1.5rem, 3vh, 2.25rem);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.latest__facts bdi:first-child {
+  letter-spacing: 0.06em;
+}
+
+.latest__go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.latest__track {
+  display: grid;
+}
+
+.latest__track button {
+  justify-self: start;
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.latest__track small {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* ══ PARTS ════════════════════════════════════════════════════════════════ */
 .acct__part {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   align-items: start;
-  column-gap: clamp(2rem, 6vw, 6rem);
-  padding-block: clamp(3.5rem, 7vw, 7rem);
-  border-bottom: 1px solid var(--line);
+  column-gap: clamp(2rem, 6vw, 7rem);
+  padding: clamp(4rem, 9vw, 9rem) var(--edge);
   scroll-margin-top: var(--hdr-h);
 }
 
 .acct__title {
-  position: sticky;
-  top: calc(var(--hdr-h) + 2rem);
   margin: 0;
-  font-family: var(--serif-he);
-  font-size: clamp(2rem, 3.3vw, 3.2rem);
-  font-weight: 300;
-  line-height: 1.08;
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 4.8vw, 4.9rem);
+  font-weight: 120;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
 :lang(en) .acct__title {
   font-family: var(--serif-latin);
-  font-size: clamp(2.3rem, 3.7vw, 3.6rem);
-  font-weight: 400;
+  font-weight: 300;
 }
 
-.acct__body {
-  min-width: 0;
-}
-
-.acct__quiet {
-  color: var(--ink-soft);
-}
-
-/* An order: small photographs, its four facts, and the rest behind it. */
-.orders {
-  border-top: 1px solid var(--line);
-}
-
+/* An order: its pictures, then a sentence. */
 .order {
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
   scroll-margin-top: calc(var(--hdr-h) + 1rem);
+}
+
+.order:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
 .order summary {
   display: grid;
-  grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(0, 1fr) auto 1rem;
+  grid-template-columns: auto minmax(0, 1fr) auto 1rem;
   align-items: center;
-  gap: 0.25rem 1.25rem;
-  min-height: 6rem;
-  padding-block: 1rem;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+  padding-block: 1.5rem;
   list-style: none;
   cursor: pointer;
 }
@@ -227,32 +276,43 @@
 
 .order__thumbs {
   display: flex;
-  min-width: 5.5rem;
 }
 
 .order__thumbs img {
-  width: 3rem;
+  width: clamp(4.5rem, 7vw, 6.5rem);
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  box-shadow: 0 0 0 2px var(--ivory);
 }
 
 .order__thumbs img + img {
-  margin-inline-start: -0.9rem;
+  margin-inline-start: -1.9rem;
 }
 
-.order__no {
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  font-variant-numeric: lining-nums tabular-nums;
+.order__words {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
 }
 
-.order__date {
+.order__status {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.1vw, 2rem);
+  font-weight: 200;
+  line-height: 1.2;
+}
+
+:lang(en) .order__status {
+  font-family: var(--serif-latin);
+  font-weight: 400;
+}
+
+.order__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  font-size: 0.9rem;
   color: var(--ink-soft);
-}
-
-.order__status--shipped {
-  color: var(--burgundy);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .order__sum {
@@ -265,7 +325,6 @@
   border-block-end: 1px solid currentColor;
   border-inline-end: 1px solid currentColor;
   rotate: 45deg;
-  transition: rotate 0.4s var(--ease);
 }
 
 .order[open] summary i {
@@ -291,62 +350,244 @@
   color: var(--ink-soft);
 }
 
-.order__track {
-  display: grid;
-  justify-items: start;
+/* ══ THE GIFT: a card that is hers ════════════════════════════════════════ */
+.gift {
+  padding: 0 var(--edge) clamp(4rem, 9vw, 9rem);
+  scroll-margin-top: calc(var(--hdr-h) + 1rem);
 }
 
-.order__track small {
+.gift__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    'off label'
+    'off name'
+    'off text'
+    'off code'
+    'sign once';
+  column-gap: clamp(1.5rem, 5vw, 5rem);
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4.5vw, 4.5rem);
+  background: radial-gradient(90% 130% at 12% 0%, #7b2f44, var(--burgundy) 52%, #42141f);
+  color: var(--ivory);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* The inner line of a woven label, as on every button of the house. */
+.gift__card::after {
+  content: '';
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid rgb(251 248 243 / 0.28);
+  pointer-events: none;
+}
+
+.gift__card > .tone {
+  z-index: -1;
+  inset-block-start: -12%;
+  inset-inline-end: -3%;
+  height: 130%;
+  color: var(--dusty);
+  opacity: 0.22;
+}
+
+.gift__off {
+  grid-area: off;
+  align-self: center;
+  margin: 0;
+  font-family: var(--serif-latin);
+  font-weight: 300;
+  font-size: clamp(11rem, 33vw, 31rem);
+  line-height: 0.74;
+  letter-spacing: -0.06em;
+  font-variant-numeric: lining-nums;
+}
+
+.gift__off > span:last-child {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.gift__off i {
+  margin: 0.06em 0 0 0.12em;
+  font-size: 0.32em;
+  font-style: normal;
+  line-height: 1;
+  color: var(--blush);
+}
+
+.gift__label {
+  grid-area: label;
+  align-self: end;
+  color: var(--blush);
+}
+
+.gift__name {
+  grid-area: name;
+  font-family: var(--display);
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 100;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+:lang(en) .gift__name {
+  font-family: var(--serif-latin);
+  font-weight: 300;
+}
+
+.gift__text {
+  grid-area: text;
+  color: var(--blush);
+}
+
+.gift__code {
+  grid-area: code;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+  padding-block: 1rem;
+  border-block: 1px solid rgb(251 248 243 / 0.28);
+}
+
+.gift__code small {
+  display: block;
   font-size: 0.82rem;
+  color: var(--blush);
+}
+
+.gift__code strong {
+  display: block;
+  font-family: var(--serif-latin);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.2em;
+  font-variant-numeric: lining-nums;
+}
+
+.gift__copy {
+  min-height: 2.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gift__card :focus-visible {
+  outline-color: var(--ivory);
+}
+
+.gift__once {
+  grid-area: once;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--blush);
+}
+
+.gift__used {
+  grid-area: code;
+  margin-top: 2rem;
+  font-size: 1.15rem;
+}
+
+.gift__card .mark--sign {
+  grid-area: sign;
+  align-self: end;
+  width: clamp(8rem, 14vw, 13rem);
+  color: var(--ivory);
+}
+
+.gift.is-used .gift__off {
+  opacity: 0.35;
+}
+
+.gift > .preview-note {
+  max-width: 76rem;
+  margin: 1.25rem auto 0;
+}
+
+/* ══ MY DREAMS ════════════════════════════════════════════════════════════ */
+.acct__dreams {
+  padding: clamp(4rem, 8vw, 8rem) var(--edge);
+  background: var(--porcelain);
+  scroll-margin-top: var(--hdr-h);
+}
+
+.acct__dreams > div {
+  min-width: 0;
+}
+
+.acct__dreams > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.acct__dreams .acct__title {
+  font-size: clamp(3rem, 8vw, 8.25rem);
+}
+
+.acct__dreams > header p {
   color: var(--ink-soft);
 }
 
-/* An address: a name, two lines, and a fine line above. No box. */
+/* ══ ADDRESSES: the name of the place, large ══════════════════════════════ */
 .addrs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+  gap: clamp(1rem, 2.4vw, 2rem);
 }
 
 .addr {
   display: grid;
   align-content: start;
-  gap: 0.3rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
+  min-height: 19rem;
+  padding: clamp(1.5rem, 2.6vw, 2.5rem);
+  background: linear-gradient(195deg, #f8efe9, var(--blush));
 }
 
-.addr:has([data-addr-tag]:not([hidden])) {
-  border-top-color: var(--espresso);
+.addr:nth-child(even) {
+  background: linear-gradient(195deg, var(--porcelain), #f3ebe1);
 }
 
-.addr__tag {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--rose-deep);
+.addr__label {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 4.6vw, 4.5rem);
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
 }
 
-:lang(en) .addr__tag {
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+:lang(en) .addr__label {
+  font-family: var(--serif-latin);
+  font-weight: 300;
 }
 
 .addr__name {
-  font-family: var(--serif-he);
-  font-size: 1.5rem;
-  font-weight: 300;
-  line-height: 1.25;
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
-:lang(en) .addr__name {
-  font-family: var(--serif-latin);
-  font-size: 1.7rem;
-  font-weight: 400;
-}
-
-.addr__text {
-  color: var(--ink-soft);
+.addr__tag {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--burgundy);
 }
 
 .addr__acts,
@@ -354,26 +595,17 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  align-self: end;
   gap: 0 1.4rem;
-  margin-top: 0.4rem;
+  margin-top: 1.25rem;
 }
 
 .addr__acts .textbtn {
-  font-size: 0.88rem;
-  color: var(--ink-soft);
+  font-size: 0.9rem;
 }
 
-.addr__acts [data-addr-edit] {
-  color: var(--ink);
-}
-
-.addr__ask {
-  font-weight: 500;
-}
-
-/* A form that waits behind one line until it is wanted. */
 .editor {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   border-block: 1px solid var(--line);
 }
 
@@ -403,7 +635,6 @@
   inset: 50% 0 auto;
   height: 1px;
   background: currentColor;
-  transition: rotate 0.4s var(--ease);
 }
 
 .editor summary i::after {
@@ -425,145 +656,126 @@
   width: 100%;
 }
 
-/* Her details, read as a few lines rather than filled in as a form. */
+/* ══ HER DETAILS ══════════════════════════════════════════════════════════ */
+#details {
+  padding-top: 0;
+}
+
 .who {
   margin: 0;
-  border-top: 1px solid var(--line);
 }
 
 .who div {
-  display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 1rem;
-  padding-block: 1.05rem;
-  border-bottom: 1px solid var(--line);
+  padding-block: 0.75rem;
 }
 
 .who dt {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--ink-soft);
 }
 
 .who dd {
   margin: 0;
-  font-size: 1.15rem;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+  font-weight: 200;
+  line-height: 1.25;
   overflow-wrap: anywhere;
+}
+
+.who dd[dir='ltr'],
+:lang(en) .who dd {
+  font-family: var(--serif-latin);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
 }
 
 [dir='rtl'] .who dd[dir='ltr'] {
   text-align: right;
 }
 
-.who + .editor {
-  margin-top: 0;
-  border-top: 0;
-}
-
-.acct__body > .form__done {
+.form__done {
   margin-top: 1rem;
 }
 
-/* Saved pieces: photographs first. */
-.saved {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2.4vw, 2.5rem);
-  margin-top: 1.75rem;
-}
-
-.saved .card {
-  position: relative;
-}
-
-/* Leaving, and the maker's hand, at the very end. */
 .acct__end {
-  display: grid;
-  justify-items: center;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
-  padding-top: clamp(2.5rem, 5vw, 4rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 0 var(--edge) 4rem;
 }
 
-.acct__end .mark--sign {
-  width: 9.5rem;
-  color: var(--rose-deep);
-}
-
-/* ══ NARROWER ═════════════════════════════════════════════════════════════ */
+/* ══ A PHONE ══════════════════════════════════════════════════════════════ */
 @media (max-width: 900px) {
-  .acct__title {
-    position: static;
-  }
-
   .latest,
   .acct__part {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 2rem;
+    row-gap: 2.25rem;
   }
 
-  .latest__pics {
-    width: min(100%, 30rem);
+  .latest {
+    row-gap: 3.5rem;
   }
 }
 
 @media (max-width: 760px) {
-  .latest {
-    margin-inline: calc(var(--edge) * -1);
-    padding: 2.25rem var(--edge) 2.5rem;
+  .acct__head {
+    min-height: 62svh;
   }
 
-  .acct__part {
-    padding-block: 3rem;
+  .acct__hello strong {
+    font-size: 43vw;
   }
 
-  .order summary {
-    grid-template-columns: auto minmax(0, 1fr) auto 1rem;
-    grid-template-areas:
-      'pics no sum icon'
-      'pics date status icon';
-    column-gap: 1rem;
+  :lang(en) .acct__hello strong {
+    font-size: 40vw;
   }
 
-  .order__thumbs {
-    grid-area: pics;
-    min-width: 0;
+  .latest__go .btn {
+    width: 100%;
   }
 
-  .order__no {
-    grid-area: no;
-    font-size: 0.95rem;
+  .gift {
+    padding-inline: 0.6rem;
   }
 
-  .order__date {
-    grid-area: date;
-    font-size: 0.92rem;
+  .gift__card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'label' 'name' 'off' 'text' 'code' 'once' 'sign';
+    padding: 2.25rem 1.9rem;
   }
 
-  .order__status {
-    grid-area: status;
-    justify-self: end;
-    font-size: 0.92rem;
+  .gift__off {
+    margin-block: 1.75rem 2.25rem;
+    font-size: 72vw;
   }
 
-  .order__sum {
-    grid-area: sum;
-    justify-self: end;
-  }
-
-  .order summary i {
-    grid-area: icon;
+  .gift__card .mark--sign {
+    margin-top: 1.5rem;
   }
 
   .addrs {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .who div {
-    grid-template-columns: 5.5rem minmax(0, 1fr);
+  .order summary {
+    grid-template-columns: auto minmax(0, 1fr) 1rem;
   }
 
-  .saved {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .order__sum {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .order__thumbs {
+    grid-row: 1 / span 2;
+  }
+
+  .order summary i {
+    grid-column: 3;
+    grid-row: 1 / span 2;
   }
 
   .editor form .btn {

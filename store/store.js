@@ -43,7 +43,8 @@
           seen.unobserve(entry.target)
         })
       },
-      { rootMargin: '0px 0px -18% 0px', threshold: 0.12 },
+      // Early: by the time a section is on the screen it is already there.
+      { rootMargin: '0px 0px 12% 0px' },
     )
     sections.forEach(function (section) {
       seen.observe(section)
@@ -54,37 +55,126 @@
     })
   }
 
-  // ── The garden: the florals drift a little as the page moves ──────────────
-  // A plant near the viewer (a positive depth) moves slightly faster than the page, one
-  // far away slightly slower, and each turns by a degree or so. Nothing follows the
-  // reader: a plant stays where it grows, and with less motion asked for it is still.
-  var plants = Array.prototype.slice.call(document.querySelectorAll('[data-depth]'))
-  if (plants.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var queued = false
-    var drift = function () {
-      queued = false
-      var height = window.innerHeight
-      var amount = window.innerWidth < 760 ? 0.5 : 1
-      plants.forEach(function (plant) {
-        var box = plant.getBoundingClientRect()
-        if (box.height === 0) return
-        var from = box.top - (plant.shift || 0) + box.height / 2 - height / 2
-        if (Math.abs(from) > height * 1.6) return
-        var depth = Number(plant.dataset.depth) * amount
-        plant.shift = Math.max(-80, Math.min(80, from * depth))
-        plant.style.setProperty('--shift', plant.shift.toFixed(1) + 'px')
-        plant.style.setProperty('--turn', ((from / height) * depth * 16).toFixed(2) + 'deg')
-      })
+  // ── Two moments wait until they are really looked at: Sagit signs, and 1/1 ──
+  Array.prototype.forEach.call(document.querySelectorAll('[data-moment]'), function (moment) {
+    if (!('IntersectionObserver' in window)) {
+      moment.classList.add('is-in')
+      return
     }
-    var ask = function () {
-      if (queued) return
-      queued = true
-      requestAnimationFrame(drift)
+    var waiting = new IntersectionObserver(
+      function (entries) {
+        // Reached from above, or passed in one jump to the end of the page.
+        var entry = entries[entries.length - 1]
+        if (!entry.isIntersecting || (entry.intersectionRatio < 0.35 && entry.boundingClientRect.top > 0)) return
+        moment.classList.add('is-in')
+        waiting.disconnect()
+      },
+      { threshold: [0, 0.1, 0.2, 0.35, 0.5] },
+    )
+    waiting.observe(moment)
+  })
+
+  // ── The garden: plants in the air go with the reader down the page ───────
+  // Each plant has a pace: for every pixel the page is scrolled it travels that much up
+  // the screen (one travels down), is carried sideways and turned a little, and when it
+  // leaves the screen it comes in again from the other edge. The whole journey is worked
+  // out once and handed to the browser as an animation tied to the scroll, so it runs
+  // beside the page and no script runs while the page moves. Where a browser has no
+  // scroll timelines the same journey is written once per frame. The slow breath of a
+  // plant while the page is still is a CSS animation. Scrolling itself is untouched.
+  var air = document.querySelector('[data-air]')
+  if (air && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var MARGIN = 460 // more than the tallest plant: it leaves and returns out of sight
+    var plants = Array.prototype.map.call(air.children, function (node, i) {
+      var d = node.dataset
+      return { node: node, pace: Number(d.pace), phase: i * 1.7, spin: Number(d.spin), sway: Number(d.sway), x: Number(d.x) / 100, y: Number(d.y) / 100 }
+    })
+    var wide = 0
+    var tall = 0
+    var running = []
+
+    /** Where a plant is when the page is scrolled by y; `lap` counts its returns. */
+    var place = function (plant, y) {
+      var span = tall + MARGIN * 2
+      var way = plant.y * tall + MARGIN - y * plant.pace
+      var lap = Math.floor(way / span)
+      return { lap: lap, left: plant.x * wide + Math.sin(y / 420 + plant.phase) * plant.sway * (wide < 760 ? 0.5 : 1), top: way - lap * span - MARGIN, turn: (y * plant.spin) / 1000 }
     }
-    window.addEventListener('scroll', ask, { passive: true })
-    window.addEventListener('resize', ask)
-    drift()
+    var write = function (at) {
+      return 'translate3d(' + at.left.toFixed(1) + 'px,' + at.top.toFixed(1) + 'px,0) rotate(' + at.turn.toFixed(2) + 'deg)'
+    }
+
+    if (typeof window.ScrollTimeline === 'function') {
+      var root = document.documentElement
+      var timeline = new window.ScrollTimeline({ axis: 'block', source: root })
+      var compose = function () {
+        running.forEach(function (animation) { animation.cancel() })
+        wide = window.innerWidth
+        tall = window.innerHeight
+        var end = Math.max(1, root.scrollHeight - tall)
+        running = plants.map(function (plant) {
+          var frames = []
+          var last = null
+          for (var y = 0; y <= end + 119; y += 120) {
+            var spot = Math.min(y, end)
+            var at = place(plant, spot)
+            if (last && at.lap !== last.lap) {
+              // It has left the screen: the same moment, at the other edge.
+              var span = tall + MARGIN * 2
+              var out = { left: at.left, top: at.top + (at.lap - last.lap) * span, turn: at.turn }
+              frames.push({ offset: spot / end, transform: write(out) })
+            }
+            frames.push({ offset: spot / end, transform: write(at) })
+            last = at
+            if (spot === end) break
+          }
+          return plant.node.animate(frames, { fill: 'both', timeline: timeline })
+        })
+        // Absent on the opening screen, present from half a screen down.
+        running.push(air.animate([{ offset: 0, opacity: 0 }, { offset: Math.min(1, (tall * 0.5) / end), opacity: 1 }, { offset: 1, opacity: 1 }], { fill: 'both', timeline: timeline }))
+      }
+      compose()
+      // Again when the page changes its height (fonts, a turned phone), not on scroll.
+      var size = ''
+      var later = null
+      new ResizeObserver(function () {
+        var now = window.innerWidth + '×' + root.scrollHeight
+        if (now === size) return
+        size = now
+        clearTimeout(later)
+        later = setTimeout(compose, 180)
+      }).observe(document.body)
+    } else {
+      var queued = false
+      var drift = function () {
+        queued = false
+        air.style.opacity = String(Math.min(1, window.scrollY / (tall * 0.5)))
+        plants.forEach(function (plant) { plant.node.style.transform = write(place(plant, window.scrollY)) })
+      }
+      var measure = function () {
+        wide = window.innerWidth
+        tall = window.innerHeight
+        drift()
+      }
+      measure()
+      window.addEventListener('scroll', function () {
+        if (queued) return
+        queued = true
+        requestAnimationFrame(drift)
+      }, { passive: true })
+      window.addEventListener('resize', measure)
+    }
   }
+
+  // Photographs further down are decoded before they come into view, so that none is
+  // decoded in the very frame it first appears.
+  Array.prototype.forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (image) {
+    var ready = function () {
+      if (image.decode) image.decode().catch(function () {})
+    }
+    if (image.complete) ready()
+    else image.addEventListener('load', ready, { once: true })
+  })
 
   // ── Product page: the gallery ─────────────────────────────────────────────
   // One photograph at a time. The browser does the moving (native scroll with snap),

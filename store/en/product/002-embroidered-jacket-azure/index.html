@@ -31,6 +31,7 @@
       <a aria-label="ONE OFF &amp; LACE — home" class="hdr__logo" href="../../"><span class="mark mark--word"></span></a>
 
       <nav aria-label="Account and bag" class="hdr__tools">
+        <a aria-label="Search" class="tool tool--search" href="../../search/"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="22"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.600 15.600 4.600 4.600"/></svg></a>
         <a aria-label="Account" class="tool" data-account href="../../account/login/"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20.2c.9-3.9 3.8-6 7.4-6s6.500 2.100 7.400 6"/></svg><span class="tool__label">Account</span></a>
         <a aria-label="Shopping bag" class="tool tool--bag" data-bag-open href="../../cart/"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linejoin="round" stroke-width="1.3" viewBox="0 0 24 24" width="24"><path d="M5.200 8.300h13.600l.9 12.200H4.300z"/><path d="M8.800 10.800V7.300a3.200 3.200 0 0 1 6.400 0v3.500" stroke-linecap="round"/></svg><span class="tool__label">Bag</span><span aria-hidden="true" class="tool__count" data-bag-number>0</span></a>
       </nav>
@@ -46,59 +47,58 @@
         <span aria-label="ONE OFF &amp; LACE" class="mark mark--word menu__logo" role="img"></span>
         <div class="menu__meta">
           <a data-account href="../../account/login/">My account</a>
+          <a href="../../dreams/">My Dreams</a>
           <a href="../../../product/002-embroidered-jacket-azure/" hreflang="he" lang="he" title="מעבר לעברית">עברית</a>
         </div>
       </div>
 
       <div class="menu__body">
-        <form class="menu__search" onsubmit="return false" role="search">
+        <form action="../../search/" class="menu__search" method="get" role="search">
           <label class="sr" for="menu-search">Search</label>
-          <input autocomplete="off" enterkeyhint="search" id="menu-search" placeholder="What are you looking for?" type="search" />
+          <input autocomplete="off" enterkeyhint="search" id="menu-search" name="q" placeholder="What are you looking for?" type="search" />
           <button aria-label="Search" type="submit"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="22"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.600 15.600 4.600 4.600"/></svg></button>
         </form>
 
         <nav aria-label="Categories" class="menu__cats">
           <ul>
-            <li style="--i:0"><a href="#">New Collection</a></li>
-            <li style="--i:1"><a href="#">Dresses</a></li>
-            <li style="--i:2"><a href="#">Sets</a></li>
-            <li style="--i:3"><a href="#">Tops &amp; Jackets</a></li>
-            <li style="--i:4"><a href="#">Bags</a></li>
-            <li style="--i:5"><a href="#">Accessories</a></li>
-            <li style="--i:6"><a class="is-sale" href="#">SALE</a></li>
-            <li style="--i:7"><a class="is-latin" href="#">ONE OF</a></li>
-            <li style="--i:8"><a class="is-quiet" href="#">Archive</a></li>
+            <li style="--i:0"><a href="../../collection/new/">New Collection</a></li>
+            <li style="--i:1"><a href="../../collection/dresses/">Dresses</a></li>
+            <li style="--i:2"><a href="../../collection/sets/">Sets</a></li>
+            <li style="--i:3"><a href="../../collection/tops/">Tops &amp; Jackets</a></li>
+            <li style="--i:4"><a href="../../collection/bags/">Bags</a></li>
+            <li style="--i:5"><a href="../../collection/accessories/">Accessories</a></li>
+            <li style="--i:6"><a class="is-sale" href="../../collection/sale/">SALE</a></li>
+            <li style="--i:7"><a class="is-latin" href="../../collection/one-of/">ONE OF</a></li>
+            <li style="--i:8"><a class="is-quiet" href="../../collection/archive/">Archive</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="menu-service" class="menu__group menu__group--service">
           <h2 id="menu-service">Service</h2>
           <ul>
-              <li style="--i:0"><a href="#">Size guide</a></li>
-              <li style="--i:1"><a href="#">Shipping</a></li>
-              <li style="--i:2"><a href="#">Exchanges &amp; returns</a></li>
-              <li style="--i:3"><a href="#">FAQ</a></li>
-              <li style="--i:4"><a href="#">Contact</a></li>
+              <li style="--i:0"><a href="../../service/size-guide/">Size guide</a></li>
+              <li style="--i:1"><a href="../../service/shipping/">Shipping</a></li>
+              <li style="--i:2"><a href="../../service/returns/">Exchanges &amp; returns</a></li>
+              <li style="--i:3"><a href="../../service/faq/">FAQ</a></li>
+              <li style="--i:4"><a href="../../service/contact/">Contact</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="menu-info" class="menu__group menu__group--info">
           <h2 id="menu-info">Information</h2>
           <ul>
-              <li style="--i:0"><a href="#">About Sagit</a></li>
-              <li style="--i:1"><a href="#">Studio fittings</a></li>
+              <li style="--i:0"><a href="../../about/">About Sagit</a></li>
+              <li style="--i:1"><a href="../../service/fittings/">Studio fittings</a></li>
+              <li style="--i:2"><a href="../../try-on/">See it on you</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="menu-policies" class="menu__group menu__group--fine">
           <h2 id="menu-policies">Policies</h2>
           <ul>
-              <li style="--i:0"><a href="#">Privacy policy</a></li>
-              <li style="--i:1"><a href="#">Terms of use</a></li>
-              <li style="--i:2"><a href="#">Shipping policy</a></li>
-              <li style="--i:3"><a href="#">Returns policy</a></li>
-              <li style="--i:4"><a href="#">Accessibility</a></li>
-              <li style="--i:5"><a href="#">Cookies</a></li>
+              <li style="--i:0"><a href="../../service/privacy/">Privacy policy</a></li>
+              <li style="--i:1"><a href="../../service/terms/">Terms of use</a></li>
+              <li style="--i:2"><a href="../../service/accessibility/">Accessibility</a></li>
           </ul>
         </nav>
       </div>
@@ -108,12 +108,12 @@
     </dialog>
 
     <main class="pdp" id="main">
-<section class="pdp__top" data-product='{&quot;colors&quot;:{&quot;en&quot;:&quot;Pale blue, navy and gold on cream&quot;,&quot;he&quot;:&quot;תכלת, כחול וזהב על שמנת&quot;},&quot;id&quot;:&quot;002-embroidered-jacket-azure&quot;,&quot;image&quot;:&quot;azure-front&quot;,&quot;kind&quot;:&quot;one_of_one&quot;,&quot;names&quot;:{&quot;en&quot;:&quot;Embroidered jacket in pale blue and gold&quot;,&quot;he&quot;:&quot;ז׳קט רקום בתכלת וזהב&quot;},&quot;number&quot;:2,&quot;path&quot;:&quot;product/002-embroidered-jacket-azure/&quot;,&quot;price&quot;:2800,&quot;sizes&quot;:{&quot;M&quot;:1},&quot;type&quot;:&quot;tops&quot;,&quot;was&quot;:null}'>
+<section class="pdp__top" data-product='{&quot;colors&quot;:{&quot;en&quot;:&quot;Pale blue, navy and gold on cream&quot;,&quot;he&quot;:&quot;תכלת, כחול וזהב על שמנת&quot;},&quot;id&quot;:&quot;002-embroidered-jacket-azure&quot;,&quot;image&quot;:&quot;pack-azure-front&quot;,&quot;kind&quot;:&quot;one_of_one&quot;,&quot;names&quot;:{&quot;en&quot;:&quot;Embroidered jacket in pale blue and gold&quot;,&quot;he&quot;:&quot;ז׳קט רקום בתכלת וזהב&quot;},&quot;number&quot;:2,&quot;path&quot;:&quot;product/002-embroidered-jacket-azure/&quot;,&quot;price&quot;:2800,&quot;sizes&quot;:{&quot;M&quot;:1},&quot;type&quot;:&quot;tops&quot;,&quot;was&quot;:null}'>
         <!-- ══ Gallery: one very large photograph at a time ══ -->
         <div aria-label="Photographs of the piece" aria-roledescription="carousel" class="gallery" data-gallery role="group">
           <div class="gallery__track" data-track tabindex="0">
             <figure aria-label="1 / 5: The piece" class="gallery__slide gallery__slide--front" data-slide>
-              <picture><source sizes="(max-width: 900px) 100vw, 48vw" srcset="../../../assets/azure-front-480.avif 480w, ../../../assets/azure-front-960.avif 960w, ../../../assets/azure-front-1400.avif 1400w" type="image/avif" /><img alt="An embroidered jacket in pale blue, navy and yellow on cream — The piece" decoding="async" fetchpriority="high" sizes="(max-width: 900px) 100vw, 48vw" src="../../../assets/azure-front-480.webp" srcset="../../../assets/azure-front-480.webp 480w, ../../../assets/azure-front-960.webp 960w, ../../../assets/azure-front-1400.webp 1400w" /></picture>
+              <picture><source sizes="(max-width: 900px) 100vw, 48vw" srcset="../../../assets/pack-azure-front-480.avif 480w, ../../../assets/pack-azure-front-960.avif 960w, ../../../assets/pack-azure-front-1400.avif 1400w" type="image/avif" /><img alt="An embroidered jacket in pale blue, navy and yellow on cream — The piece" decoding="async" fetchpriority="high" sizes="(max-width: 900px) 100vw, 48vw" src="../../../assets/pack-azure-front-480.webp" srcset="../../../assets/pack-azure-front-480.webp 480w, ../../../assets/pack-azure-front-960.webp 960w, ../../../assets/pack-azure-front-1400.webp 1400w" /></picture>
               <figcaption>The piece</figcaption>
             </figure>
             <figure aria-label="2 / 5: On the model" class="gallery__slide gallery__slide--lifestyle" data-slide>
@@ -121,7 +121,7 @@
               <figcaption>On the model</figcaption>
             </figure>
             <figure aria-label="3 / 5: The back" class="gallery__slide gallery__slide--back" data-slide>
-              <picture><source sizes="(max-width: 900px) 100vw, 48vw" srcset="../../../assets/azure-back-480.avif 480w, ../../../assets/azure-back-960.avif 960w, ../../../assets/azure-back-1400.avif 1400w" type="image/avif" /><img alt="An embroidered jacket in pale blue, navy and yellow on cream — The back" decoding="async" loading="lazy" sizes="(max-width: 900px) 100vw, 48vw" src="../../../assets/azure-back-480.webp" srcset="../../../assets/azure-back-480.webp 480w, ../../../assets/azure-back-960.webp 960w, ../../../assets/azure-back-1400.webp 1400w" /></picture>
+              <picture><source sizes="(max-width: 900px) 100vw, 48vw" srcset="../../../assets/pack-azure-back-480.avif 480w, ../../../assets/pack-azure-back-960.avif 960w, ../../../assets/pack-azure-back-1400.avif 1400w" type="image/avif" /><img alt="An embroidered jacket in pale blue, navy and yellow on cream — The back" decoding="async" loading="lazy" sizes="(max-width: 900px) 100vw, 48vw" src="../../../assets/pack-azure-back-480.webp" srcset="../../../assets/pack-azure-back-480.webp 480w, ../../../assets/pack-azure-back-960.webp 960w, ../../../assets/pack-azure-back-1400.webp 1400w" /></picture>
               <figcaption>The back</figcaption>
             </figure>
             <figure aria-label="4 / 5: Embroidery" class="gallery__slide gallery__slide--embroidery" data-slide>
@@ -145,11 +145,11 @@
         <div class="buy">
           <div class="buy__in">
             <nav aria-label="Where you are" class="crumbs">
-              <a href="../../">Home</a><span aria-hidden="true">/</span><a href="#">Tops &amp; Jackets</a><span aria-hidden="true">/</span><span aria-current="page">Embroidered jacket in pale blue and gold</span>
+              <a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../collection/tops/">Tops &amp; Jackets</a><span aria-hidden="true">/</span><span aria-current="page">Embroidered jacket in pale blue and gold</span>
             </nav>
 
             <p class="buy__line"><span class="card__status" dir="ltr" lang="en">ONE OF</span><span class="card__no" dir="ltr">N° 002</span></p>
-            <h1 class="buy__name">Embroidered jacket in pale blue and gold</h1>
+            <div class="buy__title"><h1 class="buy__name">Embroidered jacket in pale blue and gold</h1><button aria-label="Add to My Dreams: Embroidered jacket in pale blue and gold" aria-pressed="false" class="heart heart--buy" data-dream="002-embroidered-jacket-azure" type="button"><svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22"><path d="M12 20.300C6.200 16 3.500 12.900 3.500 9.300 3.500 6.700 5.500 4.900 7.800 4.900c1.700 0 3.300 1 4.200 2.700.9-1.700 2.500-2.700 4.200-2.700 2.300 0 4.300 1.800 4.300 4.400 0 3.600-2.700 6.700-8.500 11z"/></svg></button></div>
             <p class="buy__price"><span class="sr">Price: </span><bdi>₪ 2,800</bdi></p>
 
             <dl class="buy__facts">
@@ -180,6 +180,7 @@
           <p aria-live="polite" class="buy__hint" data-hint></p>
             </div>
 
+            <a class="buy__tryon" href="../../try-on/?piece=002-embroidered-jacket-azure"><span>See it on you</span><i aria-hidden="true"></i></a>
             <p class="buy__service"><a data-open="shipping" href="#shipping">Shipping</a><a data-open="returns" href="#returns">Exchanges &amp; returns</a><a data-open="fittings" href="#fittings">Studio fittings</a></p>
           </div>
         </div>
@@ -230,15 +231,15 @@
           </details>
           <details class="fold" id="shipping">
             <summary><span>Shipping</span><i aria-hidden="true"></i></summary>
-            <div class="fold__body"><p>Delivery to your door, to a pickup point, or collection from the studio. <a href="#">Details</a></p></div>
+            <div class="fold__body"><p>Delivery to your door, to a pickup point, or collection from the studio. <a href="../../service/shipping/">Details</a></p></div>
           </details>
           <details class="fold" id="returns">
             <summary><span>Exchanges &amp; returns</span><i aria-hidden="true"></i></summary>
-            <div class="fold__body"><p>Pieces can be exchanged or returned according to the returns policy. <a href="#">Details</a></p></div>
+            <div class="fold__body"><p>Pieces can be exchanged or returned according to the returns policy. <a href="../../service/returns/">Details</a></p></div>
           </details>
           <details class="fold" id="fittings">
             <summary><span>Studio fittings</span><i aria-hidden="true"></i></summary>
-            <div class="fold__body"><p>A fitting in the studio can be arranged before buying. <a href="#">Details</a></p></div>
+            <div class="fold__body"><p>A fitting in the studio can be arranged before buying. <a href="../../service/fittings/">Details</a></p></div>
           </details>
         </div>
       </section>
@@ -252,7 +253,7 @@
             <figcaption>On the model</figcaption>
           </figure>
           <figure class="shot shot--tall">
-            <picture><source sizes="(max-width: 760px) 100vw, 56vw" srcset="../../../assets/azure-back-480.avif 480w, ../../../assets/azure-back-960.avif 960w, ../../../assets/azure-back-1400.avif 1400w" type="image/avif" /><img alt="An embroidered jacket in pale blue, navy and yellow on cream — The back" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 56vw" src="../../../assets/azure-back-480.webp" srcset="../../../assets/azure-back-480.webp 480w, ../../../assets/azure-back-960.webp 960w, ../../../assets/azure-back-1400.webp 1400w" /></picture>
+            <picture><source sizes="(max-width: 760px) 100vw, 56vw" srcset="../../../assets/pack-azure-back-480.avif 480w, ../../../assets/pack-azure-back-960.avif 960w, ../../../assets/pack-azure-back-1400.avif 1400w" type="image/avif" /><img alt="An embroidered jacket in pale blue, navy and yellow on cream — The back" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 56vw" src="../../../assets/pack-azure-back-480.webp" srcset="../../../assets/pack-azure-back-480.webp 480w, ../../../assets/pack-azure-back-960.webp 960w, ../../../assets/pack-azure-back-1400.webp 1400w" /></picture>
             <figcaption>The back</figcaption>
           </figure>
           <figure class="shot shot--wide">
@@ -291,17 +292,17 @@
 
       <nav aria-labelledby="ftr-shop" class="ftr__col">
         <h2 id="ftr-shop">Shop</h2>
-        <ul><li><a href="#">New Collection</a></li><li><a href="#">Bags</a></li><li><a href="#">Accessories</a></li><li><a href="#" dir="ltr" lang="en">SALE</a></li><li><a href="#" dir="ltr" lang="en">ONE OF</a></li></ul>
+        <ul><li><a href="../../collection/new/">New Collection</a></li><li><a href="../../collection/bags/">Bags</a></li><li><a href="../../collection/accessories/">Accessories</a></li><li><a href="../../collection/sale/" dir="ltr" lang="en">SALE</a></li><li><a href="../../collection/one-of/" dir="ltr" lang="en">ONE OF</a></li></ul>
       </nav>
 
       <nav aria-labelledby="ftr-service" class="ftr__col">
         <h2 id="ftr-service">Service</h2>
-        <ul><li><a data-account href="../../account/login/">Account</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Size guide</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul>
+        <ul><li><a data-account href="../../account/login/">Account</a></li><li><a href="../../service/shipping/">Shipping</a></li><li><a href="../../service/returns/">Returns</a></li><li><a href="../../service/size-guide/">Size guide</a></li><li><a href="../../service/faq/">FAQ</a></li><li><a href="../../service/contact/">Contact</a></li></ul>
       </nav>
 
       <nav aria-labelledby="ftr-legal" class="ftr__col">
         <h2 id="ftr-legal">Information</h2>
-        <ul><li><a href="#">Privacy</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Accessibility</a></li></ul>
+        <ul><li><a href="../../about/">About Sagit</a></li><li><a href="../../service/privacy/">Privacy</a></li><li><a href="../../service/terms/">Terms of use</a></li><li><a href="../../service/accessibility/">Accessibility</a></li></ul>
       </nav>
 
       <div class="ftr__base">
@@ -324,8 +325,10 @@
 
     <script id="shop-text" type="application/json">{"account":{"hello":"Hello, {name}"},"cart":{"emptyTitle":"Your choices will wait here","free":"Free","items":"{n} pieces","kind":{"limited":"Limited","one_of_one":"ONE OF","regular":""},"less":"One less","more":"One more","now":"Current price","oneItem":"1 piece","oneSize":"One size","quantity":"Quantity","remove":"Remove","sale":"SALE","shipping":"Shipping","shippingChoose":"By shipping method","shippingLater":"Shipping is calculated at the next step.","single":"A single piece","size":"Size","subtotal":"Subtotal","toCollection":"The new collection","total":"Total","unavailable":"This piece is no longer available","unavailableFix":"Remove the piece that is no longer available to continue to checkout.","was":"Previous price"},"confirmation":{"steps":["An order confirmation will be sent to your email.","Your pieces will be packed in the studio.","When the order is on its way, a tracking link will be sent to you."],"stepsStudio":["An order confirmation will be sent to your email.","Your pieces will be packed in the studio.","We will contact you to arrange the collection."],"thanksName":"Thank you, {name}","title":"Thank you"},"checkout":{"apartment":"Apartment","complete":"Complete the order","guest":"You can order without an account.","haveAccount":"Have an account? Sign in","modes":{"home":{"name":"Delivery to your door","note":"2–4 business days"},"point":{"name":"Pickup point or locker","note":"2–5 business days"},"studio":{"name":"Collection from the studio","note":"By appointment"}},"notYou":"Sign out"},"ui":{"added":"{name} was added to your bag","bagAria":"Shopping bag, {count}","checkout":"Checkout","emptyBag":"Your bag is empty","fixMany":"{n} fields still need attention.","fixOne":"1 field still needs attention.","fullCart":"View the full bag","gateBlocked":"A piece in your bag is no longer available. Remove it from the bag to continue.","gateEmpty":"There is nothing in your bag yet.","keepShopping":"Continue shopping","memberAs":"Signed in as {name}","processing":"One moment…","removed":"{name} was removed from your bag","saved":"Saved. (Preview only: nothing was really saved.)","toCart":"Back to the bag","sent":"If an account exists for this address, a link to choose a new password will be sent to it. (Preview only: no email was sent.)"}}</script>
     <script defer src="../../../assets/demo.js"></script>
+    <script defer src="../../../assets/index.js"></script>
     <script defer src="../../../cart-view.js"></script>
     <script defer src="../../../shop.js"></script>
+    <script defer src="../../../catalog.js"></script>
     <script defer src="../../../store.js"></script>
   </body>
 </html>

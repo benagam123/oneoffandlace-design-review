@@ -30,6 +30,7 @@
       <a aria-label="ONE OFF &amp; LACE — לדף הבית" class="hdr__logo" href="../"><span class="mark mark--word"></span></a>
 
       <nav aria-label="חשבון וסל" class="hdr__tools">
+        <a aria-label="חיפוש" class="tool tool--search" href="../search/"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="22"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.600 15.600 4.600 4.600"/></svg></a>
         <a aria-label="חשבון" class="tool" data-account href="../account/login/"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20.2c.9-3.9 3.8-6 7.4-6s6.500 2.100 7.400 6"/></svg><span class="tool__label">חשבון</span></a>
         <a aria-label="סל הקניות" class="tool tool--bag" data-bag-open href="../cart/"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linejoin="round" stroke-width="1.3" viewBox="0 0 24 24" width="24"><path d="M5.200 8.300h13.600l.9 12.200H4.300z"/><path d="M8.800 10.800V7.300a3.200 3.200 0 0 1 6.400 0v3.500" stroke-linecap="round"/></svg><span class="tool__label">סל</span><span aria-hidden="true" class="tool__count" data-bag-number>0</span></a>
       </nav>
@@ -45,59 +46,58 @@
         <span aria-label="ONE OFF &amp; LACE" class="mark mark--word menu__logo" role="img"></span>
         <div class="menu__meta">
           <a data-account href="../account/login/">חשבון שלי</a>
+          <a href="../dreams/">החלומות שלי</a>
           <a href="../en/order-confirmation/" hreflang="en" lang="en" title="Switch to English">English</a>
         </div>
       </div>
 
       <div class="menu__body">
-        <form class="menu__search" onsubmit="return false" role="search">
+        <form action="../search/" class="menu__search" method="get" role="search">
           <label class="sr" for="menu-search">חיפוש</label>
-          <input autocomplete="off" enterkeyhint="search" id="menu-search" placeholder="מה לחפש?" type="search" />
+          <input autocomplete="off" enterkeyhint="search" id="menu-search" name="q" placeholder="מה לחפש?" type="search" />
           <button aria-label="חיפוש" type="submit"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="22"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.600 15.600 4.600 4.600"/></svg></button>
         </form>
 
         <nav aria-label="קטגוריות" class="menu__cats">
           <ul>
-            <li style="--i:0"><a href="#">קולקציה חדשה</a></li>
-            <li style="--i:1"><a href="#">שמלות</a></li>
-            <li style="--i:2"><a href="#">סטים</a></li>
-            <li style="--i:3"><a href="#">עליוניות וז׳קטים</a></li>
-            <li style="--i:4"><a href="#">תיקים</a></li>
-            <li style="--i:5"><a href="#">אקססוריז</a></li>
-            <li style="--i:6"><a class="is-sale" href="#">SALE</a></li>
-            <li style="--i:7"><a class="is-latin" href="#">ONE OF</a></li>
-            <li style="--i:8"><a class="is-quiet" href="#">ארכיון</a></li>
+            <li style="--i:0"><a href="../collection/new/">קולקציה חדשה</a></li>
+            <li style="--i:1"><a href="../collection/dresses/">שמלות</a></li>
+            <li style="--i:2"><a href="../collection/sets/">סטים</a></li>
+            <li style="--i:3"><a href="../collection/tops/">עליוניות וז׳קטים</a></li>
+            <li style="--i:4"><a href="../collection/bags/">תיקים</a></li>
+            <li style="--i:5"><a href="../collection/accessories/">אקססוריז</a></li>
+            <li style="--i:6"><a class="is-sale" href="../collection/sale/">SALE</a></li>
+            <li style="--i:7"><a class="is-latin" href="../collection/one-of/">ONE OF</a></li>
+            <li style="--i:8"><a class="is-quiet" href="../collection/archive/">ארכיון</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="menu-service" class="menu__group menu__group--service">
           <h2 id="menu-service">שירות</h2>
           <ul>
-              <li style="--i:0"><a href="#">מדריך מידות</a></li>
-              <li style="--i:1"><a href="#">משלוחים</a></li>
-              <li style="--i:2"><a href="#">החלפות והחזרות</a></li>
-              <li style="--i:3"><a href="#">שאלות נפוצות</a></li>
-              <li style="--i:4"><a href="#">יצירת קשר</a></li>
+              <li style="--i:0"><a href="../service/size-guide/">מדריך מידות</a></li>
+              <li style="--i:1"><a href="../service/shipping/">משלוחים</a></li>
+              <li style="--i:2"><a href="../service/returns/">החלפות והחזרות</a></li>
+              <li style="--i:3"><a href="../service/faq/">שאלות נפוצות</a></li>
+              <li style="--i:4"><a href="../service/contact/">יצירת קשר</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="menu-info" class="menu__group menu__group--info">
           <h2 id="menu-info">מידע</h2>
           <ul>
-              <li style="--i:0"><a href="#">על שגית</a></li>
-              <li style="--i:1"><a href="#">מדידות בסטודיו</a></li>
+              <li style="--i:0"><a href="../about/">על שגית</a></li>
+              <li style="--i:1"><a href="../service/fittings/">מדידות בסטודיו</a></li>
+              <li style="--i:2"><a href="../try-on/">לראות את זה עלייך</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="menu-policies" class="menu__group menu__group--fine">
           <h2 id="menu-policies">מדיניות</h2>
           <ul>
-              <li style="--i:0"><a href="#">מדיניות פרטיות</a></li>
-              <li style="--i:1"><a href="#">תנאי שימוש</a></li>
-              <li style="--i:2"><a href="#">מדיניות משלוחים</a></li>
-              <li style="--i:3"><a href="#">מדיניות החזרות</a></li>
-              <li style="--i:4"><a href="#">נגישות</a></li>
-              <li style="--i:5"><a href="#">Cookies</a></li>
+              <li style="--i:0"><a href="../service/privacy/">מדיניות פרטיות</a></li>
+              <li style="--i:1"><a href="../service/terms/">תנאי שימוש</a></li>
+              <li style="--i:2"><a href="../service/accessibility/">נגישות</a></li>
           </ul>
         </nav>
       </div>
@@ -131,7 +131,7 @@
 
           <section aria-labelledby="done-summary" class="done__order">
             <h2 class="eyebrow" id="done-summary">ההזמנה</h2>
-            <div data-done-lines><ul class="lines"><li class="line" data-line="001-embroidered-jacket-coral|M"><a class="line__img" href="../product/001-embroidered-jacket-coral/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../assets/coral-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">ONE OF</span><span class="card__no" dir="ltr">N° 001</span></p><h3 class="line__name"><a href="../product/001-embroidered-jacket-coral/">ז׳קט רקום בכתום</a></h3><p class="line__facts">מידה M · כתום, אדום וירוק עמום</p></div><p class="line__price"><bdi>₪ 2,800</bdi></p></li><li class="line" data-line="003-embroidered-crossbody-bag|one"><a class="line__img" href="../product/003-embroidered-crossbody-bag/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../assets/bag-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">Limited</span><span class="card__no" dir="ltr">N° 003</span></p><h3 class="line__name"><a href="../product/003-embroidered-crossbody-bag/">תיק צד רקום</a></h3><p class="line__facts">מידה אחת · בורדו, ורוד ותכלת</p><p class="line__count">× 2</p></div><p class="line__price"><bdi>₪ 1,360</bdi></p></li><li class="line" data-line="002-embroidered-jacket-azure--sale|S"><a class="line__img" href="../states/sale/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../assets/azure-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">Limited</span><span class="card__status card__status--sale" dir="ltr" lang="en">SALE</span><span class="card__no" dir="ltr">N° 002</span></p><h3 class="line__name"><a href="../states/sale/">ז׳קט רקום בתכלת וזהב</a></h3><p class="line__facts">מידה S · תכלת, כחול וזהב על שמנת</p></div><p class="line__price"><span class="sr">מחיר קודם: </span><s class="card__was"><bdi>₪ 2,800</bdi></s> <span class="sr">מחיר נוכחי: </span><span class="card__now"><bdi>₪ 2,240</bdi></span></p></li></ul></div>
+            <div data-done-lines><ul class="lines"><li class="line" data-line="001-embroidered-jacket-coral|M"><a class="line__img" href="../product/001-embroidered-jacket-coral/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../assets/pack-coral-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">ONE OF</span><span class="card__no" dir="ltr">N° 001</span></p><h3 class="line__name"><a href="../product/001-embroidered-jacket-coral/">ז׳קט רקום בכתום</a></h3><p class="line__facts">מידה M · כתום, אדום וירוק עמום</p></div><p class="line__price"><bdi>₪ 2,800</bdi></p></li><li class="line" data-line="003-embroidered-crossbody-bag|one"><a class="line__img" href="../product/003-embroidered-crossbody-bag/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../assets/pack-bag-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">Limited</span><span class="card__no" dir="ltr">N° 003</span></p><h3 class="line__name"><a href="../product/003-embroidered-crossbody-bag/">תיק צד רקום</a></h3><p class="line__facts">מידה אחת · בורדו, ורוד ותכלת</p><p class="line__count">× 2</p></div><p class="line__price"><bdi>₪ 1,360</bdi></p></li><li class="line" data-line="002-embroidered-jacket-azure--sale|S"><a class="line__img" href="../states/sale/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../assets/pack-azure-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">Limited</span><span class="card__status card__status--sale" dir="ltr" lang="en">SALE</span><span class="card__no" dir="ltr">N° 002</span></p><h3 class="line__name"><a href="../states/sale/">ז׳קט רקום בתכלת וזהב</a></h3><p class="line__facts">מידה S · תכלת, כחול וזהב על שמנת</p></div><p class="line__price"><span class="sr">מחיר קודם: </span><s class="card__was"><bdi>₪ 2,800</bdi></s> <span class="sr">מחיר נוכחי: </span><span class="card__now"><bdi>₪ 2,240</bdi></span></p></li></ul></div>
             <div data-done-sums><dl class="sums"><div><dt>סכום ביניים</dt><dd><bdi>₪ 6,400</bdi></dd></div><div><dt>משלוח</dt><dd><bdi>₪ 35</bdi></dd></div><div class="sums__total"><dt>סה״כ לתשלום</dt><dd><bdi>₪ 6,435</bdi></dd></div></dl></div>
           </section>
         </div>
@@ -164,17 +164,17 @@
 
       <nav aria-labelledby="ftr-shop" class="ftr__col">
         <h2 id="ftr-shop">חנות</h2>
-        <ul><li><a href="#">קולקציה חדשה</a></li><li><a href="#">תיקים</a></li><li><a href="#">אקססוריז</a></li><li><a href="#" dir="ltr" lang="en">SALE</a></li><li><a href="#" dir="ltr" lang="en">ONE OF</a></li></ul>
+        <ul><li><a href="../collection/new/">קולקציה חדשה</a></li><li><a href="../collection/bags/">תיקים</a></li><li><a href="../collection/accessories/">אקססוריז</a></li><li><a href="../collection/sale/" dir="ltr" lang="en">SALE</a></li><li><a href="../collection/one-of/" dir="ltr" lang="en">ONE OF</a></li></ul>
       </nav>
 
       <nav aria-labelledby="ftr-service" class="ftr__col">
         <h2 id="ftr-service">שירות</h2>
-        <ul><li><a data-account href="../account/login/">חשבון</a></li><li><a href="#">משלוחים</a></li><li><a href="#">החזרות</a></li><li><a href="#">מדריך מידות</a></li><li><a href="#">שאלות נפוצות</a></li><li><a href="#">יצירת קשר</a></li></ul>
+        <ul><li><a data-account href="../account/login/">חשבון</a></li><li><a href="../service/shipping/">משלוחים</a></li><li><a href="../service/returns/">החזרות</a></li><li><a href="../service/size-guide/">מדריך מידות</a></li><li><a href="../service/faq/">שאלות נפוצות</a></li><li><a href="../service/contact/">יצירת קשר</a></li></ul>
       </nav>
 
       <nav aria-labelledby="ftr-legal" class="ftr__col">
         <h2 id="ftr-legal">מידע</h2>
-        <ul><li><a href="#">פרטיות</a></li><li><a href="#">תנאי שימוש</a></li><li><a href="#">נגישות</a></li></ul>
+        <ul><li><a href="../about/">על שגית</a></li><li><a href="../service/privacy/">פרטיות</a></li><li><a href="../service/terms/">תנאי שימוש</a></li><li><a href="../service/accessibility/">נגישות</a></li></ul>
       </nav>
 
       <div class="ftr__base">
@@ -197,8 +197,10 @@
 
     <script id="shop-text" type="application/json">{"account":{"hello":"שלום, {name}"},"cart":{"emptyTitle":"הבחירות שלך יחכו כאן","free":"ללא עלות","items":"{n} פריטים","kind":{"limited":"Limited","one_of_one":"ONE OF","regular":""},"less":"פחות","more":"עוד אחד","now":"מחיר נוכחי","oneItem":"פריט אחד","oneSize":"מידה אחת","quantity":"כמות","remove":"הסרה","sale":"SALE","shipping":"משלוח","shippingChoose":"לפי שיטת המשלוח","shippingLater":"משלוח יחושב בהמשך.","single":"פריט יחיד","size":"מידה","subtotal":"סכום ביניים","toCollection":"לקולקציה החדשה","total":"סה״כ לתשלום","unavailable":"הפריט כבר אינו זמין","unavailableFix":"יש להסיר את הפריט שאינו זמין כדי להמשיך לתשלום.","was":"מחיר קודם"},"confirmation":{"steps":["אישור ההזמנה יישלח אלייך באימייל.","הפריטים ייארזו בסטודיו.","כשההזמנה תצא לדרך יישלח אלייך קישור למעקב."],"stepsStudio":["אישור ההזמנה יישלח אלייך באימייל.","הפריטים ייארזו בסטודיו.","ניצור איתך קשר כדי לתאם את האיסוף."],"thanksName":"תודה, {name}","title":"תודה"},"checkout":{"apartment":"דירה","complete":"השלמת ההזמנה","guest":"אפשר להזמין בלי חשבון.","haveAccount":"יש לך חשבון? כניסה","modes":{"home":{"name":"משלוח עד הבית","note":"2–4 ימי עסקים"},"point":{"name":"נקודת איסוף או לוקר","note":"2–5 ימי עסקים"},"studio":{"name":"איסוף מהסטודיו","note":"בתיאום מראש"}},"notYou":"יציאה מהחשבון"},"ui":{"added":"{name} נוסף לסל","bagAria":"סל הקניות, {count}","checkout":"לתשלום","emptyBag":"הסל ריק","fixMany":"נשארו {n} שדות לתיקון.","fixOne":"נשאר שדה אחד לתיקון.","fullCart":"לסל המלא","gateBlocked":"אחד הפריטים בסל כבר אינו זמין. יש להסיר אותו מהסל כדי להמשיך.","gateEmpty":"אין עדיין פריטים בסל.","keepShopping":"להמשך קנייה","memberAs":"מחוברת בתור {name}","processing":"רגע אחד…","removed":"{name} הוסר מהסל","saved":"נשמר. (תצוגה בלבד: הפרטים לא נשמרו באמת.)","toCart":"חזרה לסל","sent":"אם יש חשבון עם הכתובת הזו, יישלח אליה קישור לבחירת סיסמה חדשה. (תצוגה בלבד: לא נשלח מייל.)"}}</script>
     <script defer src="../assets/demo.js"></script>
+    <script defer src="../assets/index.js"></script>
     <script defer src="../cart-view.js"></script>
     <script defer src="../shop.js"></script>
+    <script defer src="../catalog.js"></script>
     <script defer src="../store.js"></script>
   </body>
 </html>

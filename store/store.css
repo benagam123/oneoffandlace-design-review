@@ -13,19 +13,14 @@
  */
 
 /* ── Typefaces (self-hosted, the same files as the website) ───────────────── */
+/* The display face of the house: a hairline Hebrew serif, used only very large. Latin
+   letters in the same line come from Cormorant Garamond. */
 @font-face {
-  font-family: 'Frank Ruhl Libre';
-  font-weight: 300 900;
+  font-family: 'Noto Serif Hebrew';
+  font-weight: 100 900;
   font-display: swap;
-  src: url('assets/fonts/frank-ruhl-libre-hebrew-wght-normal.woff2') format('woff2');
-  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
-}
-@font-face {
-  font-family: 'Frank Ruhl Libre';
-  font-weight: 300 900;
-  font-display: swap;
-  src: url('assets/fonts/frank-ruhl-libre-latin-wght-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215;
+  src: url('assets/fonts/noto-serif-hebrew-hebrew-wght-normal.woff2') format('woff2');
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
 }
 @font-face {
   font-family: 'Assistant';
@@ -69,8 +64,9 @@
   --line: #e6dace;
   --botanical: #6b7358;
 
-  --serif-he: 'Frank Ruhl Libre', 'Times New Roman', serif;
+  --serif-he: 'Noto Serif Hebrew', 'Cormorant Garamond', 'Times New Roman', serif;
   --serif-latin: 'Cormorant Garamond', 'Times New Roman', serif;
+  --display: 'Noto Serif Hebrew', 'Cormorant Garamond', 'Times New Roman', serif;
   --sans: 'Assistant', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
@@ -500,7 +496,7 @@ img {
 }
 
 .hdr.is-solid {
-  background: color-mix(in srgb, var(--ivory) 96%, transparent);
+  background: var(--ivory);
   border-bottom-color: var(--line);
 }
 
@@ -963,6 +959,7 @@ img {
   position: absolute;
   pointer-events: none;
   user-select: none;
+  will-change: transform;
 }
 
 /* Large, and cut by the edges of the screen: a composition, not a corner ornament. */
@@ -970,10 +967,8 @@ img {
   left: -5vw;
   bottom: -16vh;
   height: 112vh;
-  /* The artwork is a crop of a larger painting: its inner edge fades out, so no
-     straight line ever shows where the crop was made. */
-  -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 98%);
-  mask-image: linear-gradient(to right, #000 62%, transparent 98%);
+  /* The artwork is a crop of a larger painting: its inner edge fades out (the fade is
+     part of the picture file), so no straight line shows where the crop was made. */
   animation: sway 19s ease-in-out infinite alternate;
   transform-origin: 20% 100%;
 }
@@ -982,8 +977,6 @@ img {
   right: -4vw;
   top: -17vh;
   height: 104vh;
-  -webkit-mask-image: linear-gradient(to left, #000 58%, transparent 96%);
-  mask-image: linear-gradient(to left, #000 58%, transparent 96%);
   animation: sway 23s ease-in-out infinite alternate-reverse;
   transform-origin: 90% 0;
 }
@@ -994,8 +987,6 @@ img {
   bottom: -30vh;
   width: 34vw;
   opacity: 0.7;
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
-  mask-image: radial-gradient(closest-side, #000 55%, transparent);
   animation: sway 27s ease-in-out infinite alternate;
 }
 
@@ -1069,81 +1060,6 @@ img {
   mask: url('assets/floral-end.webp') center / contain no-repeat;
   aspect-ratio: 418 / 1086;
   pointer-events: none;
-}
-
-/* ══ ONE OF ═══════════════════════════════════════════════════════════════
- * Two words set very large, and a note in the lower right corner. Nothing else.
- */
-.oneof {
-  position: relative;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  min-height: min(100svh, 58rem);
-  padding: clamp(5.5rem, 13vh, 9rem) var(--edge) clamp(2.5rem, 7vh, 5rem);
-  background: var(--porcelain);
-  overflow: hidden;
-}
-
-.oneof__mark {
-  align-self: center;
-  font-family: var(--serif-latin);
-  font-weight: 300;
-  font-size: clamp(6.5rem, 25.5vw, 27rem);
-  line-height: 0.84;
-  letter-spacing: 0.012em;
-  color: var(--espresso);
-}
-
-.oneof__mark span {
-  display: block;
-  overflow: hidden;
-  /* Room for the tops and tails of the letters inside the clipped line. */
-  padding-block: 0.05em;
-  text-align: left;
-}
-
-.oneof__mark span + span {
-  margin-top: -0.06em;
-  padding-right: 3vw;
-  text-align: right;
-  color: var(--burgundy);
-}
-
-.oneof__mark i {
-  display: block;
-  font-style: normal;
-}
-
-.oneof__note {
-  /* Lower right in both languages: the corner where a caption sits. */
-  margin-left: auto;
-  padding-top: clamp(1.5rem, 4vh, 3rem);
-  max-width: 22rem;
-  font-size: 1.05rem;
-  line-height: 1.75;
-  color: var(--ink-soft);
-}
-
-.js .oneof__mark i {
-  translate: 0 108%;
-  transition: translate 1.25s var(--ease);
-}
-
-.js .oneof__mark span + span i {
-  transition-delay: 0.14s;
-}
-
-.js .oneof__note {
-  opacity: 0;
-  transition: opacity 1s linear 0.7s;
-}
-
-.js .oneof.is-in .oneof__mark i {
-  translate: 0 0;
-}
-
-.js .oneof.is-in .oneof__note {
-  opacity: 1;
 }
 
 /* ══ THE SIGNATURE ════════════════════════════════════════════════════════
@@ -1275,50 +1191,19 @@ img {
 
 .js .campaign__panel > :not(.tone) {
   opacity: 0;
-  translate: 0 1.25rem;
-  transition:
-    opacity 0.9s linear,
-    translate 1.2s var(--ease);
+  transition: opacity 0.7s linear;
 }
 
 .js .campaign.is-in .campaign__panel > :not(.tone) {
   opacity: 1;
-  translate: 0 0;
 }
 
-.js .campaign.is-in .campaign__title {
-  transition-delay: 0.12s;
-}
-
-.js .campaign.is-in .btn {
-  transition-delay: 0.26s;
-}
-
-/* The photograph drifts a little inside its frame as the section passes — depth
-   without anything flying about. Only where the browser can tie it to the scroll. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .campaign__photo img {
-      animation: drift linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-  }
-}
-
-@keyframes drift {
-  from {
-    transform: scale(1.09);
-  }
-  to {
-    transform: scale(1);
-  }
-}
 
 /* ── Shared voices of the store sections ──────────────────────────────────── */
 .title {
-  font-family: var(--serif-he);
-  font-weight: 300;
+  font-family: var(--display);
+  font-weight: 160;
+  letter-spacing: -0.02em;
   font-size: clamp(2.3rem, 4.4vw, 4.25rem);
   line-height: 1.08;
   text-wrap: balance;
@@ -1433,7 +1318,7 @@ figcaption {
 }
 
 .card__no {
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.26em;
   font-variant-numeric: lining-nums;
@@ -1894,88 +1779,20 @@ figcaption {
   outline-color: var(--ivory);
 }
 
-/* ══ BAGS ═════════════════════════════════════════════════════════════════
- * A category of its own. One bag, large and whole in the frame.
- */
-.bags {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2.4vw, 2.5rem);
-  align-items: center;
-  padding: clamp(4.5rem, 9vw, 8rem) max(var(--edge), calc((100vw - 96rem) / 2 + var(--edge)));
-  background:
-    radial-gradient(60vw 70vh at 22% 50%, rgb(251 246 242 / 0.9), transparent 70%),
-    var(--blush);
-}
-
-.bags__photo {
-  grid-column: 2 / span 5;
-  aspect-ratio: 3 / 4;
-  background: #e6dcd3;
-}
-
-.bags__text {
-  grid-column: 8 / span 4;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(1.25rem, 2.6vw, 2.25rem);
-}
-
-.bags__piece {
-  position: relative;
-  align-self: stretch;
-  padding-top: 0.25rem;
-  border-top: 1px solid rgb(51 36 30 / 0.18);
-}
-
-.bags__detail {
-  width: 78%;
-  margin: 0;
-}
-
-.bags__detail picture {
-  aspect-ratio: 4 / 3;
-  background: #e6dcd3;
-}
-
-/* ── Step 3 sections arrive gently, once ──────────────────────────────────── */
+/* ── Sections arrive once, by light alone ─────────────────────────────────────
+   Nothing moves while the page is being scrolled: a block that slides up against the
+   scroll is felt as a jump. They start before they are on the screen (store.js). */
 .js .collection > *,
 .js .cats__grid > *,
-.js .sale > *,
-.js .bags > * {
+.js .sale > * {
   opacity: 0;
-  translate: 0 1.5rem;
-  transition:
-    opacity 0.9s linear,
-    translate 1.2s var(--ease);
+  transition: opacity 0.7s linear;
 }
 
 .js .is-in.collection > *,
 .js .is-in .cats__grid > *,
-.js .is-in.sale > *,
-.js .is-in.bags > * {
+.js .is-in.sale > * {
   opacity: 1;
-  translate: 0 0;
-}
-
-.js .is-in > :nth-child(2),
-.js .is-in .cats__grid > :nth-child(2) {
-  transition-delay: 0.08s;
-}
-
-.js .is-in > :nth-child(3),
-.js .is-in .cats__grid > :nth-child(3) {
-  transition-delay: 0.16s;
-}
-
-.js .is-in > :nth-child(4),
-.js .is-in .cats__grid > :nth-child(4) {
-  transition-delay: 0.24s;
-}
-
-.js .is-in .cats__grid > :nth-child(n + 5) {
-  transition-delay: 0.32s;
 }
 
 /* ══ THE PRODUCT PAGE ═════════════════════════════════════════════════════
@@ -1983,7 +1800,7 @@ figcaption {
  * side by side. The brand follows underneath: the maker's mark, the story, the work.
  */
 body:has(main.pdp) .hdr {
-  background: color-mix(in srgb, var(--ivory) 96%, transparent);
+  background: var(--ivory);
   border-bottom-color: var(--line);
 }
 
@@ -2218,47 +2035,59 @@ body:has(main.pdp) .hdr__logo {
   display: none;
 }
 
-/* ══ 1/1 ══════════════════════════════════════════════════════════════════
- * The closing mark: the figure, the two words, the signature. No product.
+/* ══ 1/1: THE CLOSING MOMENT ══════════════════════════════════════════════
+ * Dark until it is reached. Then the figure is uncovered slowly from the ground up, the
+ * three words come one by one, Sagit signs, and the way on appears. The only place in
+ * the store that says ONE OF ONE.
  */
 .closing {
   position: relative;
+  z-index: 2;
   display: grid;
   place-items: center;
-  min-height: 100svh;
+  min-height: max(100svh, 40rem);
   padding: clamp(6rem, 14vh, 9rem) var(--edge);
-  background:
-    radial-gradient(60vw 60vh at 50% 46%, rgb(92 32 48 / 0.5), transparent 70%),
-    var(--espresso);
+  background: #1a100d;
   color: var(--ivory);
   overflow: hidden;
+  isolation: isolate;
+}
+
+/* The light that comes up behind it. */
+.closing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(62vw 68vh at 50% 50%, rgb(110 38 58 / 0.7), transparent 72%), var(--espresso);
 }
 
 .closing__figure {
   position: absolute;
   inset: 0;
+  z-index: -1;
   display: grid;
   place-items: center;
   font-family: var(--serif-latin);
   font-weight: 300;
-  font-size: min(66vw, 112vh);
+  font-size: min(68vw, 118vh);
   line-height: 1;
   letter-spacing: -0.04em;
   font-variant-numeric: lining-nums;
-  color: #6b2a3b;
+  color: #7a3046;
   user-select: none;
 }
 
 .closing .tone {
+  z-index: -1;
   height: 96%;
   color: var(--dusty);
-  opacity: 0.22;
+  opacity: 0.2;
 }
 
 .closing .tone--start {
   inset-block-end: -14%;
   inset-inline-start: -4%;
-  scale: -1 1;
 }
 
 .closing .tone--end {
@@ -2266,61 +2095,144 @@ body:has(main.pdp) .hdr__logo {
   inset-inline-end: -4%;
 }
 
-[dir='rtl'] .closing .tone--start {
-  scale: 1 1;
-}
-
+[dir='ltr'] .closing .tone--start,
 [dir='rtl'] .closing .tone--end {
   scale: -1 1;
 }
 
 .closing__in {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(1.25rem, 3vh, 2rem);
+  display: grid;
+  justify-items: center;
   text-align: center;
 }
 
 .closing__mark {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.34em;
   font-family: var(--serif-latin);
-  font-size: clamp(1.15rem, 1.9vw, 1.7rem);
-  letter-spacing: 0.62em;
-  /* Wide tracking leaves a gap after the last letter; pull it back to stay centred. */
-  margin-right: -0.62em;
+  font-size: clamp(2.9rem, 8.6vw, 9.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  margin-right: -0.08em;
 }
 
 .closing .mark--sign {
-  width: clamp(11rem, 20vw, 17rem);
-  color: var(--ivory);
-}
-
-.closing .link {
-  margin-top: clamp(1rem, 3vh, 2rem);
+  width: clamp(13rem, 25vw, 24rem);
+  margin-top: clamp(1.5rem, 4vh, 3rem);
   color: var(--blush);
 }
 
-.js .closing__figure {
-  opacity: 0;
-  scale: 1.07;
-  transition:
-    opacity 1.6s linear,
-    scale 2.2s var(--ease);
+.closing .btn {
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
 }
 
-.js .closing__in {
+.js .closing::before {
   opacity: 0;
-  transition: opacity 1.2s linear 0.6s;
+  transition: opacity 2.4s linear;
+}
+
+.js .closing__figure {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 2.6s cubic-bezier(0.5, 0, 0.15, 1) 0.2s;
+}
+
+.js .closing .tone,
+.js .closing__mark span,
+.js .closing .btn {
+  opacity: 0;
+  transition: opacity 1.4s linear;
+}
+
+.js .closing__mark span:nth-child(1) {
+  transition-delay: 1.1s;
+}
+
+.js .closing__mark span:nth-child(2) {
+  transition-delay: 1.5s;
+}
+
+.js .closing__mark span:nth-child(3) {
+  transition-delay: 1.9s;
+}
+
+.js .closing .mark--sign {
+  clip-path: inset(-12% 100% -12% 0);
+  transition: clip-path 1.8s cubic-bezier(0.5, 0, 0.2, 1) 2.6s;
+}
+
+/* Something to press never waits for the whole show. */
+.js .closing .btn {
+  transition-delay: 1.6s;
+}
+
+.js .closing.is-in::before,
+.js .closing.is-in :is(.closing__mark span, .btn) {
+  opacity: 1;
+}
+
+.js .closing.is-in .tone {
+  opacity: 0.2;
 }
 
 .js .closing.is-in .closing__figure {
-  opacity: 1;
-  scale: 1;
+  clip-path: inset(0);
 }
 
-.js .closing.is-in .closing__in {
-  opacity: 1;
+.js .closing.is-in .mark--sign {
+  clip-path: inset(-12% 0 -12% 0);
+}
+
+/* ── The heart: a piece goes to "My Dreams" ───────────────────────────────── */
+.heart {
+  position: absolute;
+  inset-block-start: 0.35rem;
+  inset-inline-end: 0.35rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--espresso);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.heart path {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  transition: fill 0.3s linear;
+}
+
+.heart[aria-pressed='true'] {
+  color: var(--burgundy);
+}
+
+.heart[aria-pressed='true'] path {
+  fill: currentColor;
+}
+
+.heart.is-beating svg {
+  animation: beat 0.5s var(--ease);
+}
+
+@keyframes beat {
+  40% {
+    transform: scale(1.22);
+  }
+}
+
+/* Search in the header: on a phone it is in the menu. */
+@media (max-width: 760px) {
+  .tool--search {
+    display: none;
+  }
 }
 
 /* ══ PHONE AND TABLET: the photograph first, at full width; the panel follows ══ */
@@ -2415,17 +2327,6 @@ body:has(main.pdp) .hdr__logo {
   .sale {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 2.75rem;
-  }
-
-  .bags {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    row-gap: 2rem;
-  }
-
-  .bags__detail {
-    width: 70%;
   }
 
   .campaign {
@@ -2594,24 +2495,6 @@ body:has(main.pdp) .hdr__logo {
     opacity: 0.55;
   }
 
-  .oneof {
-    min-height: min(84svh, 44rem);
-    padding-top: clamp(5.5rem, 14vh, 8rem);
-  }
-
-  .oneof__mark {
-    font-size: 36vw;
-  }
-
-  .oneof__mark span + span {
-    padding-right: 1vw;
-  }
-
-  .oneof__note {
-    max-width: 16.5rem;
-    font-size: 1rem;
-  }
-
   .sign {
     min-height: min(74svh, 38rem);
   }
@@ -2704,322 +2587,178 @@ body:has(main.pdp) .hdr__logo {
   }
 
   .card__no {
-    font-size: 0.6rem;
+    font-size: 0.7rem;
     letter-spacing: 0.18em;
   }
 
   .sale__title {
     font-size: 27vw;
   }
-
-  .bags .btn {
-    align-self: stretch;
-  }
-
-  .closing {
-    min-height: min(100svh, 46rem);
-  }
-
-  .closing__figure {
-    font-size: 92vw;
-  }
-
-  .closing .tone {
-    height: 70%;
-  }
 }
 
 /* ══ THE GARDEN ═══════════════════════════════════════════════════════════
- * One thread of florals along the home page. The same few plants, cut from the two
- * paintings of the brand, are placed where one part of the page meets the next, so
- * what grows in one continues into the other and the page reads as one place rather
- * than a pile of sections. They sit above the grounds and below everything that is
- * read, pressed or bought, so they can never cover it. They drift a little with the
- * page (store.js); they never follow the reader.
+ * Single plants in the air of the home page: a flower, buds, petals, leaves, a stem.
+ * They go with the reader down the page, each at its own pace — near ones faster, far
+ * ones hardly at all — carried a little sideways and turned a little, as in a light
+ * wind. They live in one layer above the grounds of the page and below everything that
+ * is read, pressed or bought, so they can never cover it.
+ *
+ * Moved with transforms only, tied to the scroll by the browser itself (a scroll
+ * timeline, see store.js), so they keep perfect time with the page and no script runs
+ * while it is scrolled.
  */
 .home {
   position: relative;
-  /* Plants may reach past the edge of the screen; the page never scrolls sideways. */
+  /* Nothing may make the page scroll sideways. */
   overflow-x: clip;
 }
 
 /* Everything that is read, pressed or bought stands in front of the garden. */
-.home :is(.hero__center, .oneof__mark, .oneof__note, .sign__in, .campaign__photo, .campaign__panel, .collection > *, .cats > *, .sale > *, .bags > *, .closing__in) {
+.home :is(.hero__center, .sign__in, .campaign__photo, .campaign__panel, .collection > *, .cats > *, .sale > *),
+.home ~ .ftr {
   position: relative;
   z-index: 2;
 }
 
-.seam {
-  position: relative;
+.air {
+  position: fixed;
+  inset: 0;
   z-index: 1;
-  height: 0;
+  display: none;
+  overflow: hidden;
+  contain: strict;
   pointer-events: none;
+  /* Absent on the opening screen, which has its own florals; store.js brings it in. */
+  opacity: 0;
 }
 
-@supports not (overflow: clip) {
-  .seam {
-    display: none;
+.js .air {
+  display: block;
+}
+
+.air__piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w);
+  /* Off the screen until store.js gives it its place. */
+  transform: translate3d(0, -100vh, 0);
+}
+
+/* The wind when the page is still: a slow breath, different for each plant. */
+.air__art {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ar);
+  background: var(--art) center / contain no-repeat;
+  animation: wind var(--t, 11s) ease-in-out var(--d, 0s) infinite alternate;
+}
+
+@keyframes wind {
+  from {
+    transform: translate3d(-0.35rem, 0.2rem, 0) rotate(-2.5deg);
+  }
+  to {
+    transform: translate3d(0.45rem, -0.3rem, 0) rotate(3deg);
   }
 }
 
-.sprig {
-  position: absolute;
-  top: var(--y, 0);
-  display: block;
-  width: var(--w);
-  aspect-ratio: var(--ar);
-  background: var(--art) center / contain no-repeat;
-  opacity: var(--o, 1);
-  translate: 0 var(--shift, 0px);
-  rotate: calc(var(--tilt, 0deg) + var(--turn, 0deg));
-  scale: var(--flip, 1) 1;
-  pointer-events: none;
-}
-
 /* A plant as a flat shape in one colour of the brand. */
-.sprig.is-tone {
+.air__art.is-tone {
   background: currentColor;
   -webkit-mask: var(--art) center / contain no-repeat;
   mask: var(--art) center / contain no-repeat;
 }
 
-/* The same painting, deeper or greener. */
-.sprig.is-wine {
+.air__art.is-green {
+  color: var(--botanical);
+  opacity: 0.4;
+}
+
+.air__art.is-dusty {
+  color: var(--dusty);
+  opacity: 0.7;
+}
+
+/* The same painting, deeper. */
+.air__art.is-wine {
   filter: hue-rotate(-16deg) saturate(1.7) brightness(0.74);
 }
 
-.sprig--branch {
-  --art: url('assets/sprig-branch.webp');
-  --ar: 390 / 455;
-}
-
-.sprig--bloom {
+.air__art--bloom {
   --art: url('assets/sprig-bloom.webp');
   --ar: 335 / 350;
 }
 
-.sprig--trail {
-  --art: url('assets/sprig-trail.webp');
-  --ar: 420 / 325;
-}
-
-.sprig--leaves {
-  --art: url('assets/sprig-leaves.webp');
-  --ar: 318 / 315;
-}
-
-.sprig--bloom-b {
+.air__art--bloom-b {
   --art: url('assets/sprig-bloom-b.webp');
   --ar: 203 / 325;
 }
 
-.sprig--vine {
-  --art: url('assets/sprig-vine.webp');
-  --ar: 393 / 460;
+.air__art--flower {
+  --art: url('assets/sprig-flower.webp');
+  --ar: 130 / 110;
 }
 
-.sprig--petal {
+.air__art--bud-s {
+  --art: url('assets/sprig-bud-s.webp');
+  --ar: 95 / 100;
+}
+
+.air__art--leaf {
+  --art: url('assets/sprig-leaf.webp');
+  --ar: 90 / 75;
+}
+
+.air__art--berries {
+  --art: url('assets/sprig-berries.webp');
+  --ar: 235 / 215;
+}
+
+.air__art--petal-l {
+  --art: url('assets/sprig-petal-l.webp');
+  --ar: 75 / 120;
+}
+
+.air__art--leaves {
+  --art: url('assets/sprig-leaves.webp');
+  --ar: 160 / 220;
+}
+
+.air__art--stem {
+  --art: url('assets/sprig-stem.webp');
+  --ar: 123 / 360;
+}
+
+.air__art--leaf-pair {
+  --art: url('assets/sprig-leaf-pair.webp');
+  --ar: 125 / 145;
+}
+
+.air__art--petal {
   --art: url('assets/sprig-petal.webp');
   --ar: 62 / 125;
 }
 
-.sprig--bud {
+.air__art--bud {
   --art: url('assets/sprig-bud.webp');
   --ar: 78 / 62;
 }
 
-/* Which side of the screen a plant grows from. */
-.sprig.at-left {
-  left: var(--x, 0);
-}
-
-.sprig.at-right {
-  right: var(--x, 0);
-}
-
-.sprig.at-start {
-  inset-inline-start: var(--x, 0);
-}
-
-.sprig.at-end {
-  inset-inline-end: var(--x, 0);
-}
-
-/* A plant painted growing from the left is mirrored when it grows from the right,
-   and the other way round. */
-:is(.sprig--branch, .sprig--bloom, .sprig--trail):is(.at-right, [dir='ltr'] .at-end, [dir='rtl'] .at-start),
-:is(.sprig--leaves, .sprig--bloom-b, .sprig--vine):is(.at-left, [dir='ltr'] .at-start, [dir='rtl'] .at-end) {
-  --flip: -1;
-}
-
-/* They appear softly when their place is reached. */
-.js .seam .sprig {
-  opacity: 0;
-  transition: opacity 1.8s linear;
-}
-
-.js .seam.is-in .sprig {
-  opacity: var(--o, 1);
-}
-
-/* Hero → ONE OF: what grows at the foot of the opening carries on below it, and a
-   pale branch crosses behind the two words. */
-.seam--hero .sprig--trail {
-  --w: clamp(13rem, 25vw, 25rem);
-  --x: -3vw;
-  --y: clamp(-9rem, -8vw, -5rem);
-  --tilt: 8deg;
-}
-
-.seam--hero .sprig--branch {
-  --w: clamp(15rem, 27vw, 28rem);
-  --x: -1vw;
-  --y: clamp(7rem, 22vh, 15rem);
-  --tilt: 6deg;
-  --o: 0.5;
-}
-
-/* ONE OF → signature: a few petals, at different distances. */
-.seam--oneof .sprig--petal.at-left {
-  --w: clamp(1.9rem, 3vw, 3rem);
-  --x: 15vw;
-  --y: -4.5rem;
-  --tilt: 28deg;
-}
-
-.seam--oneof .sprig--bud {
-  --w: clamp(2.4rem, 4vw, 4rem);
-  --x: 24vw;
-  --y: 1.5rem;
-  --tilt: -14deg;
-}
-
-.seam--oneof .sprig--petal.at-right {
-  --w: clamp(1.6rem, 2.4vw, 2.4rem);
-  --x: 11vw;
-  --y: 3.5rem;
-  --tilt: -34deg;
-  --o: 0.75;
-  color: var(--dusty);
-}
-
-/* Signature → the model moment: one large flower, leaving the screen. */
-.seam--sign .sprig--bloom {
-  --w: clamp(13rem, 26vw, 27rem);
-  --x: -5vw;
-  --y: clamp(-13rem, -13vw, -7rem);
-  --tilt: -6deg;
-}
-
-/* The model moment → the collection: a deeper vine comes down from the wine. */
-.seam--campaign .sprig--vine {
-  --w: clamp(9rem, 15vw, 16rem);
-  --x: -1.5vw;
-  --y: clamp(-6rem, -5vw, -3rem);
-  --tilt: 4deg;
-}
-
-/* The collection → categories: a little green. */
-.seam--collection .sprig--leaves {
-  --w: clamp(8rem, 13vw, 14rem);
-  --x: -2vw;
-  --y: clamp(-7rem, -6vw, -4rem);
-  --tilt: 12deg;
-  --o: 0.42;
-  color: var(--botanical);
-}
-
-/* Categories → SALE: a pale branch crosses into the wine. */
-.seam--cats .sprig--branch {
-  --w: clamp(11rem, 19vw, 20rem);
-  --x: -2vw;
-  --y: clamp(-9rem, -8vw, -5rem);
-  --tilt: -8deg;
-  --o: 0.7;
-  color: var(--dusty);
-}
-
-/* SALE → bags: the second large flower, from the other side. */
-.seam--sale .sprig--bloom-b {
-  --w: clamp(8rem, 14vw, 15rem);
-  --x: -3vw;
-  --y: clamp(-4.5rem, -4vw, -3rem);
-}
-
-/* Bags → 1/1: the last petals fall into the dark. */
-.seam--bags .sprig--petal.at-left {
-  --w: clamp(1.9rem, 3vw, 3rem);
-  --x: 11vw;
-  --y: -4.5rem;
-  --tilt: -22deg;
-}
-
-.seam--bags .sprig--bud {
-  --w: clamp(2.2rem, 3.6vw, 3.6rem);
-  --x: 20vw;
-  --y: 2.5rem;
-  --tilt: 18deg;
-}
-
-.seam--bags .sprig--petal.at-right {
-  --w: clamp(1.6rem, 2.4vw, 2.4rem);
-  --x: 12vw;
-  --y: 4rem;
-  --tilt: 40deg;
-  --o: 0.6;
-  color: var(--blush);
-}
-
-/* The florals that were already there join the same movement. */
-.hero__flora,
-.closing .tone {
-  translate: 0 var(--shift, 0px);
-}
-
-/* A phone gets fewer plants, and smaller ones at the very edge. */
+/* A phone gets about half of them. */
 @media (max-width: 760px) {
-  .sprig.is-extra {
+  .air__piece.is-extra {
     display: none;
-  }
-
-  .seam--hero .sprig--branch {
-    --w: 13rem;
-    --x: -4.5rem;
-    --o: 0.38;
-  }
-
-  .seam--sign .sprig--bloom {
-    --w: 11.5rem;
-    --x: -3.5rem;
-    --y: -6.5rem;
-  }
-
-  .seam--campaign .sprig--vine {
-    --w: 7rem;
-    --x: -2rem;
-    --y: -0.75rem;
-  }
-
-  .seam--cats .sprig--branch {
-    --w: 9rem;
-    --x: -2.5rem;
-    --y: -4.5rem;
-  }
-
-  .seam--sale .sprig--bloom-b {
-    --w: 6.5rem;
-    --x: -1.5rem;
-    --y: -1rem;
-  }
-
-  .seam--bags .sprig--petal.at-left {
-    --x: 7vw;
-    --y: -1.25rem;
   }
 }
 
 /* ══ LESS MOTION: everything is simply there ══════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
+  /* Plants that go with the page would be motion: they are simply not there. */
+  .js .air {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

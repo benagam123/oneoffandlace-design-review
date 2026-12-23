@@ -30,6 +30,7 @@
       <a aria-label="ONE OFF &amp; LACE — home" class="hdr__logo" href="#top"><span class="mark mark--word"></span></a>
 
       <nav aria-label="Account and bag" class="hdr__tools">
+        <a aria-label="Search" class="tool tool--search" href="search/"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="22"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.600 15.600 4.600 4.600"/></svg></a>
         <a aria-label="Account" class="tool" data-account href="account/login/"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20.2c.9-3.9 3.8-6 7.4-6s6.500 2.100 7.400 6"/></svg><span class="tool__label">Account</span></a>
         <a aria-label="Shopping bag" class="tool tool--bag" data-bag-open href="cart/"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linejoin="round" stroke-width="1.3" viewBox="0 0 24 24" width="24"><path d="M5.200 8.300h13.600l.9 12.200H4.300z"/><path d="M8.800 10.800V7.300a3.200 3.200 0 0 1 6.400 0v3.500" stroke-linecap="round"/></svg><span class="tool__label">Bag</span><span aria-hidden="true" class="tool__count" data-bag-number>0</span></a>
       </nav>
@@ -45,59 +46,58 @@
         <span aria-label="ONE OFF &amp; LACE" class="mark mark--word menu__logo" role="img"></span>
         <div class="menu__meta">
           <a data-account href="account/login/">My account</a>
+          <a href="dreams/">My Dreams</a>
           <a href="../" hreflang="he" lang="he" title="מעבר לעברית">עברית</a>
         </div>
       </div>
 
       <div class="menu__body">
-        <form class="menu__search" onsubmit="return false" role="search">
+        <form action="search/" class="menu__search" method="get" role="search">
           <label class="sr" for="menu-search">Search</label>
-          <input autocomplete="off" enterkeyhint="search" id="menu-search" placeholder="What are you looking for?" type="search" />
+          <input autocomplete="off" enterkeyhint="search" id="menu-search" name="q" placeholder="What are you looking for?" type="search" />
           <button aria-label="Search" type="submit"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="1.3" viewBox="0 0 24 24" width="22"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.600 15.600 4.600 4.600"/></svg></button>
         </form>
 
         <nav aria-label="Categories" class="menu__cats">
           <ul>
-            <li style="--i:0"><a href="#">New Collection</a></li>
-            <li style="--i:1"><a href="#">Dresses</a></li>
-            <li style="--i:2"><a href="#">Sets</a></li>
-            <li style="--i:3"><a href="#">Tops &amp; Jackets</a></li>
-            <li style="--i:4"><a href="#">Bags</a></li>
-            <li style="--i:5"><a href="#">Accessories</a></li>
-            <li style="--i:6"><a class="is-sale" href="#">SALE</a></li>
-            <li style="--i:7"><a class="is-latin" href="#">ONE OF</a></li>
-            <li style="--i:8"><a class="is-quiet" href="#">Archive</a></li>
+            <li style="--i:0"><a href="collection/new/">New Collection</a></li>
+            <li style="--i:1"><a href="collection/dresses/">Dresses</a></li>
+            <li style="--i:2"><a href="collection/sets/">Sets</a></li>
+            <li style="--i:3"><a href="collection/tops/">Tops &amp; Jackets</a></li>
+            <li style="--i:4"><a href="collection/bags/">Bags</a></li>
+            <li style="--i:5"><a href="collection/accessories/">Accessories</a></li>
+            <li style="--i:6"><a class="is-sale" href="collection/sale/">SALE</a></li>
+            <li style="--i:7"><a class="is-latin" href="collection/one-of/">ONE OF</a></li>
+            <li style="--i:8"><a class="is-quiet" href="collection/archive/">Archive</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="menu-service" class="menu__group menu__group--service">
           <h2 id="menu-service">Service</h2>
           <ul>
-              <li style="--i:0"><a href="#">Size guide</a></li>
-              <li style="--i:1"><a href="#">Shipping</a></li>
-              <li style="--i:2"><a href="#">Exchanges &amp; returns</a></li>
-              <li style="--i:3"><a href="#">FAQ</a></li>
-              <li style="--i:4"><a href="#">Contact</a></li>
+              <li style="--i:0"><a href="service/size-guide/">Size guide</a></li>
+              <li style="--i:1"><a href="service/shipping/">Shipping</a></li>
+              <li style="--i:2"><a href="service/returns/">Exchanges &amp; returns</a></li>
+              <li style="--i:3"><a href="service/faq/">FAQ</a></li>
+              <li style="--i:4"><a href="service/contact/">Contact</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="menu-info" class="menu__group menu__group--info">
           <h2 id="menu-info">Information</h2>
           <ul>
-              <li style="--i:0"><a href="#">About Sagit</a></li>
-              <li style="--i:1"><a href="#">Studio fittings</a></li>
+              <li style="--i:0"><a href="about/">About Sagit</a></li>
+              <li style="--i:1"><a href="service/fittings/">Studio fittings</a></li>
+              <li style="--i:2"><a href="try-on/">See it on you</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="menu-policies" class="menu__group menu__group--fine">
           <h2 id="menu-policies">Policies</h2>
           <ul>
-              <li style="--i:0"><a href="#">Privacy policy</a></li>
-              <li style="--i:1"><a href="#">Terms of use</a></li>
-              <li style="--i:2"><a href="#">Shipping policy</a></li>
-              <li style="--i:3"><a href="#">Returns policy</a></li>
-              <li style="--i:4"><a href="#">Accessibility</a></li>
-              <li style="--i:5"><a href="#">Cookies</a></li>
+              <li style="--i:0"><a href="service/privacy/">Privacy policy</a></li>
+              <li style="--i:1"><a href="service/terms/">Terms of use</a></li>
+              <li style="--i:2"><a href="service/accessibility/">Accessibility</a></li>
           </ul>
         </nav>
       </div>
@@ -107,11 +107,25 @@
     </dialog>
 
     <main class="home" id="main">
+      <div aria-hidden="true" class="air" data-air>
+        <span class="air__piece" data-pace="0.1" data-spin="3" data-sway="14" data-x="-5" data-y="78" style="--w:clamp(11rem, 21vw, 21rem)"><i class="air__art air__art--bloom" style="--t:9s;--d:-0.0s"></i></span>
+        <span class="air__piece" data-pace="0.07" data-spin="-2" data-sway="10" data-x="91" data-y="150" style="--w:clamp(7rem, 12vw, 13rem)"><i class="air__art air__art--bloom-b" style="--t:14s;--d:-1.3s"></i></span>
+        <span class="air__piece" data-pace="0.2" data-spin="4" data-sway="22" data-x="83" data-y="62" style="--w:clamp(8rem, 13vw, 14rem)"><i class="air__art air__art--berries" style="--t:12s;--d:-2.6s"></i></span>
+        <span class="air__piece is-extra" data-pace="0.15" data-spin="-3" data-sway="16" data-x="1" data-y="128" style="--w:clamp(5rem, 7.5vw, 8rem)"><i class="air__art air__art--stem" style="--t:10s;--d:-3.9s"></i></span>
+        <span class="air__piece is-extra" data-pace="0.05" data-spin="2" data-sway="8" data-x="89" data-y="108" style="--w:clamp(6rem, 9vw, 10rem)"><i class="air__art air__art--leaves is-tone is-green" style="--t:15s;--d:-5.2s"></i></span>
+        <span class="air__piece" data-pace="0.34" data-spin="9" data-sway="30" data-x="13" data-y="96" style="--w:clamp(3.2rem, 5vw, 5.5rem)"><i class="air__art air__art--flower" style="--t:13s;--d:-6.5s"></i></span>
+        <span class="air__piece is-extra" data-pace="0.46" data-spin="-12" data-sway="34" data-x="76" data-y="86" style="--w:clamp(2.6rem, 3.6vw, 4rem)"><i class="air__art air__art--bud" style="--t:11s;--d:-7.8s"></i></span>
+        <span class="air__piece" data-pace="0.62" data-spin="22" data-sway="40" data-x="31" data-y="118" style="--w:clamp(1.4rem, 2vw, 2.2rem)"><i class="air__art air__art--petal" style="--t:9s;--d:-9.1s"></i></span>
+        <span class="air__piece" data-pace="0.52" data-spin="-16" data-sway="36" data-x="64" data-y="140" style="--w:clamp(2rem, 2.8vw, 3rem)"><i class="air__art air__art--petal-l is-wine" style="--t:14s;--d:-10.4s"></i></span>
+        <span class="air__piece is-extra" data-pace="-0.12" data-spin="8" data-sway="18" data-x="7" data-y="40" style="--w:clamp(2.6rem, 3.4vw, 3.8rem)"><i class="air__art air__art--leaf" style="--t:12s;--d:-11.7s"></i></span>
+        <span class="air__piece is-extra" data-pace="0.27" data-spin="-6" data-sway="20" data-x="93" data-y="30" style="--w:clamp(4rem, 5.5vw, 6rem)"><i class="air__art air__art--leaf-pair is-tone is-dusty" style="--t:10s;--d:-13.0s"></i></span>
+        <span class="air__piece" data-pace="0.78" data-spin="14" data-sway="44" data-x="48" data-y="170" style="--w:clamp(2.2rem, 3vw, 3.2rem)"><i class="air__art air__art--bud-s" style="--t:15s;--d:-14.3s"></i></span>
+      </div>
       <!-- ══ HERO: the logo, the signature inside it, one way forward ══ -->
       <section aria-label="Opening" class="hero" id="top">
-        <img alt="" class="hero__flora hero__flora--a" data-depth="0.05" decoding="async" src="../assets/floral-start.webp" />
-        <img alt="" class="hero__flora hero__flora--b" data-depth="-0.05" decoding="async" src="../assets/floral-end.webp" />
-        <img alt="" class="hero__flora hero__flora--soft" data-depth="0.14" decoding="async" src="../assets/floral-end-soft.webp" />
+        <img alt="" class="hero__flora hero__flora--a" decoding="async" src="../assets/hero-a.webp" />
+        <img alt="" class="hero__flora hero__flora--b" decoding="async" src="../assets/hero-b.webp" />
+        <img alt="" class="hero__flora hero__flora--soft" decoding="async" src="../assets/hero-soft.webp" />
 
         <div class="hero__center">
           <div class="lockup" data-lockup>
@@ -119,32 +133,20 @@
             <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
           </div>
 
-          <a class="btn btn--primary btn--xl" href="#collection">
+          <a class="btn btn--primary btn--xl" href="collection/new/">
             <span class="btn__label"><span>The new collection</span><span aria-hidden="true">The new collection</span></span>
             <span aria-hidden="true" class="btn__arrow"></span>
           </a>
         </div>
       </section>
 
-      <div aria-hidden="true" class="seam seam--hero" data-reveal><i class="sprig sprig--trail at-left" data-depth="0.1"></i><i class="sprig sprig--branch at-right" data-depth="-0.05"></i></div>
-
-      <!-- ══ ONE OF: a moment of type, nothing else ══ -->
-      <section aria-label="ONE OF" class="oneof" data-reveal>
-        <p class="oneof__mark" dir="ltr" lang="en"><span><i>ONE</i></span><span><i>OF</i></span></p>
-        <p class="oneof__note">Pieces made one by one,<br />in single and limited editions.</p>
-      </section>
-
-      <div aria-hidden="true" class="seam seam--oneof" data-reveal><i class="sprig sprig--petal at-left" data-depth="0.16"></i><i class="sprig sprig--bud at-left is-extra" data-depth="0.07"></i><i class="sprig sprig--petal at-right is-tone is-extra" data-depth="-0.06"></i></div>
-
       <!-- ══ The designer's signature, with room to breathe ══ -->
-      <section aria-label="The signature of Sagit Agam" class="sign" data-reveal>
+      <section aria-label="The signature of Sagit Agam" class="sign" data-moment>
         <div class="sign__in">
           <p class="sign__by" dir="ltr" lang="en">Designed by</p>
           <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
         </div>
       </section>
-
-      <div aria-hidden="true" class="seam seam--sign" data-reveal><i class="sprig sprig--bloom at-end" data-depth="0.08"></i></div>
 
       <!-- ══ The model moment: one photograph and one way forward ══ -->
       <section aria-labelledby="campaign-title" class="campaign" data-reveal id="collection">
@@ -158,14 +160,12 @@
           <span aria-hidden="true" class="tone tone--end"></span>
           <p aria-hidden="true" class="campaign__no" dir="ltr" lang="en">N° 01</p>
           <h2 class="campaign__title" id="campaign-title">New Collection</h2>
-          <a class="btn btn--light btn--xl" href="#">
+          <a class="btn btn--light btn--xl" href="collection/new/">
             <span class="btn__label"><span>The new collection</span><span aria-hidden="true">The new collection</span></span>
             <span aria-hidden="true" class="btn__arrow"></span>
           </a>
         </div>
       </section>
-
-      <div aria-hidden="true" class="seam seam--campaign" data-reveal><i class="sprig sprig--vine at-end is-wine" data-depth="0.06"></i></div>
 
       <!-- ══ NEW COLLECTION: an editorial selection, plainly for sale ══ -->
       <section aria-labelledby="collection-title" class="collection" data-reveal>
@@ -175,8 +175,9 @@
         </header>
 
         <div class="collection__hero">
-          <article class="card card--wide">
-            <div class="card__media"><picture><source sizes="(max-width: 760px) 100vw, 50vw" srcset="../assets/coral-front-480.avif 480w, ../assets/coral-front-960.avif 960w, ../assets/coral-front-1400.avif 1400w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red, on a hanger" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 50vw" src="../assets/coral-front-480.webp" srcset="../assets/coral-front-480.webp 480w, ../assets/coral-front-960.webp 960w, ../assets/coral-front-1400.webp 1400w" /></picture><picture class="card__second"><source sizes="(max-width: 760px) 100vw, 50vw" srcset="../assets/coral-back-480.avif 480w, ../assets/coral-back-960.avif 960w" type="image/avif" /><img alt="" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 50vw" src="../assets/coral-back-480.webp" srcset="../assets/coral-back-480.webp 480w, ../assets/coral-back-960.webp 960w" /></picture></div>
+          <article class="card card--wide" data-category="tops" data-id="001-embroidered-jacket-coral" data-kind="one_of_one" data-number="1" data-price="2800" data-pricing="c" data-sale="no" data-size="M" data-stock="in">
+            <div class="card__media"><picture><source sizes="(max-width: 760px) 100vw, 50vw" srcset="../assets/pack-coral-front-480.avif 480w, ../assets/pack-coral-front-960.avif 960w, ../assets/pack-coral-front-1400.avif 1400w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 50vw" src="../assets/pack-coral-front-480.webp" srcset="../assets/pack-coral-front-480.webp 480w, ../assets/pack-coral-front-960.webp 960w, ../assets/pack-coral-front-1400.webp 1400w" /></picture><picture class="card__second"><source sizes="(max-width: 760px) 100vw, 50vw" srcset="../assets/pack-coral-back-480.avif 480w, ../assets/pack-coral-back-960.avif 960w" type="image/avif" /><img alt="" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 50vw" src="../assets/pack-coral-back-480.webp" srcset="../assets/pack-coral-back-480.webp 480w, ../assets/pack-coral-back-960.webp 960w" /></picture></div>
+            <button aria-label="Add to My Dreams: Embroidered jacket in coral" aria-pressed="false" class="heart" data-dream="001-embroidered-jacket-coral" type="button"><svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22"><path d="M12 20.300C6.200 16 3.500 12.900 3.500 9.300 3.500 6.700 5.500 4.900 7.800 4.900c1.700 0 3.300 1 4.200 2.700.9-1.700 2.500-2.700 4.200-2.700 2.300 0 4.300 1.800 4.300 4.400 0 3.600-2.700 6.700-8.500 11z"/></svg></button>
             <p class="card__line"><span class="card__status card__status--oneOf" dir="ltr" lang="en">ONE OF</span><span class="card__no" dir="ltr">N° 001</span></p>
             <h3 class="card__name"><a href="product/001-embroidered-jacket-coral/">Embroidered jacket in coral</a></h3>
             <p class="card__price"><span class="sr">Price: </span><bdi>₪ 2,800</bdi></p>
@@ -185,14 +186,16 @@
 
         <div class="collection__side">
           <div class="collection__pair">
-            <article class="card">
-            <div class="card__media"><picture><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/azure-front-480.avif 480w, ../assets/azure-front-960.avif 960w" type="image/avif" /><img alt="An embroidered jacket in pale blue, navy and yellow on cream, on a hanger" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/azure-front-480.webp" srcset="../assets/azure-front-480.webp 480w, ../assets/azure-front-960.webp 960w" /></picture><picture class="card__second"><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/azure-back-480.avif 480w, ../assets/azure-back-960.avif 960w" type="image/avif" /><img alt="" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/azure-back-480.webp" srcset="../assets/azure-back-480.webp 480w, ../assets/azure-back-960.webp 960w" /></picture></div>
-            <p class="card__line"><span class="card__status card__status--isNew">New</span><span class="card__no" dir="ltr">N° 002</span></p>
+            <article class="card" data-category="tops" data-id="002-embroidered-jacket-azure" data-kind="one_of_one" data-number="2" data-price="2800" data-pricing="c" data-sale="no" data-size="M" data-stock="in">
+            <div class="card__media"><picture><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/pack-azure-front-480.avif 480w, ../assets/pack-azure-front-960.avif 960w" type="image/avif" /><img alt="An embroidered jacket in pale blue, navy and yellow on cream" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/pack-azure-front-480.webp" srcset="../assets/pack-azure-front-480.webp 480w, ../assets/pack-azure-front-960.webp 960w" /></picture><picture class="card__second"><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/campaign-720.avif 720w, ../assets/campaign-1086.avif 1086w" type="image/avif" /><img alt="" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/campaign-720.webp" srcset="../assets/campaign-720.webp 720w, ../assets/campaign-1086.webp 1086w" /></picture></div>
+            <button aria-label="Add to My Dreams: Embroidered jacket in pale blue and gold" aria-pressed="false" class="heart" data-dream="002-embroidered-jacket-azure" type="button"><svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22"><path d="M12 20.300C6.200 16 3.500 12.900 3.500 9.300 3.500 6.700 5.500 4.900 7.800 4.900c1.700 0 3.300 1 4.200 2.700.9-1.700 2.500-2.700 4.200-2.700 2.300 0 4.300 1.800 4.300 4.400 0 3.600-2.700 6.700-8.500 11z"/></svg></button>
+            <p class="card__line"><span class="card__status card__status--isNew" dir="ltr" lang="en">New</span><span class="card__no" dir="ltr">N° 002</span></p>
             <h3 class="card__name"><a href="product/002-embroidered-jacket-azure/">Embroidered jacket in pale blue and gold</a></h3>
             <p class="card__price"><span class="sr">Price: </span><bdi>₪ 2,800</bdi></p>
           </article>
-            <article class="card">
-            <div class="card__media"><picture><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/bag-front-480.avif 480w, ../assets/bag-front-960.avif 960w" type="image/avif" /><img alt="An embroidered crossbody bag in floral bands with a beaded fringe" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/bag-front-480.webp" srcset="../assets/bag-front-480.webp 480w, ../assets/bag-front-960.webp 960w" /></picture><picture class="card__second"><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/bag-detail-840.avif 840w" type="image/avif" /><img alt="" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/bag-detail-840.webp" srcset="../assets/bag-detail-840.webp 840w" /></picture></div>
+            <article class="card" data-category="bags" data-id="003-embroidered-crossbody-bag" data-kind="limited" data-number="3" data-price="680" data-pricing="a" data-sale="no" data-size="one" data-stock="in">
+            <div class="card__media"><picture><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/pack-bag-front-480.avif 480w, ../assets/pack-bag-front-960.avif 960w" type="image/avif" /><img alt="An embroidered crossbody bag in floral bands with a beaded fringe" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/pack-bag-front-480.webp" srcset="../assets/pack-bag-front-480.webp 480w, ../assets/pack-bag-front-960.webp 960w" /></picture><picture class="card__second"><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/bag-detail-840.avif 840w" type="image/avif" /><img alt="" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/bag-detail-840.webp" srcset="../assets/bag-detail-840.webp 840w" /></picture></div>
+            <button aria-label="Add to My Dreams: Embroidered crossbody bag" aria-pressed="false" class="heart" data-dream="003-embroidered-crossbody-bag" type="button"><svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22"><path d="M12 20.300C6.200 16 3.500 12.900 3.500 9.300 3.500 6.700 5.500 4.900 7.800 4.900c1.700 0 3.300 1 4.200 2.700.9-1.700 2.500-2.700 4.200-2.700 2.300 0 4.300 1.800 4.300 4.400 0 3.600-2.700 6.700-8.500 11z"/></svg></button>
             <p class="card__line"><span class="card__status card__status--limited" dir="ltr" lang="en">Limited</span><span class="card__no" dir="ltr">N° 003</span></p>
             <h3 class="card__name"><a href="product/003-embroidered-crossbody-bag/">Embroidered crossbody bag</a></h3>
             <p class="card__price"><span class="sr">Price: </span><bdi>₪ 680</bdi></p>
@@ -204,88 +207,63 @@
           </figure>
         </div>
 
-        <a class="btn btn--primary btn--xl collection__all" href="#">
+        <a class="btn btn--primary btn--xl collection__all" href="collection/new/">
           <span class="btn__label"><span>The whole collection</span><span aria-hidden="true">The whole collection</span></span>
           <span aria-hidden="true" class="btn__arrow"></span>
         </a>
       </section>
 
-      <div aria-hidden="true" class="seam seam--collection" data-reveal><i class="sprig sprig--leaves at-end is-tone is-extra" data-depth="-0.05"></i></div>
-
       <!-- ══ CATEGORIES: eight ways in, none of them alike, all of them obvious ══ -->
       <section aria-labelledby="categories-title" class="cats" data-reveal>
         <h2 class="title cats__title" id="categories-title">Categories</h2>
         <div class="cats__grid">
-          <a class="cat cat--photo cat--new" href="#"><picture><source sizes="(max-width: 760px) 100vw, 32vw" srcset="../assets/life-evening-480.avif 480w, ../assets/life-evening-738.avif 738w" type="image/avif" /><img alt="A model at a candle-lit dinner in a floral embroidered jacket" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 32vw" src="../assets/life-evening-480.webp" srcset="../assets/life-evening-480.webp 480w, ../assets/life-evening-738.webp 738w" /></picture><span class="cat__label"><span class="cat__name">New Collection</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
-          <a class="cat cat--type cat--dresses" href="#"><span aria-hidden="true" class="tone"></span><span class="cat__label"><span class="cat__name">Dresses</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
-          <a class="cat cat--type cat--sets" href="#"><span aria-hidden="true" class="tone"></span><span class="cat__label"><span class="cat__name">Sets</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
-          <a class="cat cat--photo cat--tops" href="#"><picture><source sizes="(max-width: 760px) 50vw, 32vw" srcset="../assets/life-lace-480.avif 480w, ../assets/life-lace-738.avif 738w" type="image/avif" /><img alt="A model in a lace jacket in brown and rose, beside bougainvillea" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 32vw" src="../assets/life-lace-480.webp" srcset="../assets/life-lace-480.webp 480w, ../assets/life-lace-738.webp 738w" /></picture><span class="cat__label"><span class="cat__name">Tops &amp; Jackets</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
-          <a class="cat cat--photo cat--bags" href="#"><picture><source sizes="(max-width: 760px) 50vw, 32vw" srcset="../assets/bag-front-480.avif 480w, ../assets/bag-front-960.avif 960w" type="image/avif" /><img alt="An embroidered crossbody bag with a beaded fringe, hanging on the studio wall" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 32vw" src="../assets/bag-front-480.webp" srcset="../assets/bag-front-480.webp 480w, ../assets/bag-front-960.webp 960w" /></picture><span class="cat__label"><span class="cat__name">Bags</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
-          <a class="cat cat--type cat--accessories" href="#"><span aria-hidden="true" class="tone"></span><span class="cat__label"><span class="cat__name">Accessories</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
-          <a class="cat cat--type cat--sale" href="#"><span aria-hidden="true" class="tone"></span><span class="cat__label"><span class="cat__name" dir="ltr" lang="en">SALE</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
-          <a class="cat cat--type cat--oneOf" href="#"><span aria-hidden="true" class="tone"></span><span class="cat__label"><span class="cat__name" dir="ltr" lang="en">ONE OF</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
+          <a class="cat cat--photo cat--new" href="collection/new/"><picture><source sizes="(max-width: 760px) 100vw, 32vw" srcset="../assets/life-evening-480.avif 480w, ../assets/life-evening-738.avif 738w" type="image/avif" /><img alt="A model at a candle-lit dinner in a floral embroidered jacket" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 32vw" src="../assets/life-evening-480.webp" srcset="../assets/life-evening-480.webp 480w, ../assets/life-evening-738.webp 738w" /></picture><span class="cat__label"><span class="cat__name">New Collection</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
+          <a class="cat cat--type cat--dresses" href="collection/dresses/"><span aria-hidden="true" class="tone"></span><span class="cat__label"><span class="cat__name">Dresses</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
+          <a class="cat cat--type cat--sets" href="collection/sets/"><span aria-hidden="true" class="tone"></span><span class="cat__label"><span class="cat__name">Sets</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
+          <a class="cat cat--photo cat--tops" href="collection/tops/"><picture><source sizes="(max-width: 760px) 50vw, 32vw" srcset="../assets/life-lace-480.avif 480w, ../assets/life-lace-738.avif 738w" type="image/avif" /><img alt="A model in a lace jacket in brown and rose, beside bougainvillea" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 32vw" src="../assets/life-lace-480.webp" srcset="../assets/life-lace-480.webp 480w, ../assets/life-lace-738.webp 738w" /></picture><span class="cat__label"><span class="cat__name">Tops &amp; Jackets</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
+          <a class="cat cat--photo cat--bags" href="collection/bags/"><picture><source sizes="(max-width: 760px) 50vw, 32vw" srcset="../assets/bag-front-480.avif 480w, ../assets/bag-front-960.avif 960w" type="image/avif" /><img alt="An embroidered crossbody bag with a beaded fringe, hanging on the studio wall" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 32vw" src="../assets/bag-front-480.webp" srcset="../assets/bag-front-480.webp 480w, ../assets/bag-front-960.webp 960w" /></picture><span class="cat__label"><span class="cat__name">Bags</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
+          <a class="cat cat--type cat--accessories" href="collection/accessories/"><span aria-hidden="true" class="tone"></span><span class="cat__label"><span class="cat__name">Accessories</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
+          <a class="cat cat--type cat--sale" href="collection/sale/"><span aria-hidden="true" class="tone"></span><span class="cat__label"><span class="cat__name" dir="ltr" lang="en">SALE</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
+          <a class="cat cat--type cat--oneOf" href="collection/one-of/"><span aria-hidden="true" class="tone"></span><span class="cat__label"><span class="cat__name" dir="ltr" lang="en">ONE OF</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
         </div>
       </section>
-
-      <div aria-hidden="true" class="seam seam--cats" data-reveal><i class="sprig sprig--branch at-end is-tone" data-depth="0.07"></i></div>
 
       <!-- ══ SALE: quiet, in wine. The old price faint, the new one clear. ══ -->
       <section aria-labelledby="sale-title" class="sale" data-reveal>
         <div class="sale__head">
           <h2 class="sale__title" dir="ltr" id="sale-title" lang="en">SALE</h2>
           <p class="sale__note">Selected pieces, at a special price.</p>
-          <a class="link" href="#"><span>All SALE pieces</span><i aria-hidden="true"></i></a>
+          <a class="link" href="collection/sale/"><span>All SALE pieces</span><i aria-hidden="true"></i></a>
         </div>
         <div class="sale__cards">
-          <article class="card">
-            <div class="card__media"><picture><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/coral-front-480.avif 480w, ../assets/coral-front-960.avif 960w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red, on a hanger" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/coral-front-480.webp" srcset="../assets/coral-front-480.webp 480w, ../assets/coral-front-960.webp 960w" /></picture><picture class="card__second"><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/coral-back-480.avif 480w, ../assets/coral-back-960.avif 960w" type="image/avif" /><img alt="" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/coral-back-480.webp" srcset="../assets/coral-back-480.webp 480w, ../assets/coral-back-960.webp 960w" /></picture></div>
-            <p class="card__line"><span class="card__status card__status--sale" dir="ltr" lang="en">SALE</span><span class="card__no" dir="ltr">N° 001</span></p>
-            <h3 class="card__name"><a href="product/001-embroidered-jacket-coral/">Embroidered jacket in coral</a></h3>
+          <article class="card" data-category="tops" data-id="002-embroidered-jacket-azure--sale" data-kind="limited" data-number="2" data-price="2240" data-pricing="b" data-sale="yes" data-size="S M" data-stock="in">
+            <div class="card__media"><picture><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/pack-azure-front-480.avif 480w, ../assets/pack-azure-front-960.avif 960w" type="image/avif" /><img alt="An embroidered jacket in pale blue, navy and yellow on cream" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/pack-azure-front-480.webp" srcset="../assets/pack-azure-front-480.webp 480w, ../assets/pack-azure-front-960.webp 960w" /></picture><picture class="card__second"><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/campaign-720.avif 720w, ../assets/campaign-1086.avif 1086w" type="image/avif" /><img alt="" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/campaign-720.webp" srcset="../assets/campaign-720.webp 720w, ../assets/campaign-1086.webp 1086w" /></picture></div>
+            <button aria-label="Add to My Dreams: Embroidered jacket in pale blue and gold" aria-pressed="false" class="heart" data-dream="002-embroidered-jacket-azure--sale" type="button"><svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22"><path d="M12 20.300C6.200 16 3.500 12.900 3.500 9.300 3.500 6.700 5.500 4.900 7.800 4.900c1.700 0 3.300 1 4.200 2.700.9-1.700 2.500-2.700 4.200-2.700 2.300 0 4.300 1.800 4.300 4.400 0 3.600-2.700 6.700-8.500 11z"/></svg></button>
+            <p class="card__line"><span class="card__status card__status--sale" dir="ltr" lang="en">SALE</span><span class="card__no" dir="ltr">N° 002</span></p>
+            <h3 class="card__name"><a href="states/sale/">Embroidered jacket in pale blue and gold</a></h3>
             <p class="card__price"><span class="sr">Previous price: </span><s class="card__was"><bdi>₪ 2,800</bdi></s> <span class="sr">Current price: </span><span class="card__now"><bdi>₪ 2,240</bdi></span></p>
           </article>
-          <article class="card">
-            <div class="card__media"><picture><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/bag-front-480.avif 480w, ../assets/bag-front-960.avif 960w" type="image/avif" /><img alt="An embroidered crossbody bag in floral bands with a beaded fringe" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/bag-front-480.webp" srcset="../assets/bag-front-480.webp 480w, ../assets/bag-front-960.webp 960w" /></picture><picture class="card__second"><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/bag-detail-840.avif 840w" type="image/avif" /><img alt="" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/bag-detail-840.webp" srcset="../assets/bag-detail-840.webp 840w" /></picture></div>
+          <article class="card" data-category="bags" data-id="003-embroidered-crossbody-bag--sale-bag" data-kind="limited" data-number="3" data-price="540" data-pricing="a" data-sale="yes" data-size="one" data-stock="in">
+            <div class="card__media"><picture><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/pack-bag-front-480.avif 480w, ../assets/pack-bag-front-960.avif 960w" type="image/avif" /><img alt="An embroidered crossbody bag in floral bands with a beaded fringe" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/pack-bag-front-480.webp" srcset="../assets/pack-bag-front-480.webp 480w, ../assets/pack-bag-front-960.webp 960w" /></picture><picture class="card__second"><source sizes="(max-width: 760px) 50vw, 24vw" srcset="../assets/bag-detail-840.avif 840w" type="image/avif" /><img alt="" decoding="async" loading="lazy" sizes="(max-width: 760px) 50vw, 24vw" src="../assets/bag-detail-840.webp" srcset="../assets/bag-detail-840.webp 840w" /></picture></div>
+            <button aria-label="Add to My Dreams: Embroidered crossbody bag" aria-pressed="false" class="heart" data-dream="003-embroidered-crossbody-bag--sale-bag" type="button"><svg aria-hidden="true" height="22" viewBox="0 0 24 24" width="22"><path d="M12 20.300C6.200 16 3.500 12.900 3.500 9.300 3.500 6.700 5.500 4.900 7.800 4.900c1.700 0 3.300 1 4.200 2.700.9-1.700 2.500-2.700 4.200-2.700 2.300 0 4.300 1.800 4.300 4.400 0 3.600-2.700 6.700-8.500 11z"/></svg></button>
             <p class="card__line"><span class="card__status card__status--sale" dir="ltr" lang="en">SALE</span><span class="card__no" dir="ltr">N° 003</span></p>
-            <h3 class="card__name"><a href="product/003-embroidered-crossbody-bag/">Embroidered crossbody bag</a></h3>
+            <h3 class="card__name"><a href="states/sale-bag/">Embroidered crossbody bag</a></h3>
             <p class="card__price"><span class="sr">Previous price: </span><s class="card__was"><bdi>₪ 680</bdi></s> <span class="sr">Current price: </span><span class="card__now"><bdi>₪ 540</bdi></span></p>
           </article>
         </div>
       </section>
 
-      <div aria-hidden="true" class="seam seam--sale" data-reveal><i class="sprig sprig--bloom-b at-end" data-depth="0.09"></i></div>
-
-      <!-- ══ BAGS: a category of its own. The bag is the hero of the frame. ══ -->
-      <section aria-labelledby="bags-title" class="bags" data-reveal>
-        <div class="bags__photo"><picture><source sizes="(max-width: 760px) 100vw, 42vw" srcset="../assets/bag-front-480.avif 480w, ../assets/bag-front-960.avif 960w, ../assets/bag-front-1400.avif 1400w" type="image/avif" /><img alt="An embroidered crossbody bag in floral bands with a beaded fringe" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 42vw" src="../assets/bag-front-480.webp" srcset="../assets/bag-front-480.webp 480w, ../assets/bag-front-960.webp 960w, ../assets/bag-front-1400.webp 1400w" /></picture></div>
-        <div class="bags__text">
-          <h2 class="title" id="bags-title">Bags</h2>
-          <div class="bags__piece">
-            <p class="card__line"><span class="card__status" dir="ltr" lang="en">Limited</span><span class="card__no" dir="ltr">N° 003</span></p>
-            <h3 class="card__name"><a href="product/003-embroidered-crossbody-bag/">Embroidered crossbody bag</a></h3>
-            <p class="card__price"><span class="sr">Price: </span><bdi>₪ 680</bdi></p>
-          </div>
-          <figure class="bags__detail">
-            <picture><source sizes="(max-width: 760px) 70vw, 26vw" srcset="../assets/bag-detail-840.avif 840w" type="image/avif" /><img alt="The beaded fringe" decoding="async" loading="lazy" sizes="(max-width: 760px) 70vw, 26vw" src="../assets/bag-detail-840.webp" srcset="../assets/bag-detail-840.webp 840w" /></picture>
-            <figcaption>The beaded fringe</figcaption>
-          </figure>
-          <a class="btn btn--ghost" href="#">
-            <span class="btn__label"><span>All bags</span><span aria-hidden="true">All bags</span></span>
-            <span aria-hidden="true" class="btn__arrow"></span>
-          </a>
-        </div>
-      </section>
-
-      <div aria-hidden="true" class="seam seam--bags" data-reveal><i class="sprig sprig--petal at-left" data-depth="0.15"></i><i class="sprig sprig--bud at-left is-extra" data-depth="0.06"></i><i class="sprig sprig--petal at-right is-tone is-extra" data-depth="-0.05"></i></div>
-
-      <!-- ══ 1/1: the closing mark. No product here. ══ -->
-      <section aria-label="ONE OF" class="closing" data-reveal>
-        <span aria-hidden="true" class="tone tone--start" data-depth="-0.04"></span>
-        <span aria-hidden="true" class="tone tone--end" data-depth="0.06"></span>
+      <!-- ══ 1/1: the closing moment. It is dark until it is reached, then it is revealed:
+           the figure, the three words (only here in the whole store), the signature,
+           and the way on. No product here. ══ -->
+      <section aria-label="ONE OF ONE" class="closing" data-moment>
+        <span aria-hidden="true" class="tone tone--start"></span>
+        <span aria-hidden="true" class="tone tone--end"></span>
         <p aria-hidden="true" class="closing__figure" dir="ltr">1/1</p>
         <div class="closing__in">
-          <p class="closing__mark" dir="ltr" lang="en">ONE OF</p>
+          <p class="closing__mark" dir="ltr" lang="en"><span>ONE</span> <span>OF</span> <span>ONE</span></p>
           <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
-          <a class="link" href="#collection"><span>The new collection</span><i aria-hidden="true"></i></a>
+          <a class="btn btn--light btn--xl" href="collection/new/"><span class="btn__label"><span>The new collection</span><span aria-hidden="true">The new collection</span></span><span aria-hidden="true" class="btn__arrow"></span></a>
         </div>
       </section>
     </main>
@@ -298,17 +276,17 @@
 
       <nav aria-labelledby="ftr-shop" class="ftr__col">
         <h2 id="ftr-shop">Shop</h2>
-        <ul><li><a href="#">New Collection</a></li><li><a href="#">Bags</a></li><li><a href="#">Accessories</a></li><li><a href="#" dir="ltr" lang="en">SALE</a></li><li><a href="#" dir="ltr" lang="en">ONE OF</a></li></ul>
+        <ul><li><a href="collection/new/">New Collection</a></li><li><a href="collection/bags/">Bags</a></li><li><a href="collection/accessories/">Accessories</a></li><li><a href="collection/sale/" dir="ltr" lang="en">SALE</a></li><li><a href="collection/one-of/" dir="ltr" lang="en">ONE OF</a></li></ul>
       </nav>
 
       <nav aria-labelledby="ftr-service" class="ftr__col">
         <h2 id="ftr-service">Service</h2>
-        <ul><li><a data-account href="account/login/">Account</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Size guide</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul>
+        <ul><li><a data-account href="account/login/">Account</a></li><li><a href="service/shipping/">Shipping</a></li><li><a href="service/returns/">Returns</a></li><li><a href="service/size-guide/">Size guide</a></li><li><a href="service/faq/">FAQ</a></li><li><a href="service/contact/">Contact</a></li></ul>
       </nav>
 
       <nav aria-labelledby="ftr-legal" class="ftr__col">
         <h2 id="ftr-legal">Information</h2>
-        <ul><li><a href="#">Privacy</a></li><li><a href="#">Terms of use</a></li><li><a href="#">Accessibility</a></li></ul>
+        <ul><li><a href="about/">About Sagit</a></li><li><a href="service/privacy/">Privacy</a></li><li><a href="service/terms/">Terms of use</a></li><li><a href="service/accessibility/">Accessibility</a></li></ul>
       </nav>
 
       <div class="ftr__base">
@@ -331,8 +309,10 @@
 
     <script id="shop-text" type="application/json">{"account":{"hello":"Hello, {name}"},"cart":{"emptyTitle":"Your choices will wait here","free":"Free","items":"{n} pieces","kind":{"limited":"Limited","one_of_one":"ONE OF","regular":""},"less":"One less","more":"One more","now":"Current price","oneItem":"1 piece","oneSize":"One size","quantity":"Quantity","remove":"Remove","sale":"SALE","shipping":"Shipping","shippingChoose":"By shipping method","shippingLater":"Shipping is calculated at the next step.","single":"A single piece","size":"Size","subtotal":"Subtotal","toCollection":"The new collection","total":"Total","unavailable":"This piece is no longer available","unavailableFix":"Remove the piece that is no longer available to continue to checkout.","was":"Previous price"},"confirmation":{"steps":["An order confirmation will be sent to your email.","Your pieces will be packed in the studio.","When the order is on its way, a tracking link will be sent to you."],"stepsStudio":["An order confirmation will be sent to your email.","Your pieces will be packed in the studio.","We will contact you to arrange the collection."],"thanksName":"Thank you, {name}","title":"Thank you"},"checkout":{"apartment":"Apartment","complete":"Complete the order","guest":"You can order without an account.","haveAccount":"Have an account? Sign in","modes":{"home":{"name":"Delivery to your door","note":"2–4 business days"},"point":{"name":"Pickup point or locker","note":"2–5 business days"},"studio":{"name":"Collection from the studio","note":"By appointment"}},"notYou":"Sign out"},"ui":{"added":"{name} was added to your bag","bagAria":"Shopping bag, {count}","checkout":"Checkout","emptyBag":"Your bag is empty","fixMany":"{n} fields still need attention.","fixOne":"1 field still needs attention.","fullCart":"View the full bag","gateBlocked":"A piece in your bag is no longer available. Remove it from the bag to continue.","gateEmpty":"There is nothing in your bag yet.","keepShopping":"Continue shopping","memberAs":"Signed in as {name}","processing":"One moment…","removed":"{name} was removed from your bag","saved":"Saved. (Preview only: nothing was really saved.)","toCart":"Back to the bag","sent":"If an account exists for this address, a link to choose a new password will be sent to it. (Preview only: no email was sent.)"}}</script>
     <script defer src="../assets/demo.js"></script>
+    <script defer src="../assets/index.js"></script>
     <script defer src="../cart-view.js"></script>
     <script defer src="../shop.js"></script>
+    <script defer src="../catalog.js"></script>
     <script defer src="../store.js"></script>
   </body>
 </html>

@@ -635,8 +635,9 @@ button.link {
 }
 
 .shop.cartp .title {
-  font-size: clamp(2.8rem, 6vw, 5.25rem);
-  font-weight: 300;
+  font-size: clamp(3.2rem, 8vw, 7.5rem);
+  font-weight: 110;
+  line-height: 1;
 }
 
 .cartp .shop__head {

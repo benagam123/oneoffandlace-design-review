@@ -18,10 +18,11 @@
 .gallery {
   position: sticky;
   top: var(--hdr-h);
-  /* A whole photograph (3:4) as tall as the screen allows. */
-  width: min(56vw, calc((100svh - var(--hdr-h)) * 0.75));
+  /* A whole photograph (3:4). The packshot carries its own air, so the piece itself is
+     shown at a calm size, on the same ground for every piece in the store. */
+  width: min(46vw, calc((100svh - var(--hdr-h)) * 0.75));
   aspect-ratio: 3 / 4;
-  background: var(--blush);
+  background: #fbf9f6;
   overflow: hidden;
 }
 
@@ -255,11 +256,45 @@
   text-transform: uppercase;
 }
 
-.buy__name {
+.buy__title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.75rem;
   margin-top: 0.7rem;
-  font-family: var(--serif-he);
-  font-size: clamp(2.2rem, 3.3vw, 3.4rem);
-  font-weight: 300;
+}
+
+.heart--buy {
+  position: static;
+  margin-inline-end: -0.7rem;
+}
+
+.buy__tryon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.5rem;
+  margin-top: 0.75rem;
+  border-block: 1px solid var(--line);
+}
+
+.buy__tryon i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  rotate: 45deg;
+}
+
+[dir='rtl'] .buy__tryon i {
+  rotate: -45deg;
+}
+
+.buy__name {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 3.4vw, 3.5rem);
+  font-weight: 180;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   text-wrap: balance;
 }
@@ -457,9 +492,9 @@
 }
 
 .story__text {
-  font-family: var(--serif-he);
+  font-family: var(--display);
   font-size: clamp(1.55rem, 2.7vw, 2.75rem);
-  font-weight: 300;
+  font-weight: 220;
   line-height: 1.36;
   text-wrap: pretty;
 }
@@ -669,10 +704,7 @@
 .js .details > *,
 .js .craft__grid > * {
   opacity: 0;
-  translate: 0 1.5rem;
-  transition:
-    opacity 0.9s linear,
-    translate 1.2s var(--ease);
+  transition: opacity 0.7s linear;
 }
 
 .js .story.is-in > *,
@@ -680,18 +712,6 @@
 .js .details.is-in > *,
 .js .craft.is-in .craft__grid > * {
   opacity: 1;
-  translate: 0 0;
-}
-
-.js .maker > :nth-child(2),
-.js .story > :nth-child(2),
-.js .craft__grid > :nth-child(2) {
-  transition-delay: 0.18s;
-}
-
-.js .maker > :nth-child(3),
-.js .craft__grid > :nth-child(3) {
-  transition-delay: 0.36s;
 }
 
 /* ══ A PHONE: built for it, not shrunk to it ══════════════════════════════ */

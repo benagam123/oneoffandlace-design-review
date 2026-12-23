@@ -436,7 +436,7 @@
     cartPage.querySelector('[data-cart-sums]').innerHTML = view.sumsHTML(sum, s, 'bag')
     cartPage.querySelector('[data-cart-go]').innerHTML =
       (sum.blocked ? view.blockedHTML(s) : button(ui.checkout, 'btn--primary btn--xl btn--wide', root + 'checkout/', ' data-cart-checkout')) +
-      '<a class="link" href="' + root + '#collection"><span>' + view.esc(ui.keepShopping) + '</span><i aria-hidden="true"></i></a>'
+      '<a class="link" href="' + root + 'collection/new/"><span>' + view.esc(ui.keepShopping) + '</span><i aria-hidden="true"></i></a>'
   }
 
   if (cartPage) {
@@ -580,7 +580,7 @@
       main.hidden = Boolean(stop)
       gate.hidden = !stop
       gate.innerHTML = stop
-        ? '<p role="alert">' + view.esc(stop) + '</p>' + (lines.length === 0 ? button(s.toCollection, 'btn--primary btn--xl', root + '#collection') : button(ui.toCart, 'btn--primary btn--xl', root + 'cart/'))
+        ? '<p role="alert">' + view.esc(stop) + '</p>' + (lines.length === 0 ? button(s.toCollection, 'btn--primary btn--xl', root + 'collection/new/') : button(ui.toCart, 'btn--primary btn--xl', root + 'cart/'))
         : ''
       if (stop) return
       checkout.querySelector('[data-co-lines]').innerHTML = view.linesHTML(lines, s, lang, base, root, 'read')
@@ -746,6 +746,7 @@
     function addrText(card) {
       var d = card.dataset
       var word = list.dataset.apartmentWord
+      card.querySelector('[data-addr-label]').textContent = d.label || list.dataset.labelWord
       card.querySelector('[data-addr-text]').innerHTML = view.esc(d.street + ' ' + d.number + (d.apartment ? ', ' + word + ' ' + d.apartment : '')) + '<br />' + view.esc(d.city + (d.postal ? ' ' + d.postal : ''))
     }
 
@@ -763,7 +764,7 @@
 
     if (list && addrForm) {
       var template = list.querySelector('[data-addr]') ? list.querySelector('[data-addr]').cloneNode(true) : null
-      var inputs = { apartment: '#apartment', city: '#city', number: '#house-number', postal: '#postal', street: '#street' }
+      var inputs = { label: '#address-label', apartment: '#apartment', city: '#city', number: '#house-number', postal: '#postal', street: '#street' }
 
       list.addEventListener('click', function (event) {
         var card = event.target.closest('[data-addr]')

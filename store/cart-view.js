@@ -118,7 +118,7 @@
     return '<div class="bag-empty">' +
       '<span class="mark mark--sign" role="img" aria-label="Sagit Agam"></span>' +
       '<p class="bag-empty__title">' + esc(s.emptyTitle) + '</p>' +
-      '<a class="btn btn--primary btn--wide" href="' + home + '#collection"><span class="btn__label"><span>' + esc(s.toCollection) + '</span><span aria-hidden="true">' + esc(s.toCollection) + '</span></span><span aria-hidden="true" class="btn__arrow"></span></a>' +
+      '<a class="btn btn--primary btn--wide" href="' + home + 'collection/new/"><span class="btn__label"><span>' + esc(s.toCollection) + '</span><span aria-hidden="true">' + esc(s.toCollection) + '</span></span><span aria-hidden="true" class="btn__arrow"></span></a>' +
       '</div>'
   }
 

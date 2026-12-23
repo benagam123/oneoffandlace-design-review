@@ -1,0 +1,1028 @@
+/*
+ * ONE OFF & LACE — every page the menu leads to: categories, search, My Dreams, service,
+ * policies, about Sagit. Loaded after product.css.
+ *
+ * One system. A page opens with its name set very large in the display face and a line
+ * of text; what follows is either pieces or reading. Colour, hairlines, buttons and the
+ * packshot ground are the same as on the product page, so all of it is one house.
+ */
+.page {
+  padding-top: var(--hdr-h);
+  overflow-x: clip;
+}
+
+body:has(main.page) .hdr {
+  background: var(--ivory);
+  border-bottom-color: var(--line);
+}
+
+/* ══ THE OPENING OF A PAGE ════════════════════════════════════════════════ */
+.open {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(17rem, 44vh, 30rem);
+  padding: clamp(3rem, 8vh, 6rem) var(--edge) clamp(2rem, 5vh, 3.5rem);
+  overflow: hidden;
+}
+
+.open__title {
+  font-family: var(--display);
+  font-size: clamp(3.3rem, 9.5vw, 9.5rem);
+  font-weight: 100;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.open__title.is-latin,
+:lang(en) .open__title {
+  font-family: var(--serif-latin);
+  font-weight: 300;
+  letter-spacing: -0.015em;
+}
+
+.open__title.is-latin {
+  width: fit-content;
+  letter-spacing: 0.06em;
+}
+
+.open__lead {
+  max-width: 34rem;
+  margin-top: clamp(1rem, 2.5vh, 1.75rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.3rem);
+  color: var(--ink-soft);
+}
+
+.open__tone {
+  inset-block-start: -8%;
+  inset-inline-end: -2%;
+  z-index: 0;
+  height: 128%;
+  color: var(--dusty);
+  opacity: 0.2;
+}
+
+[dir='rtl'] .open__tone {
+  scale: -1 1;
+}
+
+.open__words {
+  position: relative;
+  z-index: 1;
+}
+
+.open--photo {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--edge);
+  padding-block: 0;
+  padding-inline-end: 0;
+}
+
+.open--photo .open__words {
+  padding-block: clamp(3rem, 8vh, 6rem) clamp(2rem, 5vh, 3.5rem);
+}
+
+.open__photo {
+  align-self: stretch;
+  height: clamp(22rem, 62vh, 40rem);
+}
+
+.open__photo img {
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.open--wine,
+.open--dark {
+  color: var(--ivory);
+  background: var(--burgundy);
+}
+
+.open--dark {
+  background: radial-gradient(60vw 80vh at 70% 100%, rgb(92 32 48 / 0.55), transparent 70%), var(--espresso);
+}
+
+.open--wine .open__lead,
+.open--dark .open__lead {
+  color: var(--blush);
+}
+
+/* ══ A LIST OF PIECES ═════════════════════════════════════════════════════ */
+.list {
+  padding: 0 var(--edge) clamp(4rem, 9vw, 8rem);
+}
+
+.list__bar {
+  position: sticky;
+  top: var(--hdr-h);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  min-height: 4rem;
+  margin-inline: calc(var(--edge) * -1);
+  padding-inline: var(--edge);
+  background: var(--ivory);
+  border-bottom: 1px solid var(--line);
+}
+
+.list__count {
+  margin-inline-end: auto;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  font-variant-numeric: lining-nums;
+}
+
+.list__btn,
+.list__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  font-size: 0.95rem;
+}
+
+.list__btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.list__btn > span {
+  display: grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 1rem;
+  background: var(--burgundy);
+  color: var(--ivory);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.list__sort > span {
+  color: var(--ink-soft);
+}
+
+.list__sort select {
+  min-height: 3rem;
+  padding-inline: 0 1.4rem;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50%) no-repeat right 0.35rem center / 5px 5px, linear-gradient(-45deg, transparent 50%, currentColor 50%) no-repeat right 0 center / 5px 5px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+[dir='rtl'] .list__sort select {
+  background-position: left 0 center, left 0.35rem center;
+}
+
+.list__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 1.1rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  border: 1px solid var(--espresso);
+  border-radius: 2rem;
+  background: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.chip::after {
+  content: '×';
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 5rem) clamp(0.75rem, 2.2vw, 2.25rem);
+  padding-top: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.card {
+  position: relative;
+}
+
+.card--sold .card__media img {
+  opacity: 0.62;
+}
+
+.list__more {
+  display: grid;
+  justify-items: center;
+  padding-top: 4rem;
+}
+
+/* Nothing here yet, or nothing that matches: still a moment of the house. */
+.nothing {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: clamp(2rem, 5vw, 4rem) var(--edge) clamp(5rem, 10vw, 9rem);
+  text-align: center;
+}
+
+.nothing > .mark--sign {
+  width: 10rem;
+  color: var(--rose-deep);
+}
+
+.nothing__title {
+  max-width: 24ch;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+  font-weight: 160;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:lang(en) .nothing__title {
+  font-family: var(--serif-latin);
+  font-weight: 400;
+}
+
+.nothing > p {
+  color: var(--ink-soft);
+}
+
+.nothing .grid {
+  width: 100%;
+  text-align: start;
+}
+
+.nothing--small {
+  padding-block: clamp(4rem, 9vw, 7rem) 3rem;
+}
+
+/* ══ THE FILTER: a panel at the side; on a phone, a sheet from below ══════ */
+.sheet {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: auto 0;
+  width: min(28rem, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--porcelain);
+  color: var(--ink);
+}
+
+.sheet::backdrop {
+  background: rgb(44 28 23 / 0.38);
+}
+
+.sheet[open] {
+  animation: sheet-in 0.4s var(--ease);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+.sheet form {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem 1rem 2rem;
+}
+
+[dir='rtl'] .sheet__head {
+  padding: 1rem 2rem 1rem 1rem;
+}
+
+.sheet__head h2 {
+  font-family: var(--display);
+  font-size: 2.2rem;
+  font-weight: 140;
+}
+
+:lang(en) .sheet__head h2 {
+  font-family: var(--serif-latin);
+  font-weight: 400;
+}
+
+.sheet__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 2rem 2rem;
+}
+
+.pick {
+  margin: 0;
+  padding: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.pick legend {
+  float: inline-start;
+  width: 100%;
+  padding: 0 0 0.75rem;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.pick label {
+  position: relative;
+  display: inline-flex;
+  margin-block: 0.25rem;
+  margin-inline-end: 0.5rem;
+  cursor: pointer;
+}
+
+.pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.pick span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding-inline: 1.2rem;
+  border: 1px solid var(--field-line, #94857a);
+  border-radius: 2rem;
+}
+
+.pick input:checked + span {
+  border-color: var(--espresso);
+  background: var(--espresso);
+  color: var(--ivory);
+}
+
+.pick input:focus-visible + span {
+  outline: 1.5px solid var(--burgundy);
+  outline-offset: 3px;
+}
+
+.sheet__foot {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 1rem 2rem max(1rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+
+/* ══ SEARCH ═══════════════════════════════════════════════════════════════ */
+.find {
+  padding: clamp(2.5rem, 8vh, 6rem) var(--edge) clamp(4rem, 9vw, 8rem);
+}
+
+.find__form label {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.find__form input {
+  width: 100%;
+  padding: 0.35rem 0 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--espresso);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6.4vw, 5.75rem);
+  font-weight: 140;
+  line-height: 1.2;
+  appearance: none;
+}
+
+:lang(en) .find__form input {
+  font-family: var(--serif-latin);
+  font-weight: 300;
+}
+
+.find__form input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.find__form input:focus {
+  outline: none;
+  border-bottom-width: 2px;
+}
+
+.find__hint {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.find__count {
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  font-size: 1.05rem;
+}
+
+.find.is-none .find__count {
+  max-width: 22ch;
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 4vw, 3.5rem);
+  font-weight: 160;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:lang(en) .find.is-none .find__count {
+  font-family: var(--serif-latin);
+  font-weight: 400;
+}
+
+.find .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.find__cat {
+  margin-top: 0.15rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+/* ══ MY DREAMS ════════════════════════════════════════════════════════════ */
+.dreams {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 2.4vw, 2.5rem);
+}
+
+.dream {
+  position: relative;
+}
+
+.dream__img {
+  display: block;
+  aspect-ratio: 3 / 4;
+  background: #fbf9f6;
+}
+
+.dream__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dream.is-sold .dream__img img {
+  opacity: 0.55;
+}
+
+.dream__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.dream__state {
+  font-size: 0.88rem;
+  color: var(--botanical);
+}
+
+.dream.is-sold .dream__state {
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+.dream__name {
+  margin: 0.2rem 0 0;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 1.9vw, 1.85rem);
+  font-weight: 240;
+  line-height: 1.2;
+}
+
+:lang(en) .dream__name {
+  font-family: var(--serif-latin);
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-weight: 400;
+}
+
+.dream__price {
+  margin-top: 0.3rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.dream__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-top: 0.5rem;
+}
+
+.dream__acts .textbtn {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.dream__note {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.dreams__empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+/* ══ READING: service and policies ════════════════════════════════════════ */
+.open--read {
+  min-height: clamp(15rem, 36vh, 24rem);
+}
+
+.read {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+  column-gap: clamp(2rem, 7vw, 8rem);
+  align-items: start;
+  padding: 0 var(--edge) clamp(4rem, 9vw, 8rem);
+}
+
+.read__nav {
+  position: sticky;
+  top: calc(var(--hdr-h) + 2rem);
+  display: grid;
+}
+
+.read__nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink-soft);
+}
+
+.read__nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.read__nav a[aria-current]::before {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  margin-inline-end: 0.75rem;
+  background: var(--burgundy);
+}
+
+@media (hover: hover) {
+  .read__nav a:hover {
+    color: var(--ink);
+  }
+}
+
+.read__text {
+  max-width: 48rem;
+  font-size: 1.12rem;
+  line-height: 1.75;
+}
+
+.read__text section {
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.read__text h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  margin-bottom: 1rem;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+  font-weight: 200;
+  line-height: 1.2;
+}
+
+:lang(en) .read__text h2 {
+  font-family: var(--serif-latin);
+  font-size: clamp(1.8rem, 2.8vw, 2.7rem);
+  font-weight: 400;
+}
+
+.read__text h2 span {
+  min-width: 1ch;
+  font-family: var(--serif-latin);
+  font-size: 0.7em;
+  font-variant-numeric: lining-nums;
+  color: var(--rose-deep);
+}
+
+.read__text section p + p,
+.read__text li + li {
+  margin-top: 0.75rem;
+}
+
+.read__text li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+}
+
+.read__text li::before {
+  content: '';
+  width: 0.6rem;
+  height: 1px;
+  margin-top: 0.9em;
+  background: var(--rose-deep);
+}
+
+.read__table {
+  overflow-x: auto;
+}
+
+.read__table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.read__table caption {
+  padding-bottom: 0.5rem;
+  font-size: 0.86rem;
+  text-align: start;
+  color: var(--ink-soft);
+}
+
+.read__table :is(th, td) {
+  padding: 0.95rem 0.75rem 0.95rem 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: start;
+}
+
+[dir='rtl'] .read__table :is(th, td) {
+  padding: 0.95rem 0 0.95rem 0.75rem;
+}
+
+.read__table thead th {
+  font-weight: 600;
+}
+
+.read__date {
+  margin-top: 1rem;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.read .fold summary {
+  min-height: 5rem;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  font-weight: 220;
+  line-height: 1.25;
+}
+
+:lang(en) .read .fold summary {
+  font-family: var(--serif-latin);
+  font-size: clamp(1.5rem, 2.3vw, 2.15rem);
+  font-weight: 400;
+}
+
+.read .fold:first-of-type {
+  border-top: 1px solid var(--line);
+}
+
+/* ══ ABOUT SAGIT ══════════════════════════════════════════════════════════ */
+.about .mark--sign {
+  color: var(--espresso);
+}
+
+.about__open {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 7rem);
+  padding-inline-end: var(--edge);
+}
+
+.about__name .mark--sign {
+  width: min(100%, 36rem);
+  margin-block: 0.75rem clamp(1.5rem, 4vh, 3rem);
+}
+
+.about__lead,
+.about__story p {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-weight: 200;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+:lang(en) :is(.about__lead, .about__story p) {
+  font-family: var(--serif-latin);
+  font-size: clamp(1.7rem, 2.8vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.28;
+}
+
+/* A place kept for a real photograph: a field of the brand with a line that says what
+   is missing. No picture is invented to fill it. */
+.slot {
+  position: relative;
+  display: grid;
+  place-items: end start;
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: linear-gradient(200deg, #f5e7e1, var(--blush) 60%, #e3cbc4);
+  overflow: hidden;
+}
+
+.slot .tone {
+  inset-block-start: 4%;
+  inset-inline-end: 4%;
+  height: 92%;
+  color: var(--rose-deep);
+  opacity: 0.2;
+}
+
+.slot figcaption {
+  position: relative;
+  max-width: 18ch;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.slot--portrait {
+  min-height: min(88svh, 52rem);
+}
+
+.slot--hands {
+  aspect-ratio: 4 / 5;
+}
+
+.slot--atelier {
+  min-height: clamp(20rem, 70vh, 44rem);
+  background: linear-gradient(200deg, #744150, var(--burgundy) 55%, #471824);
+}
+
+.slot--atelier figcaption {
+  color: var(--ivory);
+}
+
+.about__story {
+  max-width: 62rem;
+  margin-inline: auto;
+  padding: clamp(5rem, 12vw, 11rem) var(--edge);
+}
+
+.about__story p {
+  margin-top: 1.25em;
+}
+
+.about__cloths {
+  padding-bottom: clamp(5rem, 11vw, 10rem);
+}
+
+.about__cloths .title,
+.about__pieces .title {
+  padding-inline: var(--edge);
+}
+
+.about__strip {
+  display: grid;
+  grid-template-columns: 5fr 4fr 6fr 3fr;
+  align-items: end;
+  gap: clamp(0.5rem, 1.2vw, 1.25rem);
+  margin-top: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.cloth {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.cloth:nth-child(2) {
+  aspect-ratio: 1;
+}
+
+.cloth:nth-child(3) {
+  aspect-ratio: 6 / 5;
+}
+
+.cloth img {
+  object-fit: cover;
+}
+
+.about__process {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 8rem);
+  padding: 0 var(--edge) clamp(5rem, 11vw, 10rem);
+}
+
+.about__process ol {
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: n;
+}
+
+.about__process li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--line);
+  counter-increment: n;
+}
+
+.about__process li::before {
+  content: counter(n);
+  grid-row: 1 / span 2;
+  font-family: var(--serif-latin);
+  font-size: 2.4rem;
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--rose-deep);
+}
+
+.about__process h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.about__process li p {
+  color: var(--ink-soft);
+}
+
+.about__pieces {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: clamp(5rem, 11vw, 10rem) 3rem;
+}
+
+.about__pieces .title {
+  justify-self: start;
+}
+
+.about__pieces .grid {
+  width: 100%;
+  padding-inline: var(--edge);
+}
+
+.about__pieces .btn {
+  margin-top: 2rem;
+}
+
+.about > .preview-note {
+  margin: 0 var(--edge) 4rem;
+}
+
+/* ══ A PHONE ══════════════════════════════════════════════════════════════ */
+@media (max-width: 760px) {
+  .open {
+    min-height: 15rem;
+  }
+
+  .open__title {
+    font-size: clamp(3.2rem, 17.5vw, 5.2rem);
+  }
+
+  .open--photo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-inline: 0;
+  }
+
+  .open--photo .open__words {
+    grid-row: 2;
+    padding: 1.75rem var(--edge) 1.5rem;
+  }
+
+  .open__photo {
+    height: 62vw;
+  }
+
+  .grid,
+  .find .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid--three .card:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .list__sort > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .sheet {
+    inset: auto 0 0;
+    width: 100vw;
+    height: min(88dvh, 100dvh - 3rem);
+    border-radius: 1.1rem 1.1rem 0 0;
+  }
+
+  .sheet__body {
+    padding-inline: 1.35rem;
+  }
+
+  .sheet__head,
+  [dir='rtl'] .sheet__head {
+    padding: 0.75rem 0.5rem;
+    padding-inline-start: 1.35rem;
+  }
+
+  .sheet__foot {
+    padding-inline: 1.35rem;
+  }
+
+  /* Dreams are turned by hand, one large piece after another. */
+  .dreams {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(var(--edge) * -1);
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+
+  .dream {
+    flex: 0 0 78vw;
+    scroll-snap-align: start;
+  }
+
+  .read {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.5rem;
+  }
+
+  .read__nav {
+    position: static;
+    display: flex;
+    gap: 1.5rem;
+    margin-inline: calc(var(--edge) * -1);
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    border-block: 1px solid var(--line);
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .read__nav a[aria-current]::before {
+    display: none;
+  }
+
+  .about__open,
+  .about__process {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about__open {
+    padding-inline-end: 0;
+  }
+
+  .about__name {
+    padding-inline: var(--edge);
+  }
+
+  .slot--portrait {
+    min-height: 118vw;
+  }
+
+  .about__strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}
