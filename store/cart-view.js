@@ -66,13 +66,19 @@
     var href = home + (line.path || 'product/' + line.id + '/')
     var status = (s.kind[line.kind] ? '<span class="card__status" dir="ltr" lang="en">' + esc(s.kind[line.kind]) + '</span>' : '') +
       (line.was ? '<span class="card__status card__status--sale" dir="ltr" lang="en">' + esc(s.sale) + '</span>' : '')
-    var facts = [sizeLabel(line, s), line.colors ? line.colors[lang] || line.colors.he : ''].filter(Boolean).join(' · ')
+    var edit = mode === 'edit'
+    var color = line.colors ? line.colors[lang] || line.colors.he : ''
+    // In the bag the size and the colour each have a line of their own; where the order
+    // is only read (checkout, confirmation) they share one.
+    var facts = edit
+      ? '<span>' + esc(sizeLabel(line, s)) + '</span>' + (color ? '<span>' + esc(color) + '</span>' : '')
+      : esc([sizeLabel(line, s), color].filter(Boolean).join(' · '))
     var price = line.was
       ? '<span class="sr">' + esc(s.was) + ': </span><s class="card__was">' + money(line.was * line.qty) + '</s> <span class="sr">' + esc(s.now) + ': </span><span class="card__now">' + money(line.price * line.qty) + '</span>'
       : money(line.price * line.qty)
 
     var controls = ''
-    if (mode === 'edit') {
+    if (edit) {
       // A piece that exists once has no quantity to change.
       var qty = line.max > 1 && !line.unavailable
         ? '<div class="qty" role="group" aria-label="' + esc(s.quantity) + '">' +
@@ -85,16 +91,19 @@
       controls = '<p class="line__count">× ' + line.qty + '</p>'
     }
 
-    return '<li class="line' + (line.unavailable ? ' is-off' : '') + '" data-line="' + esc(keyOf(line)) + '">' +
+    var priceLine = line.unavailable ? '' : '<p class="line__price">' + price + '</p>'
+
+    return '<li class="line' + (edit ? ' line--edit' : '') + (line.unavailable ? ' is-off' : '') + '" data-line="' + esc(keyOf(line)) + '">' +
       '<a class="line__img" href="' + href + '" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="' + base + 'assets/' + esc(line.image) + '-480.webp" /></a>' +
       '<div class="line__body">' +
       '<p class="line__meta">' + status + '<span class="card__no" dir="ltr">N° ' + pad(line.number) + '</span></p>' +
       '<h3 class="line__name"><a href="' + href + '">' + esc(name) + '</a></h3>' +
-      '<p class="line__facts">' + esc(facts) + '</p>' +
+      '<p class="line__facts">' + facts + '</p>' +
       (line.unavailable ? '<p class="line__off" role="alert">' + esc(s.unavailable) + '</p>' : '') +
+      (edit ? priceLine : '') +
       controls +
       '</div>' +
-      '<p class="line__price">' + (line.unavailable ? '' : price) + '</p>' +
+      (edit ? '' : priceLine || '<p class="line__price"></p>') +
       '</li>'
   }
 

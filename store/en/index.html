@@ -106,12 +106,12 @@
       <img alt="" class="menu__flora" decoding="async" loading="lazy" src="../assets/floral-end.webp" />
     </dialog>
 
-    <main id="main">
+    <main class="home" id="main">
       <!-- ══ HERO: the logo, the signature inside it, one way forward ══ -->
       <section aria-label="Opening" class="hero" id="top">
-        <img alt="" class="hero__flora hero__flora--a" decoding="async" src="../assets/floral-start.webp" />
-        <img alt="" class="hero__flora hero__flora--b" decoding="async" src="../assets/floral-end.webp" />
-        <img alt="" class="hero__flora hero__flora--soft" decoding="async" src="../assets/floral-end-soft.webp" />
+        <img alt="" class="hero__flora hero__flora--a" data-depth="0.05" decoding="async" src="../assets/floral-start.webp" />
+        <img alt="" class="hero__flora hero__flora--b" data-depth="-0.05" decoding="async" src="../assets/floral-end.webp" />
+        <img alt="" class="hero__flora hero__flora--soft" data-depth="0.14" decoding="async" src="../assets/floral-end-soft.webp" />
 
         <div class="hero__center">
           <div class="lockup" data-lockup>
@@ -126,11 +126,15 @@
         </div>
       </section>
 
+      <div aria-hidden="true" class="seam seam--hero" data-reveal><i class="sprig sprig--trail at-left" data-depth="0.1"></i><i class="sprig sprig--branch at-right" data-depth="-0.05"></i></div>
+
       <!-- ══ ONE OF: a moment of type, nothing else ══ -->
       <section aria-label="ONE OF" class="oneof" data-reveal>
         <p class="oneof__mark" dir="ltr" lang="en"><span><i>ONE</i></span><span><i>OF</i></span></p>
         <p class="oneof__note">Pieces made one by one,<br />in single and limited editions.</p>
       </section>
+
+      <div aria-hidden="true" class="seam seam--oneof" data-reveal><i class="sprig sprig--petal at-left" data-depth="0.16"></i><i class="sprig sprig--bud at-left is-extra" data-depth="0.07"></i><i class="sprig sprig--petal at-right is-tone is-extra" data-depth="-0.06"></i></div>
 
       <!-- ══ The designer's signature, with room to breathe ══ -->
       <section aria-label="The signature of Sagit Agam" class="sign" data-reveal>
@@ -139,6 +143,8 @@
           <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
         </div>
       </section>
+
+      <div aria-hidden="true" class="seam seam--sign" data-reveal><i class="sprig sprig--bloom at-end" data-depth="0.08"></i></div>
 
       <!-- ══ The model moment: one photograph and one way forward ══ -->
       <section aria-labelledby="campaign-title" class="campaign" data-reveal id="collection">
@@ -158,6 +164,8 @@
           </a>
         </div>
       </section>
+
+      <div aria-hidden="true" class="seam seam--campaign" data-reveal><i class="sprig sprig--vine at-end is-wine" data-depth="0.06"></i></div>
 
       <!-- ══ NEW COLLECTION: an editorial selection, plainly for sale ══ -->
       <section aria-labelledby="collection-title" class="collection" data-reveal>
@@ -202,6 +210,8 @@
         </a>
       </section>
 
+      <div aria-hidden="true" class="seam seam--collection" data-reveal><i class="sprig sprig--leaves at-end is-tone is-extra" data-depth="-0.05"></i></div>
+
       <!-- ══ CATEGORIES: eight ways in, none of them alike, all of them obvious ══ -->
       <section aria-labelledby="categories-title" class="cats" data-reveal>
         <h2 class="title cats__title" id="categories-title">Categories</h2>
@@ -216,6 +226,8 @@
           <a class="cat cat--type cat--oneOf" href="#"><span aria-hidden="true" class="tone"></span><span class="cat__label"><span class="cat__name" dir="ltr" lang="en">ONE OF</span><i aria-hidden="true" class="cat__arrow"></i></span></a>
         </div>
       </section>
+
+      <div aria-hidden="true" class="seam seam--cats" data-reveal><i class="sprig sprig--branch at-end is-tone" data-depth="0.07"></i></div>
 
       <!-- ══ SALE: quiet, in wine. The old price faint, the new one clear. ══ -->
       <section aria-labelledby="sale-title" class="sale" data-reveal>
@@ -240,6 +252,8 @@
         </div>
       </section>
 
+      <div aria-hidden="true" class="seam seam--sale" data-reveal><i class="sprig sprig--bloom-b at-end" data-depth="0.09"></i></div>
+
       <!-- ══ BAGS: a category of its own. The bag is the hero of the frame. ══ -->
       <section aria-labelledby="bags-title" class="bags" data-reveal>
         <div class="bags__photo"><picture><source sizes="(max-width: 760px) 100vw, 42vw" srcset="../assets/bag-front-480.avif 480w, ../assets/bag-front-960.avif 960w, ../assets/bag-front-1400.avif 1400w" type="image/avif" /><img alt="An embroidered crossbody bag in floral bands with a beaded fringe" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 42vw" src="../assets/bag-front-480.webp" srcset="../assets/bag-front-480.webp 480w, ../assets/bag-front-960.webp 960w, ../assets/bag-front-1400.webp 1400w" /></picture></div>
@@ -261,10 +275,12 @@
         </div>
       </section>
 
+      <div aria-hidden="true" class="seam seam--bags" data-reveal><i class="sprig sprig--petal at-left" data-depth="0.15"></i><i class="sprig sprig--bud at-left is-extra" data-depth="0.06"></i><i class="sprig sprig--petal at-right is-tone is-extra" data-depth="-0.05"></i></div>
+
       <!-- ══ 1/1: the closing mark. No product here. ══ -->
       <section aria-label="ONE OF" class="closing" data-reveal>
-        <span aria-hidden="true" class="tone tone--start"></span>
-        <span aria-hidden="true" class="tone tone--end"></span>
+        <span aria-hidden="true" class="tone tone--start" data-depth="-0.04"></span>
+        <span aria-hidden="true" class="tone tone--end" data-depth="0.06"></span>
         <p aria-hidden="true" class="closing__figure" dir="ltr">1/1</p>
         <div class="closing__in">
           <p class="closing__mark" dir="ltr" lang="en">ONE OF</p>

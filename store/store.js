@@ -54,6 +54,38 @@
     })
   }
 
+  // ── The garden: the florals drift a little as the page moves ──────────────
+  // A plant near the viewer (a positive depth) moves slightly faster than the page, one
+  // far away slightly slower, and each turns by a degree or so. Nothing follows the
+  // reader: a plant stays where it grows, and with less motion asked for it is still.
+  var plants = Array.prototype.slice.call(document.querySelectorAll('[data-depth]'))
+  if (plants.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var queued = false
+    var drift = function () {
+      queued = false
+      var height = window.innerHeight
+      var amount = window.innerWidth < 760 ? 0.5 : 1
+      plants.forEach(function (plant) {
+        var box = plant.getBoundingClientRect()
+        if (box.height === 0) return
+        var from = box.top - (plant.shift || 0) + box.height / 2 - height / 2
+        if (Math.abs(from) > height * 1.6) return
+        var depth = Number(plant.dataset.depth) * amount
+        plant.shift = Math.max(-80, Math.min(80, from * depth))
+        plant.style.setProperty('--shift', plant.shift.toFixed(1) + 'px')
+        plant.style.setProperty('--turn', ((from / height) * depth * 16).toFixed(2) + 'deg')
+      })
+    }
+    var ask = function () {
+      if (queued) return
+      queued = true
+      requestAnimationFrame(drift)
+    }
+    window.addEventListener('scroll', ask, { passive: true })
+    window.addEventListener('resize', ask)
+    drift()
+  }
+
   // ── Product page: the gallery ─────────────────────────────────────────────
   // One photograph at a time. The browser does the moving (native scroll with snap),
   // so a swipe on a phone feels exactly like any other swipe. Arrows, the fine lines,

@@ -10,6 +10,7 @@
     <link href="data:," rel="icon" />
     <link as="image" href="../../assets/wordmark@2x.png" rel="preload" />
     <link href="../../store.css" rel="stylesheet" />
+    <link href="../../account.css" rel="stylesheet" />
     <link href="../../shop.css" rel="stylesheet" />
     <script>
       // Sections reveal themselves only when scripts run; without them everything is simply there.
@@ -106,127 +107,158 @@
       <img alt="" class="menu__flora" decoding="async" loading="lazy" src="../../assets/floral-end.webp" />
     </dialog>
 
-    <main id="main" class="shopmain">
+    <main class="shopmain" id="main">
 <div class="shop acct" data-account-page>
-        <header class="shop__head">
+        <header class="acct__head">
           <p class="eyebrow">My account</p>
           <h1 class="title">Hello, Noa</h1>
-        </header>
-        <p class="preview-note"><span>Preview</span>Preview only: the customer, the addresses and the orders are examples.</p>
-
-        <div class="acct__grid">
+          <p class="acct__lead">Your orders, your addresses and the pieces you loved are kept here.</p>
           <nav aria-label="Parts of the account" class="acct__nav">
             <a href="#orders">Orders</a>
             <a href="#addresses">Addresses</a>
             <a href="#details">Details</a>
-            <a href="#wishlist">Wishlist</a>
-            <button data-signout type="button">Sign out</button>
+            <a href="#wishlist">Saved</a>
           </nav>
+        </header>
 
-          <div class="acct__main">
-            <section aria-labelledby="orders-title" class="acct__part" id="orders">
-              <h2 class="acct__title" id="orders-title">Orders</h2>
-              <div class="orders">
-                <details class="order" open>
+        <!-- ══ The latest order, as a picture ══ -->
+        <section aria-labelledby="latest-title" class="latest">
+          <a aria-hidden="true" class="latest__pics latest__pics--2" data-open-order href="#order-OOL-2026-000117" tabindex="-1">
+            <span class="latest__pic"><img alt="" decoding="async" loading="lazy" src="../../assets/coral-front-480.webp" /></span><span class="latest__pic"><img alt="" decoding="async" loading="lazy" src="../../assets/bag-front-480.webp" /></span>
+          </a>
+          <div class="latest__text">
+            <h2 class="eyebrow" id="latest-title">Your latest order</h2>
+            <p class="latest__status">On its way</p>
+            <dl class="latest__facts">
+              <div><dt>Order number</dt><dd><bdi dir="ltr">OOL-2026-000117</bdi></dd></div>
+              <div><dt>Date</dt><dd>14 December 2026</dd></div>
+              <div><dt>Pieces</dt><dd>2</dd></div>
+              <div><dt>Amount</dt><dd><bdi>₪ 3,515</bdi></dd></div>
+            </dl>
+            <a class="link" data-open-order href="#order-OOL-2026-000117"><span>Order details</span><i aria-hidden="true"></i></a>
+          </div>
+        </section>
+        <p class="preview-note"><span>Preview</span>Preview only: the customer, the addresses and the orders are examples.</p>
+
+        <section aria-labelledby="orders-title" class="acct__part" id="orders">
+          <h2 class="acct__title" id="orders-title">All orders</h2>
+          <div class="acct__body">
+            <div class="orders">
+              <details class="order" id="order-OOL-2026-000117">
             <summary>
+              <span aria-hidden="true" class="order__thumbs"><img alt="" decoding="async" loading="lazy" src="../../assets/coral-front-480.webp" /><img alt="" decoding="async" loading="lazy" src="../../assets/bag-front-480.webp" /></span>
               <span class="order__no"><span class="sr">Order </span><bdi dir="ltr">OOL-2026-000117</bdi></span>
               <span class="order__date"><span class="sr">Date: </span>14 December 2026</span>
               <span class="order__status order__status--shipped"><span class="sr">Status: </span>On its way</span>
-              <span class="order__sum"><span class="sr">Amount: </span><bdi>₪ 2,835</bdi></span>
+              <span class="order__sum"><span class="sr">Amount: </span><bdi>₪ 3,515</bdi></span>
               <i aria-hidden="true"></i>
             </summary>
             <div class="order__body">
-              <ul class="lines"><li class="line" data-line="001-embroidered-jacket-coral|M"><a class="line__img" href="../product/001-embroidered-jacket-coral/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../../assets/coral-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">ONE OF</span><span class="card__no" dir="ltr">N° 001</span></p><h3 class="line__name"><a href="../product/001-embroidered-jacket-coral/">Embroidered jacket in coral</a></h3><p class="line__facts">Size M · Orange, red and soft green</p></div><p class="line__price"><bdi>₪ 2,800</bdi></p></li></ul>
-              <dl class="sums"><div><dt>Subtotal</dt><dd><bdi>₪ 2,800</bdi></dd></div><div><dt>Shipping</dt><dd><bdi>₪ 35</bdi></dd></div><div class="sums__total"><dt>Total</dt><dd><bdi>₪ 2,835</bdi></dd></div></dl>
+              <ul class="lines"><li class="line" data-line="001-embroidered-jacket-coral|M"><a class="line__img" href="../product/001-embroidered-jacket-coral/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../../assets/coral-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">ONE OF</span><span class="card__no" dir="ltr">N° 001</span></p><h3 class="line__name"><a href="../product/001-embroidered-jacket-coral/">Embroidered jacket in coral</a></h3><p class="line__facts">Size M · Orange, red and soft green</p></div><p class="line__price"><bdi>₪ 2,800</bdi></p></li><li class="line" data-line="003-embroidered-crossbody-bag|one"><a class="line__img" href="../product/003-embroidered-crossbody-bag/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../../assets/bag-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">Limited</span><span class="card__no" dir="ltr">N° 003</span></p><h3 class="line__name"><a href="../product/003-embroidered-crossbody-bag/">Embroidered crossbody bag</a></h3><p class="line__facts">One size · Burgundy, pink and pale blue</p></div><p class="line__price"><bdi>₪ 680</bdi></p></li></ul>
+              <dl class="sums"><div><dt>Subtotal</dt><dd><bdi>₪ 3,480</bdi></dd></div><div><dt>Shipping</dt><dd><bdi>₪ 35</bdi></dd></div><div class="sums__total"><dt>Total</dt><dd><bdi>₪ 3,515</bdi></dd></div></dl>
               <p class="order__ship">Delivery to your door</p>
               <p class="order__track"><a class="link" href="#"><span>Track the delivery</span><i aria-hidden="true"></i></a><small>The tracking link will appear here once shipping is connected.</small></p>
             </div>
           </details>
-                <details class="order">
+              <details class="order" id="order-OOL-2026-000098">
             <summary>
+              <span aria-hidden="true" class="order__thumbs"><img alt="" decoding="async" loading="lazy" src="../../assets/azure-front-480.webp" /></span>
               <span class="order__no"><span class="sr">Order </span><bdi dir="ltr">OOL-2026-000098</bdi></span>
               <span class="order__date"><span class="sr">Date: </span>2 November 2026</span>
               <span class="order__status order__status--delivered"><span class="sr">Status: </span>Delivered</span>
-              <span class="order__sum"><span class="sr">Amount: </span><bdi>₪ 700</bdi></span>
+              <span class="order__sum"><span class="sr">Amount: </span><bdi>₪ 2,260</bdi></span>
               <i aria-hidden="true"></i>
             </summary>
             <div class="order__body">
-              <ul class="lines"><li class="line" data-line="003-embroidered-crossbody-bag|one"><a class="line__img" href="../product/003-embroidered-crossbody-bag/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../../assets/bag-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">Limited</span><span class="card__no" dir="ltr">N° 003</span></p><h3 class="line__name"><a href="../product/003-embroidered-crossbody-bag/">Embroidered crossbody bag</a></h3><p class="line__facts">One size · Burgundy, pink and pale blue</p></div><p class="line__price"><bdi>₪ 680</bdi></p></li></ul>
-              <dl class="sums"><div><dt>Subtotal</dt><dd><bdi>₪ 680</bdi></dd></div><div><dt>Shipping</dt><dd><bdi>₪ 20</bdi></dd></div><div class="sums__total"><dt>Total</dt><dd><bdi>₪ 700</bdi></dd></div></dl>
+              <ul class="lines"><li class="line" data-line="002-embroidered-jacket-azure--sale|S"><a class="line__img" href="../states/sale/" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="../../assets/azure-front-480.webp" /></a><div class="line__body"><p class="line__meta"><span class="card__status" dir="ltr" lang="en">Limited</span><span class="card__status card__status--sale" dir="ltr" lang="en">SALE</span><span class="card__no" dir="ltr">N° 002</span></p><h3 class="line__name"><a href="../states/sale/">Embroidered jacket in pale blue and gold</a></h3><p class="line__facts">Size S · Pale blue, navy and gold on cream</p></div><p class="line__price"><span class="sr">Previous price: </span><s class="card__was"><bdi>₪ 2,800</bdi></s> <span class="sr">Current price: </span><span class="card__now"><bdi>₪ 2,240</bdi></span></p></li></ul>
+              <dl class="sums"><div><dt>Subtotal</dt><dd><bdi>₪ 2,240</bdi></dd></div><div><dt>Shipping</dt><dd><bdi>₪ 20</bdi></dd></div><div class="sums__total"><dt>Total</dt><dd><bdi>₪ 2,260</bdi></dd></div></dl>
               <p class="order__ship">Pickup point or locker</p>
               
             </div>
           </details>
-              </div>
-            </section>
+            </div>
+          </div>
+        </section>
 
-            <section aria-labelledby="addresses-title" class="acct__part" id="addresses">
-              <h2 class="acct__title" id="addresses-title">Addresses</h2>
-              <ul class="addrs" data-addrs data-apartment-word="Apartment">
-                <li class="addr" data-addr data-apartment="4" data-city="Tel Aviv" data-number="12" data-postal="6100000" data-street="Example Street">
-            <p class="addr__tag" data-addr-tag>Default</p>
-            <p class="addr__text" data-addr-text>Example Street 12, Apartment 4<br />Tel Aviv 6100000</p>
-            <p class="addr__acts">
-              <button class="textbtn" data-addr-edit type="button">Edit<span class="sr"> 1</span></button>
-              <button class="textbtn" data-addr-default type="button" hidden>Make default<span class="sr"> 1</span></button>
-              <button class="textbtn" data-addr-delete type="button">Delete<span class="sr"> 1</span></button>
-            </p>
-            <p class="addr__ask" data-addr-ask hidden><span>Delete this address?</span> <button class="textbtn" data-addr-yes type="button">Yes, delete</button> <button class="textbtn" data-addr-no type="button">Cancel</button></p>
-          </li>
-                <li class="addr" data-addr data-apartment="" data-city="Haifa" data-number="3" data-postal="" data-street="Sample Avenue">
-            <p class="addr__tag" data-addr-tag hidden>Default</p>
-            <p class="addr__text" data-addr-text>Sample Avenue 3<br />Haifa</p>
-            <p class="addr__acts">
-              <button class="textbtn" data-addr-edit type="button">Edit<span class="sr"> 2</span></button>
-              <button class="textbtn" data-addr-default type="button">Make default<span class="sr"> 2</span></button>
-              <button class="textbtn" data-addr-delete type="button">Delete<span class="sr"> 2</span></button>
-            </p>
-            <p class="addr__ask" data-addr-ask hidden><span>Delete this address?</span> <button class="textbtn" data-addr-yes type="button">Yes, delete</button> <button class="textbtn" data-addr-no type="button">Cancel</button></p>
-          </li>
-              </ul>
-              <details class="addr-form" data-addr-form>
-                <summary><span data-addr-form-title data-add="Add an address" data-edit="Edit the address">Add an address</span><i aria-hidden="true"></i></summary>
-                <form data-form data-auth="address" method="post">
-                  <div class="fields">
-                    <div class="field" data-field>
+        <section aria-labelledby="addresses-title" class="acct__part" id="addresses">
+          <h2 class="acct__title" id="addresses-title">My addresses</h2>
+          <div class="acct__body">
+            <ul class="addrs" data-addrs data-apartment-word="Apartment">
+              <li class="addr" data-addr data-apartment="4" data-city="Tel Aviv" data-number="12" data-postal="6100000" data-street="Example Street">
+              <p class="addr__tag" data-addr-tag>Main address</p>
+              <p class="addr__name">Noa Levi</p>
+              <p class="addr__text" data-addr-text>Example Street 12, Apartment 4<br />Tel Aviv 6100000</p>
+              <p class="addr__acts">
+                <button class="textbtn" data-addr-edit type="button">Edit<span class="sr"> 1</span></button>
+                <button class="textbtn" data-addr-default type="button" hidden>Make this the main address<span class="sr"> 1</span></button>
+                <button class="textbtn" data-addr-delete type="button">Delete<span class="sr"> 1</span></button>
+              </p>
+              <p class="addr__ask" data-addr-ask hidden><span>Delete this address?</span> <button class="textbtn" data-addr-yes type="button">Yes, delete</button> <button class="textbtn" data-addr-no type="button">Cancel</button></p>
+            </li>
+              <li class="addr" data-addr data-apartment="" data-city="Haifa" data-number="3" data-postal="" data-street="Sample Avenue">
+              <p class="addr__tag" data-addr-tag hidden>Main address</p>
+              <p class="addr__name">Noa Levi</p>
+              <p class="addr__text" data-addr-text>Sample Avenue 3<br />Haifa</p>
+              <p class="addr__acts">
+                <button class="textbtn" data-addr-edit type="button">Edit<span class="sr"> 2</span></button>
+                <button class="textbtn" data-addr-default type="button">Make this the main address<span class="sr"> 2</span></button>
+                <button class="textbtn" data-addr-delete type="button">Delete<span class="sr"> 2</span></button>
+              </p>
+              <p class="addr__ask" data-addr-ask hidden><span>Delete this address?</span> <button class="textbtn" data-addr-yes type="button">Yes, delete</button> <button class="textbtn" data-addr-no type="button">Cancel</button></p>
+            </li>
+            </ul>
+            <details class="editor" data-addr-form>
+              <summary><span data-addr-form-title data-add="Add an address" data-edit="Edit the address">Add an address</span><i aria-hidden="true"></i></summary>
+              <form data-form data-auth="address" method="post">
+                <div class="fields">
+                  <div class="field" data-field>
               <label for="street">Street</label>
               <input aria-describedby="street-error" autocomplete="address-line1" data-rules="required" data-msg-required="Please enter the street name" id="street" name="street" required type="text" />
               
               <p class="field__error" hidden id="street-error"></p>
             </div>
-                    <div class="field" data-field>
+                  <div class="field" data-field>
               <label for="house-number">House number</label>
               <input aria-describedby="house-number-error" data-rules="required" data-msg-required="Please enter the house number" id="house-number" name="house-number" required type="text" />
               
               <p class="field__error" hidden id="house-number-error"></p>
             </div>
-                    <div class="field" data-field>
+                  <div class="field" data-field>
               <label for="apartment">Apartment <span class="field__opt">(optional)</span></label>
               <input aria-describedby="apartment-error" autocomplete="address-line2" data-rules="" id="apartment" name="apartment" type="text" />
               
               <p class="field__error" hidden id="apartment-error"></p>
             </div>
-                    <div class="field" data-field>
+                  <div class="field" data-field>
               <label for="city">City</label>
               <input aria-describedby="city-error" autocomplete="address-level2" data-rules="required" data-msg-required="Please enter the city" id="city" name="city" required type="text" />
               
               <p class="field__error" hidden id="city-error"></p>
             </div>
-                    <div class="field" data-field>
+                  <div class="field" data-field>
               <label for="postal">Postal code <span class="field__opt">(optional)</span></label>
               <input aria-describedby="postal-error" autocomplete="postal-code" data-rules="postal" data-msg-bad="A postal code in Israel has 7 digits" id="postal" name="postal" dir="ltr" maxlength="7" inputmode="numeric" type="text" />
               
               <p class="field__error" hidden id="postal-error"></p>
             </div>
-                  </div>
-                  <p class="form__status" data-form-status role="alert"></p>
-                  <button class="btn btn--primary" type="submit" disabled><span class="btn__label"><span>Save the address</span><span aria-hidden="true">Save the address</span></span><span aria-hidden="true" class="btn__arrow"></span></button>
-                </form>
-              </details>
-            </section>
+                </div>
+                <p class="form__status" data-form-status role="alert"></p>
+                <button class="btn btn--primary" type="submit" disabled><span class="btn__label"><span>Save the address</span><span aria-hidden="true">Save the address</span></span><span aria-hidden="true" class="btn__arrow"></span></button>
+              </form>
+            </details>
+          </div>
+        </section>
 
-            <section aria-labelledby="details-title" class="acct__part" id="details">
-              <h2 class="acct__title" id="details-title">Details</h2>
+        <section aria-labelledby="details-title" class="acct__part" id="details">
+          <h2 class="acct__title" id="details-title">My details</h2>
+          <div class="acct__body">
+            <dl class="who">
+              <div><dt>Name</dt><dd data-who="first-name last-name">Noa Levi</dd></div>
+              <div><dt>Email</dt><dd data-who="email" dir="ltr">noa@example.com</dd></div>
+              <div><dt>Mobile phone</dt><dd data-who="phone" dir="ltr">050-0000000</dd></div>
+            </dl>
+            <details class="editor" data-who-form>
+              <summary><span>Edit</span><i aria-hidden="true"></i></summary>
               <form data-auth="details" data-form method="post">
                 <div class="fields">
                   <div class="field" data-field>
@@ -255,17 +287,40 @@
             </div>
                 </div>
                 <p class="form__status" data-form-status role="alert"></p>
-                <p class="form__done" data-form-done hidden role="status"></p>
                 <button class="btn btn--primary" type="submit" disabled><span class="btn__label"><span>Save</span><span aria-hidden="true">Save</span></span><span aria-hidden="true" class="btn__arrow"></span></button>
               </form>
-            </section>
-
-            <section aria-labelledby="wishlist-title" class="acct__part" id="wishlist">
-              <h2 class="acct__title" id="wishlist-title">Wishlist</h2>
-              <p class="acct__quiet">Soon: a place to keep the pieces you loved.</p>
-            </section>
+            </details>
+            <p class="form__done" data-who-done hidden role="status"></p>
           </div>
-        </div>
+        </section>
+
+        <section aria-labelledby="wishlist-title" class="acct__part" id="wishlist">
+          <h2 class="acct__title" id="wishlist-title">Saved</h2>
+          <div class="acct__body">
+            <p class="acct__quiet">The pieces you saved wait for you here.</p>
+            <div class="saved">
+              <article class="card">
+              <div class="card__media"><picture><source sizes="(max-width: 760px) 44vw, 20vw" srcset="../../assets/azure-front-480.avif 480w, ../../assets/azure-front-960.avif 960w" type="image/avif" /><img alt="An embroidered jacket in pale blue, navy and yellow on cream" decoding="async" loading="lazy" sizes="(max-width: 760px) 44vw, 20vw" src="../../assets/azure-front-480.webp" srcset="../../assets/azure-front-480.webp 480w, ../../assets/azure-front-960.webp 960w" /></picture></div>
+              <p class="card__line"><span class="card__status" dir="ltr" lang="en">ONE OF</span><span class="card__no" dir="ltr">N° 002</span></p>
+              <h3 class="card__name"><a href="../product/002-embroidered-jacket-azure/">Embroidered jacket in pale blue and gold</a></h3>
+              <p class="card__price"><bdi>₪ 2,800</bdi></p>
+            </article>
+              <article class="card">
+              <div class="card__media"><picture><source sizes="(max-width: 760px) 44vw, 20vw" srcset="../../assets/bag-front-480.avif 480w, ../../assets/bag-front-960.avif 960w" type="image/avif" /><img alt="An embroidered crossbody bag in floral bands with a beaded fringe" decoding="async" loading="lazy" sizes="(max-width: 760px) 44vw, 20vw" src="../../assets/bag-front-480.webp" srcset="../../assets/bag-front-480.webp 480w, ../../assets/bag-front-960.webp 960w" /></picture></div>
+              <p class="card__line"><span class="card__status" dir="ltr" lang="en">Limited</span><span class="card__no" dir="ltr">N° 003</span></p>
+              <h3 class="card__name"><a href="../product/003-embroidered-crossbody-bag/">Embroidered crossbody bag</a></h3>
+              <p class="card__price"><bdi>₪ 680</bdi></p>
+            </article>
+            </div>
+            <p class="preview-note"><span>Preview</span>Preview only: saving pieces does not work yet. These are examples.</p>
+          </div>
+        </section>
+
+        <!-- Leaving, and the maker's hand: quietly, at the very end. -->
+        <footer class="acct__end">
+          <button class="textbtn" data-signout type="button">Sign out</button>
+          <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
+        </footer>
       </div>
     </main>
 

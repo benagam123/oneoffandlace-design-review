@@ -311,13 +311,16 @@
     var lines = cart.lines()
     var sum = view.totals(lines)
     bagCount.textContent = lines.length ? view.countLabel(pieces(lines), s) : ''
-    bagBody.innerHTML = lines.length ? view.linesHTML(lines, s, lang, base, root, 'edit') : view.emptyHTML(s, root)
+    bagBody.innerHTML = lines.length
+      ? view.linesHTML(lines, s, lang, base, root, 'edit') + '<p class="bag__more"><a class="bag__full" href="' + root + 'cart/">' + view.esc(ui.fullCart) + '</a></p>'
+      : view.emptyHTML(s, root)
     bagFoot.hidden = lines.length === 0
+    // Four things and no more: what it comes to, a word about shipping, the way to
+    // pay, and the way back to the store.
     bagFoot.innerHTML = lines.length
       ? view.sumsHTML(sum, s, 'bag') +
         (sum.blocked ? view.blockedHTML(s) : button(ui.checkout, 'btn--primary btn--xl btn--wide', root + 'checkout/', ' data-bag-checkout')) +
-        button(ui.keepShopping, 'btn--ghost btn--wide', null, ' data-bag-close') +
-        '<a class="bag__full" href="' + root + 'cart/">' + view.esc(ui.fullCart) + '</a>'
+        '<button class="link bag__keep" data-bag-close type="button"><span>' + view.esc(ui.keepShopping) + '</span><i aria-hidden="true"></i></button>'
       : ''
     if (fresh) {
       var arrived = bagBody.querySelector('[data-line="' + CSS.escape(fresh) + '"]')
@@ -724,6 +727,18 @@
       })
     })
 
+    // "Order details" opens that order in the list below, and goes to it.
+    all('[data-open-order]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        var target = document.getElementById(link.getAttribute('href').slice(1))
+        if (!target) return
+        event.preventDefault()
+        target.open = true
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        target.querySelector('summary').focus({ preventScroll: true })
+      })
+    })
+
     var list = document.querySelector('[data-addrs]')
     var addrForm = document.querySelector('[data-addr-form]')
     var editing = null
@@ -820,8 +835,22 @@
           // visit, that the example account is open. The password is not read.
           setMember(true)
           location.href = root + (next ? 'checkout/' : 'account/')
+        } else if (kind === 'details') {
+          // What she sees above the form follows what she typed.
+          all('[data-who]').forEach(function (shown) {
+            shown.textContent = shown.dataset.who
+              .split(' ')
+              .map(function (id) {
+                return form.querySelector('#' + id).value.trim()
+              })
+              .join(' ')
+          })
+          var note = document.querySelector('[data-who-done]')
+          note.textContent = ui.saved
+          note.hidden = false
+          document.querySelector('[data-who-form]').open = false
         } else if (done) {
-          done.textContent = kind === 'forgot' ? ui.sent : ui.saved
+          done.textContent = ui.sent
           done.hidden = false
         }
       })

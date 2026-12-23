@@ -1,0 +1,803 @@
+/*
+ * ONE OFF & LACE — the product page. Loaded after store.css, on product pages only.
+ *
+ * A piece by a designer, and a place to buy it. The opening is one very large
+ * photograph and a quiet column of type. Then the story with the work up close, the
+ * maker's mark with nothing around it, the details as one calm list, and further
+ * photographs, large and never in a tidy row.
+ */
+
+/* ══ THE OPENING ══════════════════════════════════════════════════════════ */
+.pdp__top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+}
+
+/* ── Gallery: as tall as the screen, flush with its edge ─────────────────── */
+.gallery {
+  position: sticky;
+  top: var(--hdr-h);
+  /* A whole photograph (3:4) as tall as the screen allows. */
+  width: min(56vw, calc((100svh - var(--hdr-h)) * 0.75));
+  aspect-ratio: 3 / 4;
+  background: var(--blush);
+  overflow: hidden;
+}
+
+.gallery__track {
+  display: flex;
+  height: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__track.is-dragging {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.gallery__track:focus-visible {
+  outline-offset: -4px;
+}
+
+.gallery__slide {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.gallery__slide picture,
+.gallery__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery__slide img {
+  object-fit: cover;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* The piece itself is always shown whole. */
+.gallery__slide--front img,
+.gallery__slide--back img,
+.gallery__slide--strap img {
+  object-fit: contain;
+}
+
+/* What is in the photograph: one quiet word in the corner. */
+.gallery__slide figcaption,
+.shot figcaption {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+:lang(en) .gallery__slide figcaption,
+:lang(en) .shot figcaption {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.gallery__slide figcaption {
+  position: absolute;
+  inset-block-end: 1.5rem;
+  inset-inline-start: 1.5rem;
+  padding: 0.4rem 0.75rem;
+  background: color-mix(in srgb, var(--ivory) 88%, transparent);
+  color: var(--ink);
+}
+
+/* The count and two fine arrows, on the photograph. */
+.gallery__ui {
+  position: absolute;
+  inset-block-end: 1.5rem;
+  inset-inline-end: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.gallery__count {
+  margin-inline-end: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: color-mix(in srgb, var(--ivory) 88%, transparent);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.gallery__arrow {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 0;
+  background: color-mix(in srgb, var(--ivory) 88%, transparent);
+  cursor: pointer;
+  transition: background-color 0.4s var(--ease);
+}
+
+.gallery__arrow i {
+  width: 0.6rem;
+  height: 0.6rem;
+  rotate: 45deg;
+  transition: translate 0.4s var(--ease);
+}
+
+.gallery__arrow--next i {
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  translate: -0.12rem 0;
+}
+
+.gallery__arrow--prev i {
+  border-block-end: 1px solid currentColor;
+  border-inline-start: 1px solid currentColor;
+  translate: 0.12rem 0;
+}
+
+[dir='rtl'] .gallery__arrow i {
+  rotate: -45deg;
+}
+
+[dir='rtl'] .gallery__arrow--next i {
+  translate: 0.12rem 0;
+}
+
+[dir='rtl'] .gallery__arrow--prev i {
+  translate: -0.12rem 0;
+}
+
+.gallery__arrow:disabled {
+  color: var(--dusty);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .gallery__arrow:not(:disabled):hover {
+    background: var(--ivory);
+  }
+}
+
+/* One fine line per photograph, along the foot of the frame. */
+.gallery__ticks {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  gap: 3px;
+}
+
+.gallery__tick {
+  position: relative;
+  flex: 1;
+  height: 1.1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.gallery__tick::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: color-mix(in srgb, var(--ivory) 70%, transparent);
+  transition: background-color 0.5s var(--ease);
+}
+
+.gallery__tick.is-on::after {
+  background: var(--burgundy);
+}
+
+/* ── Buying: type and space, no boxes ────────────────────────────────────── */
+.buy {
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - var(--hdr-h));
+  padding: clamp(2rem, 5vh, 4rem) var(--edge);
+}
+
+.buy__in {
+  width: min(100%, 27rem);
+  margin-inline: auto;
+}
+
+.buy .crumbs {
+  max-width: none;
+  margin: 0 0 clamp(1.25rem, 4vh, 3rem);
+  padding: 0;
+  font-size: 0.8rem;
+}
+
+.buy__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.1rem;
+}
+
+.buy__line .card__no {
+  font-size: 0.72rem;
+}
+
+.buy__line .card__status {
+  font-size: 0.9rem;
+}
+
+.pdp__sold {
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--burgundy);
+}
+
+:lang(en) .pdp__sold {
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.buy__name {
+  margin-top: 0.7rem;
+  font-family: var(--serif-he);
+  font-size: clamp(2.2rem, 3.3vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+:lang(en) .buy__name {
+  font-family: var(--serif-latin);
+  font-size: clamp(2.5rem, 3.7vw, 3.8rem);
+  font-weight: 400;
+}
+
+.buy__price {
+  margin-top: 1.1rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.buy__price .card__was {
+  font-size: 1.05rem;
+}
+
+.buy__facts {
+  display: grid;
+  gap: 0.5rem;
+  margin: clamp(1.75rem, 4vh, 2.75rem) 0 0;
+}
+
+.buy__facts div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.buy__facts dt,
+.sizes legend {
+  padding: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.buy__facts dd {
+  margin: 0;
+}
+
+/* Size: a letter, and a line under the one that is chosen. */
+.sizes {
+  min-width: 0;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 0;
+  scroll-margin-top: calc(var(--hdr-h) + 2rem);
+}
+
+.sizes__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sizes legend {
+  float: inline-start;
+}
+
+.sizes__guide,
+.buy__service a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.86rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.sizes__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-inline-start: -0.9rem;
+}
+
+.size {
+  position: relative;
+  cursor: pointer;
+}
+
+.size input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.size span {
+  display: grid;
+  place-items: center;
+  min-width: 3.25rem;
+  height: 3.25rem;
+  font-family: var(--serif-latin);
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 50% 82% / 0 1px;
+  transition:
+    color 0.3s var(--ease),
+    background-size 0.45s var(--ease);
+}
+
+.size input:checked + span {
+  color: var(--ink);
+  background-size: 1.6rem 1px;
+}
+
+.size input:focus-visible + span {
+  outline: 1.5px solid var(--burgundy);
+  outline-offset: -2px;
+}
+
+.size.is-out {
+  cursor: default;
+}
+
+.size.is-out span {
+  color: var(--dusty);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+@media (hover: hover) {
+  .size:not(.is-out):hover span {
+    color: var(--ink);
+  }
+}
+
+/* A gentle nudge when the button is pressed before a size is chosen. */
+.sizes.is-asked .sizes__list {
+  animation: nudge 0.5s var(--ease);
+}
+
+.buy__stock {
+  margin-top: 1.5rem;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.buy__stock.is-sold {
+  color: var(--burgundy);
+}
+
+.buy__action {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.buy__action .link {
+  justify-self: start;
+}
+
+.buy__note {
+  color: var(--ink-soft);
+}
+
+.buy__hint {
+  min-height: 1.4rem;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.buy__service {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+/* ══ THE STORY OF THE PIECE ═══════════════════════════════════════════════ */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: center;
+  column-gap: clamp(2.5rem, 8vw, 9rem);
+  max-width: 92rem;
+  margin-inline: auto;
+  padding: clamp(5rem, 11vw, 11rem) var(--edge) clamp(3rem, 6vw, 6rem);
+}
+
+.story .eyebrow {
+  margin-bottom: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.story__text {
+  font-family: var(--serif-he);
+  font-size: clamp(1.55rem, 2.7vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+
+:lang(en) .story__text {
+  font-family: var(--serif-latin);
+  font-size: clamp(1.75rem, 3vw, 3.1rem);
+  line-height: 1.24;
+}
+
+.story__text span {
+  display: block;
+}
+
+.story__text span + span {
+  margin-top: 0.55em;
+}
+
+/* ── A photograph in the flow of the page ────────────────────────────────── */
+.shot {
+  margin: 0;
+}
+
+.shot picture {
+  aspect-ratio: 3 / 4;
+  background: var(--blush);
+  overflow: hidden;
+}
+
+.shot--wide picture {
+  aspect-ratio: 3 / 2;
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shot figcaption {
+  margin-top: 0.8rem;
+}
+
+/* ══ THE MAKER'S MARK: nothing around it ══════════════════════════════════ */
+.maker {
+  display: grid;
+  justify-items: center;
+  padding: clamp(6rem, 14vw, 13rem) var(--edge);
+  text-align: center;
+}
+
+.maker__by {
+  font-family: var(--serif-latin);
+  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+  font-style: italic;
+  color: var(--rose-deep);
+}
+
+.maker .mark--sign {
+  width: min(34rem, 82vw);
+  margin-top: 0.5rem;
+  color: var(--espresso);
+}
+
+.maker__no {
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  font-variant-numeric: lining-nums;
+  color: var(--ink-soft);
+}
+
+/* ══ DETAILS: one calm list, fine lines ═══════════════════════════════════ */
+.details {
+  max-width: 62rem;
+  margin-inline: auto;
+  padding: 0 var(--edge) clamp(5rem, 10vw, 10rem);
+}
+
+.details .eyebrow {
+  margin-bottom: 1.25rem;
+}
+
+.details__folds {
+  border-top: 1px solid var(--line);
+}
+
+.details .fold summary {
+  min-height: clamp(4.25rem, 6vw, 5.5rem);
+  font-family: var(--serif-he);
+  font-size: clamp(1.3rem, 1.9vw, 1.8rem);
+  font-weight: 300;
+}
+
+:lang(en) .details .fold summary {
+  font-family: var(--serif-latin);
+  font-size: clamp(1.5rem, 2.2vw, 2.05rem);
+  font-weight: 400;
+}
+
+.details .fold summary i {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.details .fold__body {
+  max-width: 44rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.facts {
+  display: grid;
+  margin: 0;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.55rem;
+}
+
+.facts dt {
+  color: var(--ink-soft);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.measures {
+  width: 100%;
+  max-width: 30rem;
+  border-collapse: collapse;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.measures th,
+.measures td {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: start;
+}
+
+.measures tbody th {
+  color: var(--ink-soft);
+}
+
+.measures thead th {
+  font-family: var(--serif-latin);
+  font-size: 1.15rem;
+}
+
+.measures tr:last-child th,
+.measures tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ══ UP CLOSE: large, and never in a tidy row ═════════════════════════════ */
+.craft {
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: 0 var(--edge) clamp(5rem, 10vw, 10rem);
+}
+
+.craft .title {
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+
+.craft__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.4vw, 2.5rem);
+  row-gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: start;
+}
+
+.craft__grid .shot:nth-child(5n + 1) {
+  grid-column: 1 / span 7;
+}
+
+.craft__grid .shot:nth-child(5n + 2) {
+  grid-column: 9 / span 4;
+  margin-top: clamp(4rem, 13vw, 14rem);
+}
+
+.craft__grid .shot:nth-child(5n + 3) {
+  grid-column: 2 / span 5;
+}
+
+.craft__grid .shot:nth-child(5n + 4) {
+  grid-column: 8 / span 5;
+  margin-top: clamp(3rem, 9vw, 9rem);
+}
+
+.craft__grid .shot:nth-child(5n + 5) {
+  grid-column: 4 / span 6;
+}
+
+/* ── Arriving, once ──────────────────────────────────────────────────────── */
+.js .story > *,
+.js .maker > *,
+.js .details > *,
+.js .craft__grid > * {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition:
+    opacity 0.9s linear,
+    translate 1.2s var(--ease);
+}
+
+.js .story.is-in > *,
+.js .maker.is-in > *,
+.js .details.is-in > *,
+.js .craft.is-in .craft__grid > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.js .maker > :nth-child(2),
+.js .story > :nth-child(2),
+.js .craft__grid > :nth-child(2) {
+  transition-delay: 0.18s;
+}
+
+.js .maker > :nth-child(3),
+.js .craft__grid > :nth-child(3) {
+  transition-delay: 0.36s;
+}
+
+/* ══ A PHONE: built for it, not shrunk to it ══════════════════════════════ */
+@media (max-width: 900px) {
+  .pdp__top {
+    display: block;
+  }
+
+  /* The photograph spans the screen; a finger turns it. */
+  .gallery {
+    position: relative;
+    top: auto;
+    width: 100%;
+  }
+
+  .gallery__arrow,
+  .gallery__ticks {
+    display: none;
+  }
+
+  .gallery__ui {
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+  }
+
+  .gallery__count {
+    margin: 0;
+  }
+
+  .gallery__slide figcaption {
+    inset-block-end: 1rem;
+    inset-inline-start: 1rem;
+  }
+
+  .buy {
+    min-height: 0;
+    padding: 1.5rem var(--edge) 1rem;
+  }
+
+  .buy__in {
+    width: min(100%, 34rem);
+  }
+
+  .buy .crumbs {
+    margin-bottom: 1rem;
+  }
+
+  .buy__name {
+    font-size: clamp(2rem, 8.4vw, 2.8rem);
+  }
+
+  .size span {
+    min-width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+    padding-block: clamp(4rem, 14vw, 6rem) 1rem;
+  }
+
+  .story__text {
+    font-size: clamp(1.5rem, 6.4vw, 2.1rem);
+  }
+
+  .story__detail {
+    width: 78%;
+    margin-inline-start: auto;
+  }
+
+  .maker {
+    padding-block: clamp(5rem, 24vw, 8rem);
+  }
+
+  .facts div {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .craft__grid {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2.25rem;
+  }
+
+  /* Wide, narrow, wide: the same uneven rhythm, in one column. */
+  .craft__grid .shot:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .craft__grid .shot:nth-child(odd) {
+    margin-inline: calc(var(--edge) * -1);
+  }
+
+  .craft__grid .shot:nth-child(odd) figcaption {
+    padding-inline: var(--edge);
+  }
+
+  .craft__grid .shot:nth-child(4n + 2) {
+    width: 74%;
+    margin-inline-start: auto;
+  }
+
+  .craft__grid .shot:nth-child(4n + 4) {
+    width: 74%;
+  }
+}

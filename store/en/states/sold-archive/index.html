@@ -10,6 +10,7 @@
     <link href="data:," rel="icon" />
     <link as="image" href="../../../assets/wordmark@2x.png" rel="preload" />
     <link href="../../../store.css" rel="stylesheet" />
+    <link href="../../../product.css" rel="stylesheet" />
     <link href="../../../shop.css" rel="stylesheet" />
     <script>
       // Sections reveal themselves only when scripts run; without them everything is simply there.
@@ -106,13 +107,9 @@
       <img alt="" class="menu__flora" decoding="async" loading="lazy" src="../../../assets/floral-end.webp" />
     </dialog>
 
-    <main id="main" class="pdp">
-<nav aria-label="Where you are" class="crumbs">
-        <a href="../../">Home</a><span aria-hidden="true">/</span><a href="#">Tops &amp; Jackets</a><span aria-hidden="true">/</span><span aria-current="page">Embroidered jacket in coral</span>
-      </nav>
-
-      <section class="pdp__top pdp__top--sold" data-product='{&quot;colors&quot;:{&quot;en&quot;:&quot;Orange, red and soft green&quot;,&quot;he&quot;:&quot;כתום, אדום וירוק עמום&quot;},&quot;id&quot;:&quot;001-embroidered-jacket-coral--sold-archive&quot;,&quot;image&quot;:&quot;coral-front&quot;,&quot;kind&quot;:&quot;one_of_one&quot;,&quot;names&quot;:{&quot;en&quot;:&quot;Embroidered jacket in coral&quot;,&quot;he&quot;:&quot;ז׳קט רקום בכתום&quot;},&quot;number&quot;:1,&quot;path&quot;:&quot;states/sold-archive/&quot;,&quot;price&quot;:2800,&quot;sizes&quot;:{&quot;M&quot;:0},&quot;type&quot;:&quot;tops&quot;,&quot;was&quot;:null}'>
-        <!-- ══ Gallery: one photograph at a time ══ -->
+    <main class="pdp" id="main">
+<section class="pdp__top pdp__top--sold" data-product='{&quot;colors&quot;:{&quot;en&quot;:&quot;Orange, red and soft green&quot;,&quot;he&quot;:&quot;כתום, אדום וירוק עמום&quot;},&quot;id&quot;:&quot;001-embroidered-jacket-coral--sold-archive&quot;,&quot;image&quot;:&quot;coral-front&quot;,&quot;kind&quot;:&quot;one_of_one&quot;,&quot;names&quot;:{&quot;en&quot;:&quot;Embroidered jacket in coral&quot;,&quot;he&quot;:&quot;ז׳קט רקום בכתום&quot;},&quot;number&quot;:1,&quot;path&quot;:&quot;states/sold-archive/&quot;,&quot;price&quot;:2800,&quot;sizes&quot;:{&quot;M&quot;:0},&quot;type&quot;:&quot;tops&quot;,&quot;was&quot;:null}'>
+        <!-- ══ Gallery: one very large photograph at a time ══ -->
         <div aria-label="Photographs of the piece" aria-roledescription="carousel" class="gallery" data-gallery role="group">
           <div class="gallery__track" data-track tabindex="0">
             <figure aria-label="1 / 4: The piece" class="gallery__slide gallery__slide--front" data-slide>
@@ -133,38 +130,70 @@
             </figure>
           </div>
           <div class="gallery__ui">
-            <button aria-label="Previous photograph" class="gallery__arrow gallery__arrow--prev" data-prev disabled type="button"><i aria-hidden="true"></i></button>
             <p aria-live="polite" class="gallery__count" dir="ltr"><span data-now>1</span> / 4</p>
-            <div class="gallery__ticks"><button aria-label="Go to photograph 1: The piece" class="gallery__tick is-on" data-go="0" type="button"></button><button aria-label="Go to photograph 2: The back" class="gallery__tick" data-go="1" type="button"></button><button aria-label="Go to photograph 3: Embroidery" class="gallery__tick" data-go="2" type="button"></button><button aria-label="Go to photograph 4: Collar" class="gallery__tick" data-go="3" type="button"></button></div>
+            <button aria-label="Previous photograph" class="gallery__arrow gallery__arrow--prev" data-prev disabled type="button"><i aria-hidden="true"></i></button>
             <button aria-label="Next photograph" class="gallery__arrow gallery__arrow--next" data-next type="button"><i aria-hidden="true"></i></button>
           </div>
+          <div class="gallery__ticks"><button aria-label="Go to photograph 1: The piece" class="gallery__tick is-on" data-go="0" type="button"></button><button aria-label="Go to photograph 2: The back" class="gallery__tick" data-go="1" type="button"></button><button aria-label="Go to photograph 3: Embroidery" class="gallery__tick" data-go="2" type="button"></button><button aria-label="Go to photograph 4: Collar" class="gallery__tick" data-go="3" type="button"></button></div>
         </div>
 
-        <!-- ══ Everything needed to buy ══ -->
+        <!-- ══ Everything needed to buy, and nothing else ══ -->
         <div class="buy">
-          <p class="buy__line"><span class="pdp__sold">Sold</span><span class="card__status" dir="ltr" lang="en">ONE OF</span><span class="card__no" dir="ltr">N° 001</span></p>
-          <h1 class="buy__name">Embroidered jacket in coral</h1>
-          <p class="buy__price"><span class="sr">Price: </span><bdi>₪ 2,800</bdi></p>
+          <div class="buy__in">
+            <nav aria-label="Where you are" class="crumbs">
+              <a href="../../">Home</a><span aria-hidden="true">/</span><a href="#">Tops &amp; Jackets</a><span aria-hidden="true">/</span><span aria-current="page">Embroidered jacket in coral</span>
+            </nav>
 
-          <dl class="buy__facts">
-            <div><dt>Colour</dt><dd>Orange, red and soft green</dd></div>
+            <p class="buy__line"><span class="pdp__sold">Sold</span><span class="card__status" dir="ltr" lang="en">ONE OF</span><span class="card__no" dir="ltr">N° 001</span></p>
+            <h1 class="buy__name">Embroidered jacket in coral</h1>
+            <p class="buy__price"><span class="sr">Price: </span><bdi>₪ 2,800</bdi></p>
+
+            <dl class="buy__facts">
+              <div><dt>Colour</dt><dd>Orange, red and soft green</dd></div>
+              
+            </dl>
+
             
-          </dl>
 
-          
+            <p class="buy__stock is-sold" data-stock data-left="{n} left in stock">Sold</p>
 
-          <p class="buy__stock is-sold" data-stock data-left="{n} left in stock">Sold</p>
-
-          <div class="buy__action" data-action>
-          <p class="buy__note">This piece is sold, and kept in the archive of the house.</p>
+            <div class="buy__action" data-action>
+            <p class="buy__note">This piece is sold, and kept in the archive of the house.</p>
           <a class="btn btn--ghost btn--xl btn--wide" href="#">
             <span class="btn__label"><span>To the archive</span><span aria-hidden="true">To the archive</span></span>
             <span aria-hidden="true" class="btn__arrow"></span>
           </a>
           <a class="link" href="../../#collection"><span>The new collection</span><i aria-hidden="true"></i></a>
-          </div>
+            </div>
 
-          <div class="buy__folds">
+            <p class="buy__service"><a data-open="shipping" href="#shipping">Shipping</a><a data-open="returns" href="#returns">Exchanges &amp; returns</a><a data-open="fittings" href="#fittings">Studio fittings</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ The story of the piece: large words, and the work up close ══ -->
+      <section aria-labelledby="story-title" class="story" data-reveal>
+        <div class="story__words">
+          <h2 class="eyebrow" id="story-title">The story of the piece</h2>
+          <p class="story__text"><span>A short jacket in dense embroidery of orange, red and soft green.</span> <span>The pattern is built of large medallions, with small sequins scattered between them.</span> <span>A short puffed sleeve, a lapel collar and a rounded hem.</span></p>
+        </div>
+        <figure class="story__detail shot shot--tall">
+            <picture><source sizes="(max-width: 900px) 78vw, 30vw" srcset="../../../assets/coral-detail-660.avif 660w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red — Embroidery" decoding="async" loading="lazy" sizes="(max-width: 900px) 78vw, 30vw" src="../../../assets/coral-detail-660.webp" srcset="../../../assets/coral-detail-660.webp 660w" /></picture>
+            <figcaption>Embroidery</figcaption>
+          </figure>
+      </section>
+
+      <!-- ══ The maker's mark: on every product page ══ -->
+      <section aria-label="The designer’s signature" class="maker" data-reveal>
+        <p class="maker__by" dir="ltr" lang="en">Designed by</p>
+        <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
+        <p class="maker__no" dir="ltr">N° 001 · 1/1</p>
+      </section>
+
+      <!-- ══ Details, measurements, care, shipping, returns ══ -->
+      <section aria-labelledby="details-title" class="details" data-reveal>
+        <h2 class="eyebrow" id="details-title">Details, measurements and care</h2>
+        <div class="details__folds">
           <details class="fold" id="details" open>
             <summary><span>About the piece</span><i aria-hidden="true"></i></summary>
             <div class="fold__body"><dl class="facts"><div><dt>Colour</dt><dd>Orange, red and soft green</dd></div><div><dt>Fabric and materials</dt><dd>Embroidered cloth with sequins</dd></div><div><dt>Details</dt><dd>Short puffed sleeve · lapel collar · small buttons at the front</dd></div><div><dt>Stretch</dt><dd>The fabric does not stretch</dd></div></dl></div>
@@ -197,64 +226,28 @@
             <summary><span>Studio fittings</span><i aria-hidden="true"></i></summary>
             <div class="fold__body"><p>A fitting in the studio can be arranged before buying. <a href="#">Details</a></p></div>
           </details>
-          </div>
         </div>
       </section>
 
-      <!-- ══ The maker's mark: on every product page ══ -->
-      <section aria-label="The designer’s signature" class="maker" data-reveal>
-        <div class="maker__sign" dir="ltr">
-          <p class="maker__by" lang="en">Designed by</p>
-          <span aria-label="Sagit Agam" class="mark mark--sign" role="img"></span>
-        </div>
-        <div class="maker__piece">
-          <p class="maker__no" dir="ltr">N° 001 · 1/1</p>
-          <p class="maker__kind" dir="ltr" lang="en">ONE OF</p>
-          <p class="maker__name">Embroidered jacket in coral</p>
-          <p class="maker__line">Every piece passes through Sagit’s hands.</p>
-        </div>
-      </section>
-
-      <!-- ══ The story of the piece ══ -->
-      <section aria-labelledby="story-title" class="story" data-reveal>
-        <h2 class="eyebrow" id="story-title">The story of the piece</h2>
-        <p class="story__text"><span>A short jacket in dense embroidery of orange, red and soft green.</span> <span>The pattern is built of large medallions, with small sequins scattered between them.</span> <span>A short puffed sleeve, a lapel collar and a rounded hem.</span></p>
-      </section>
-
-      <!-- ══ Up close: where the work shows ══ -->
+      <!-- ══ Up close and further views: large, and never in a tidy row ══ -->
       <section aria-labelledby="craft-title" class="craft" data-reveal>
         <h2 class="title" id="craft-title">Up close</h2>
         <div class="craft__grid">
           <figure class="shot shot--tall">
-            <picture><source sizes="(max-width: 760px) 80vw, 30vw" srcset="../../../assets/coral-detail-660.avif 660w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red — Embroidery" decoding="async" loading="lazy" sizes="(max-width: 760px) 80vw, 30vw" src="../../../assets/coral-detail-660.webp" srcset="../../../assets/coral-detail-660.webp 660w" /></picture>
-            <figcaption>Embroidery</figcaption>
-          </figure>
-          <figure class="shot shot--wide">
-            <picture><source sizes="(max-width: 760px) 80vw, 30vw" srcset="../../../assets/coral-hem-900.avif 900w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red — Hem" decoding="async" loading="lazy" sizes="(max-width: 760px) 80vw, 30vw" src="../../../assets/coral-hem-900.webp" srcset="../../../assets/coral-hem-900.webp 900w" /></picture>
-            <figcaption>Hem</figcaption>
-          </figure>
-          <figure class="shot shot--tall">
-            <picture><source sizes="(max-width: 760px) 80vw, 30vw" srcset="../../../assets/coral-sleeve-540.avif 540w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red — Sleeve" decoding="async" loading="lazy" sizes="(max-width: 760px) 80vw, 30vw" src="../../../assets/coral-sleeve-540.webp" srcset="../../../assets/coral-sleeve-540.webp 540w" /></picture>
-            <figcaption>Sleeve</figcaption>
-          </figure>
-          <figure class="shot shot--tall">
-            <picture><source sizes="(max-width: 760px) 80vw, 30vw" srcset="../../../assets/coral-collar-570.avif 570w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red — Collar" decoding="async" loading="lazy" sizes="(max-width: 760px) 80vw, 30vw" src="../../../assets/coral-collar-570.webp" srcset="../../../assets/coral-collar-570.webp 570w" /></picture>
-            <figcaption>Collar</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- ══ More views, as an editorial spread ══ -->
-      <section aria-labelledby="more-title" class="spread" data-reveal>
-        <h2 class="eyebrow" id="more-title">More views</h2>
-        <div class="spread__grid spread__grid--2">
-          <figure class="shot shot--tall">
-            <picture><source sizes="(max-width: 760px) 100vw, 46vw" srcset="../../../assets/coral-back-480.avif 480w, ../../../assets/coral-back-960.avif 960w, ../../../assets/coral-back-1400.avif 1400w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red — The back" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 46vw" src="../../../assets/coral-back-480.webp" srcset="../../../assets/coral-back-480.webp 480w, ../../../assets/coral-back-960.webp 960w, ../../../assets/coral-back-1400.webp 1400w" /></picture>
+            <picture><source sizes="(max-width: 760px) 100vw, 56vw" srcset="../../../assets/coral-back-480.avif 480w, ../../../assets/coral-back-960.avif 960w, ../../../assets/coral-back-1400.avif 1400w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red — The back" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 56vw" src="../../../assets/coral-back-480.webp" srcset="../../../assets/coral-back-480.webp 480w, ../../../assets/coral-back-960.webp 960w, ../../../assets/coral-back-1400.webp 1400w" /></picture>
             <figcaption>The back</figcaption>
           </figure>
           <figure class="shot shot--wide">
-            <picture><source sizes="(max-width: 760px) 100vw, 46vw" srcset="../../../assets/coral-hem-900.avif 900w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red — Hem" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 46vw" src="../../../assets/coral-hem-900.webp" srcset="../../../assets/coral-hem-900.webp 900w" /></picture>
+            <picture><source sizes="(max-width: 760px) 100vw, 56vw" srcset="../../../assets/coral-hem-900.avif 900w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red — Hem" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 56vw" src="../../../assets/coral-hem-900.webp" srcset="../../../assets/coral-hem-900.webp 900w" /></picture>
             <figcaption>Hem</figcaption>
+          </figure>
+          <figure class="shot shot--tall">
+            <picture><source sizes="(max-width: 760px) 100vw, 56vw" srcset="../../../assets/coral-sleeve-540.avif 540w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red — Sleeve" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 56vw" src="../../../assets/coral-sleeve-540.webp" srcset="../../../assets/coral-sleeve-540.webp 540w" /></picture>
+            <figcaption>Sleeve</figcaption>
+          </figure>
+          <figure class="shot shot--tall">
+            <picture><source sizes="(max-width: 760px) 100vw, 56vw" srcset="../../../assets/coral-collar-570.avif 570w" type="image/avif" /><img alt="An embroidered short-sleeved jacket in orange and red — Collar" decoding="async" loading="lazy" sizes="(max-width: 760px) 100vw, 56vw" src="../../../assets/coral-collar-570.webp" srcset="../../../assets/coral-collar-570.webp 570w" /></picture>
+            <figcaption>Collar</figcaption>
           </figure>
         </div>
       </section>

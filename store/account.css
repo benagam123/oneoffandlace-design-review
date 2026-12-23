@@ -1,0 +1,572 @@
+/*
+ * ONE OFF & LACE — "my account". Loaded after shop.css, on the account page only.
+ *
+ * A client's own place, not a control panel. A greeting. Her latest order as a
+ * picture. Then each part of the account set as a page of a magazine would set it: a
+ * large name on one side, what belongs to it on the other. No grid of cards, no side
+ * menu, no grey boxes.
+ */
+.acct {
+  max-width: 86rem;
+}
+
+.acct__head {
+  display: grid;
+  gap: 0.9rem;
+  padding-block: clamp(1rem, 3vw, 3rem) 0;
+}
+
+.shop.acct .title {
+  font-size: clamp(3.1rem, 7.4vw, 6.5rem);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.acct__lead {
+  max-width: 34rem;
+  font-size: 1.12rem;
+  color: var(--ink-soft);
+}
+
+/* The parts of the account, as one quiet line of words. */
+.acct__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 3vw, 2.75rem);
+  margin-top: clamp(1rem, 2vw, 2rem);
+  border-block: 1px solid var(--line);
+}
+
+.acct__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.5rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 72% / 0 1px;
+  transition: background-size 0.5s var(--ease);
+}
+
+[dir='rtl'] .acct__nav a {
+  background-position: 100% 72%;
+}
+
+:lang(en) .acct__nav a {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .acct__nav a:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* ── The latest order: the pieces themselves, one over the other ─────────── */
+.latest {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  column-gap: clamp(2rem, 7vw, 8rem);
+  margin-top: clamp(2rem, 4vw, 4rem);
+  padding: clamp(2rem, 5.5vw, 6rem);
+  background:
+    radial-gradient(60% 80% at 30% 40%, rgb(251 246 242 / 0.95), transparent 70%),
+    var(--blush);
+}
+
+.latest__pics {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+}
+
+.latest__pic {
+  grid-row: 1;
+  aspect-ratio: 3 / 4;
+  background: var(--porcelain);
+  box-shadow: 0 1.75rem 3.5rem rgb(44 28 23 / 0.14);
+  overflow: hidden;
+  transition: translate 0.9s var(--ease);
+}
+
+.latest__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.latest__pic:nth-child(1) {
+  z-index: 3;
+  grid-column: 1 / span 7;
+}
+
+.latest__pic:nth-child(2) {
+  z-index: 2;
+  grid-column: 6 / span 6;
+  margin-top: 26%;
+}
+
+.latest__pic:nth-child(3) {
+  z-index: 1;
+  grid-column: 9 / span 4;
+  margin-top: 6%;
+}
+
+.latest__pics--1 .latest__pic {
+  grid-column: 3 / span 8;
+}
+
+@media (hover: hover) {
+  .latest__pics:hover .latest__pic:nth-child(2) {
+    translate: 0 0.6rem;
+  }
+}
+
+.latest__status {
+  margin-top: 0.75rem;
+  font-family: var(--serif-he);
+  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+:lang(en) .latest__status {
+  font-family: var(--serif-latin);
+  font-size: clamp(2.4rem, 4.2vw, 4rem);
+}
+
+.latest__facts {
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 1.25rem;
+  border-top: 1px solid rgb(44 28 23 / 0.14);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.latest__facts div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid rgb(44 28 23 / 0.14);
+}
+
+.latest__facts dt {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.latest__facts dd {
+  margin: 0;
+}
+
+.acct > .preview-note {
+  margin-top: 1.25rem;
+}
+
+/* ── A part of the account: its name large, what belongs to it beside it ─── */
+.acct__part {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  align-items: start;
+  column-gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3.5rem, 7vw, 7rem);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: var(--hdr-h);
+}
+
+.acct__title {
+  position: sticky;
+  top: calc(var(--hdr-h) + 2rem);
+  margin: 0;
+  font-family: var(--serif-he);
+  font-size: clamp(2rem, 3.3vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.08;
+}
+
+:lang(en) .acct__title {
+  font-family: var(--serif-latin);
+  font-size: clamp(2.3rem, 3.7vw, 3.6rem);
+  font-weight: 400;
+}
+
+.acct__body {
+  min-width: 0;
+}
+
+.acct__quiet {
+  color: var(--ink-soft);
+}
+
+/* An order: small photographs, its four facts, and the rest behind it. */
+.orders {
+  border-top: 1px solid var(--line);
+}
+
+.order {
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--hdr-h) + 1rem);
+}
+
+.order summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(0, 1fr) auto 1rem;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  min-height: 6rem;
+  padding-block: 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.order summary::-webkit-details-marker {
+  display: none;
+}
+
+.order__thumbs {
+  display: flex;
+  min-width: 5.5rem;
+}
+
+.order__thumbs img {
+  width: 3rem;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--ivory);
+}
+
+.order__thumbs img + img {
+  margin-inline-start: -0.9rem;
+}
+
+.order__no {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.order__date {
+  color: var(--ink-soft);
+}
+
+.order__status--shipped {
+  color: var(--burgundy);
+}
+
+.order__sum {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.order summary i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-block-end: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  rotate: 45deg;
+  transition: rotate 0.4s var(--ease);
+}
+
+.order[open] summary i {
+  rotate: -135deg;
+}
+
+.order__body {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+
+.order__body .lines {
+  border-top: 1px solid var(--line);
+}
+
+.order .line {
+  grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+  padding-block: 0.9rem;
+}
+
+.order__ship {
+  color: var(--ink-soft);
+}
+
+.order__track {
+  display: grid;
+  justify-items: start;
+}
+
+.order__track small {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* An address: a name, two lines, and a fine line above. No box. */
+.addrs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.addr {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.addr:has([data-addr-tag]:not([hidden])) {
+  border-top-color: var(--espresso);
+}
+
+.addr__tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--rose-deep);
+}
+
+:lang(en) .addr__tag {
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.addr__name {
+  font-family: var(--serif-he);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+:lang(en) .addr__name {
+  font-family: var(--serif-latin);
+  font-size: 1.7rem;
+  font-weight: 400;
+}
+
+.addr__text {
+  color: var(--ink-soft);
+}
+
+.addr__acts,
+.addr__ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.4rem;
+  margin-top: 0.4rem;
+}
+
+.addr__acts .textbtn {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.addr__acts [data-addr-edit] {
+  color: var(--ink);
+}
+
+.addr__ask {
+  font-weight: 500;
+}
+
+/* A form that waits behind one line until it is wanted. */
+.editor {
+  margin-top: 2rem;
+  border-block: 1px solid var(--line);
+}
+
+.editor summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.75rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.editor summary::-webkit-details-marker {
+  display: none;
+}
+
+.editor summary i {
+  position: relative;
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.editor summary i::before,
+.editor summary i::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: currentColor;
+  transition: rotate 0.4s var(--ease);
+}
+
+.editor summary i::after {
+  rotate: 90deg;
+}
+
+.editor[open] summary i::after {
+  rotate: 0deg;
+}
+
+.editor form {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+  padding-block: 0.75rem 1.75rem;
+}
+
+.editor form .fields {
+  width: 100%;
+}
+
+/* Her details, read as a few lines rather than filled in as a form. */
+.who {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.who div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1.05rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.who dt {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.who dd {
+  margin: 0;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+[dir='rtl'] .who dd[dir='ltr'] {
+  text-align: right;
+}
+
+.who + .editor {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.acct__body > .form__done {
+  margin-top: 1rem;
+}
+
+/* Saved pieces: photographs first. */
+.saved {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+  margin-top: 1.75rem;
+}
+
+.saved .card {
+  position: relative;
+}
+
+/* Leaving, and the maker's hand, at the very end. */
+.acct__end {
+  display: grid;
+  justify-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.acct__end .mark--sign {
+  width: 9.5rem;
+  color: var(--rose-deep);
+}
+
+/* ══ NARROWER ═════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .acct__title {
+    position: static;
+  }
+
+  .latest,
+  .acct__part {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+  }
+
+  .latest__pics {
+    width: min(100%, 30rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .latest {
+    margin-inline: calc(var(--edge) * -1);
+    padding: 2.25rem var(--edge) 2.5rem;
+  }
+
+  .acct__part {
+    padding-block: 3rem;
+  }
+
+  .order summary {
+    grid-template-columns: auto minmax(0, 1fr) auto 1rem;
+    grid-template-areas:
+      'pics no sum icon'
+      'pics date status icon';
+    column-gap: 1rem;
+  }
+
+  .order__thumbs {
+    grid-area: pics;
+    min-width: 0;
+  }
+
+  .order__no {
+    grid-area: no;
+    font-size: 0.95rem;
+  }
+
+  .order__date {
+    grid-area: date;
+    font-size: 0.92rem;
+  }
+
+  .order__status {
+    grid-area: status;
+    justify-self: end;
+    font-size: 0.92rem;
+  }
+
+  .order__sum {
+    grid-area: sum;
+    justify-self: end;
+  }
+
+  .order summary i {
+    grid-area: icon;
+  }
+
+  .addrs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .who div {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .saved {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editor form .btn {
+    width: 100%;
+  }
+}
